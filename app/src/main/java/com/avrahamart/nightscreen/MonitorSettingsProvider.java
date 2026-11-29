@@ -38,6 +38,7 @@ public final class MonitorSettingsProvider extends ContentProvider {
 
         if (METHOD_READ.equals(method)) {
             Bundle result = new Bundle();
+            result.putBoolean("screensaverVisible", ScreensaverSession.isVisible());
             result.putBoolean("autoStartOnDeviceLock",
                     prefs.getBoolean("autoStartOnDeviceLock", false));
             result.putBoolean("autoStartOnBoot",

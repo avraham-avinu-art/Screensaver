@@ -123,7 +123,8 @@ public final class LockScreenMonitorService extends Service {
         }
 
         cancelScheduledRestart();
-        cancelReconcileRetry();
+        serviceHandler.removeCallbacks(reconcileRetry);
+        retryScheduled = false;
 
         return reconcileFromPersistedSettings() ? START_STICKY : START_NOT_STICKY;
     }
@@ -344,8 +345,8 @@ public final class LockScreenMonitorService extends Service {
         }
 
         boolean overlayGranted = Build.VERSION.SDK_INT < 29 || Settings.canDrawOverlays(this);
-        if (requested && overlayGranted) {
-            if (!foregroundStarted) promoteToForeground();
+        if (requested && overlayGranted && !foregroundStarted) {
+            promoteToForeground();
             // stopWithTask=false keeps a started service alive on standard Android.
             // The delayed start is a secondary recovery route for task managers
             // that remove the service together with its task.

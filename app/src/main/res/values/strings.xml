@@ -383,4 +383,5 @@
     <string name="accessibility_service_description">זיהוי פעילות המשתמש והאפליקציה הפעילה במסך לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש. השירות אינו קורא או שומר תוכן טקסט ואינו מבצע פעולות בשם המשתמש.</string>
     <string name="accessibility_idle_overlay_missing">ההגדרה הפעלה בחוסר פעילות כובתה מפני שחסרה הרשאת תצוגה מעל אפליקציות אחרות</string>
     <string name="accessibility_detection_group">שיטת זיהוי שימוש</string>
+    <string name="protection_permission_required">מניעת הפעלה אוטומטית נשארה פעילה. ההפעלה האוטומטית תיחסם עד למתן ההרשאה הנדרשת לזיהוי שימוש</string>
 </resources>

@@ -24,6 +24,7 @@ final class MonitorSettingsSnapshot {
     final boolean autoStartOnWake;
     final boolean autoStartOnCharge;
     final boolean autoStartOnIdle;
+    final boolean screensaverVisible;
     final boolean accessibilityDetection;
     final boolean accessibilityReady;
     final long accessibilityLastActivity;
@@ -45,6 +46,7 @@ final class MonitorSettingsSnapshot {
         autoStartOnWake = data.getBoolean("autoStartOnWake", false);
         autoStartOnCharge = data.getBoolean("autoStartOnCharge", false);
         autoStartOnIdle = data.getBoolean("autoStartOnIdle", false);
+        screensaverVisible = data.getBoolean("screensaverVisible", false);
         accessibilityDetection = data.getBoolean("accessibilityDetection", false);
         accessibilityReady = data.getBoolean("accessibilityReady", false);
         accessibilityLastActivity = data.getLong("accessibilityLastActivity", 0);
@@ -78,6 +80,7 @@ final class MonitorSettingsSnapshot {
                 SharedPreferences prefs =
                         app.getSharedPreferences("settings", Context.MODE_PRIVATE);
                 data = new Bundle();
+                data.putBoolean("screensaverVisible", ScreensaverSession.isVisible());
                 data.putBoolean("autoStartOnDeviceLock",
                         prefs.getBoolean("autoStartOnDeviceLock", false));
                 data.putBoolean("autoStartOnBoot",

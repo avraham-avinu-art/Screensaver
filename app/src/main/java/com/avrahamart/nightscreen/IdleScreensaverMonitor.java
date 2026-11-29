@@ -4,6 +4,8 @@ import android.app.AppOpsManager;
 import android.app.usage.UsageEvents;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Handler;
@@ -35,6 +37,16 @@ final class IdleScreensaverMonitor {
     private boolean accessibilityMode;
     private boolean screenWasInteractive;
     private long lastAccessibilitySignal;
+    private boolean screenReceiverRegistered;
+    private long lastPollElapsed;
+    private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            handler.removeCallbacks(pollRunnable);
+            if (!running) return;
+            resetIdleClock();
+            if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) handler.post(pollRunnable);
+        }
+    };
 
     IdleScreensaverMonitor(Context context) {
         this.context = context.getApplicationContext();
@@ -61,13 +73,38 @@ final class IdleScreensaverMonitor {
         lastUserActivityWallTime = nowWall;
         idleSinceElapsed = nowElapsed;
 
-        handler.removeCallbacks(pollRunnable);
-        handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);
+        lastPollElapsed = nowElapsed;
+        IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        filter.addAction(Intent.ACTION_SCREEN_OFF);
+        try {
+            if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+            else context.registerReceiver(screenReceiver, filter);
+            screenReceiverRegistered = true;
+        } catch (RuntimeException ignored) { screenReceiverRegistered = false; }
+        if (isInteractive() || !screenReceiverRegistered) handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);
+    }
+
+    private boolean isInteractive() {
+        PowerManager power = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
+        return power != null && power.isInteractive();
+    }
+
+    private void resetIdleClock() {
+        idleSinceElapsed = SystemClock.elapsedRealtime();
+        lastPollElapsed = idleSinceElapsed;
+        lastUsageQueryWallTime = System.currentTimeMillis();
+        lastUserActivityWallTime = lastUsageQueryWallTime;
+        launchPending = false;
+        screenWasInteractive = false;
     }
 
     void stop() {
         running = false;
         handler.removeCallbacks(pollRunnable);
+        if (screenReceiverRegistered) {
+            try { context.unregisterReceiver(screenReceiver); } catch (RuntimeException ignored) { }
+            screenReceiverRegistered = false;
+        }
         idleSinceElapsed = -1L;
         launchPending = false;
         usageStatsManager = null;
@@ -75,6 +112,15 @@ final class IdleScreensaverMonitor {
 
     private void poll() {
         if (!running) return;
+        if (!isInteractive()) {
+            resetIdleClock();
+            if (!screenReceiverRegistered) handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);
+            return;
+        }
+        long elapsedNow = SystemClock.elapsedRealtime();
+        long wallNow = System.currentTimeMillis();
+        if (Math.abs((wallNow - lastUsageQueryWallTime) - (elapsedNow - lastPollElapsed)) > 5_000L) resetIdleClock();
+        lastPollElapsed = elapsedNow;
         MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(context);
         if (snapshot == null) {
             handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);
@@ -83,6 +129,15 @@ final class IdleScreensaverMonitor {
         if (!snapshot.autoStartOnIdle || snapshot.autoStartPaused) {
             stop();
             return;
+        }
+        if (snapshot.screensaverVisible) {
+            resetIdleClock();
+            handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);
+            return;
+        }
+        if (launchPending && elapsedNow - lastLaunchAttemptElapsed >= LAUNCH_RETRY_COOLDOWN_MS) {
+            launchPending = false;
+            MonitorSettingsSnapshot.setSuppressNextDeviceLockScreenOff(context, false);
         }
         if (accessibilityMode != snapshot.accessibilityDetection) {
             stop();
@@ -177,7 +232,7 @@ final class IdleScreensaverMonitor {
 
         if (!snapshot.autoStartOnIdle || !AutoStartConditions.canActivate(context, snapshot)) return;
         if (Build.VERSION.SDK_INT >= 29 && !Settings.canDrawOverlays(context)) return;
-        if (MainActivity.isMainActivitySessionAlive()) return;
+        if (snapshot.screensaverVisible) return;
 
         launchPending = true;
         lastLaunchAttemptElapsed = nowElapsed;

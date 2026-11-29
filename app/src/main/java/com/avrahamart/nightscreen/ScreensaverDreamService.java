@@ -141,6 +141,7 @@ public final class ScreensaverDreamService extends DreamService {
         }
         hideSystemUi();
         dreamActive = true;
+        ScreensaverSession.setDreamVisible(true);
         if (prefs != null && preferenceListener != null) {
             prefs.registerOnSharedPreferenceChangeListener(preferenceListener);
         }
@@ -153,6 +154,7 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDreamingStopped() {
         dreamActive = false;
+        ScreensaverSession.setDreamVisible(false);
         handler.removeCallbacks(tick);
         if (prefs != null && preferenceListener != null) {
             prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener);
@@ -165,6 +167,7 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDetachedFromWindow() {
         dreamActive = false;
+        ScreensaverSession.setDreamVisible(false);
         handler.removeCallbacks(tick);
         unregisterActiveSessionsListener();
         detachMediaController();

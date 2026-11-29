@@ -480,6 +480,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         mainActivityResumed = true;
+        ScreensaverSession.setActivityVisible(true);
         mainActivityPausedByDeviceLock = false;
         String disabledFeatures =
                 PermissionDependencySync.disableFeaturesWithoutPermissions(this);
@@ -538,6 +539,7 @@ public class MainActivity extends Activity {
         mainActivityPausedByDeviceLock =
                 keyguardManager != null && keyguardManager.isKeyguardLocked();
         mainActivityResumed = false;
+        ScreensaverSession.setActivityVisible(false);
         stopClockUpdates();
         handler.removeCallbacks(mediaSessionRefreshRunnable);
         stopMediaProgressTicker();
