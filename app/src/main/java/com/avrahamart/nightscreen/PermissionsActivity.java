@@ -110,13 +110,16 @@ public class PermissionsActivity extends Activity {
         scroll.setFillViewport(false);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
-        scroll.setClipToPadding(false);
+        root.setClipChildren(true);
+        root.setClipToPadding(true);
+        scroll.setClipChildren(true);
+        scroll.setClipToPadding(true);
 
         LinearLayout cards = new LinearLayout(this);
         cards.setOrientation(LinearLayout.VERTICAL);
         cards.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         cards.setTextDirection(View.TEXT_DIRECTION_RTL);
-        cards.setPadding(dp(10), 0, dp(10), 0);
+        cards.setPadding(dp(10), dp(9), dp(10), 0);
 
         addNotificationPermissionCard(cards);
         addUsageAccessPermissionCard(cards);
@@ -450,7 +453,7 @@ public class PermissionsActivity extends Activity {
         panel.setPadding(dp(20), dp(18), dp(20), dp(16));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(22), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.permissions_activity_text_036), 20, ON_SURFACE);
+        TextView title = textView(getString(R.string.permissions_activity_text_036), 21, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -460,9 +463,9 @@ public class PermissionsActivity extends Activity {
 
         TextView message = textView(
                 getString(R.string.permissions_activity_text_037),
-                17, MUTED);
-        message.setGravity(Gravity.RIGHT | Gravity.TOP);
-        message.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+                16, MUTED);
+        message.setGravity(Gravity.CENTER);
+        message.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         message.setLineSpacing(dp(2), 1f);
         LinearLayout.LayoutParams messageParams =
                 new LinearLayout.LayoutParams(-1, -2);
@@ -478,7 +481,7 @@ public class PermissionsActivity extends Activity {
         actionsParams.topMargin = dp(18);
 
         Button cancel = makeButton(getString(R.string.permissions_activity_text_038));
-        cancel.setTextSize(18);
+        cancel.setTextSize(17);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(20), CARD_OUTLINE));
         cancel.setTextColor(ON_SURFACE);
         LinearLayout.LayoutParams cancelParams =
@@ -488,7 +491,7 @@ public class PermissionsActivity extends Activity {
         cancel.setOnClickListener(v -> dialog.dismiss());
 
         Button confirm = makeButton(getString(R.string.permissions_activity_text_039));
-        confirm.setTextSize(18);
+        confirm.setTextSize(17);
         LinearLayout.LayoutParams confirmParams =
                 new LinearLayout.LayoutParams(0, -1, 1f);
         confirmParams.leftMargin = dp(6);
