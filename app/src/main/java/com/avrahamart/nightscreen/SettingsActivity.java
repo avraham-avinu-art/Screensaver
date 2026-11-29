@@ -2994,21 +2994,16 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private View makeIconGlyph(String iconName, int tint) {
-        int resourceId;
-        if ("activity-history".equals(iconName)) {
-            resourceId = R.drawable.ic_settings_activity_history;
-        } else {
-            String resourceName = "icon_" + iconName.replace('-', '_');
-            resourceId = getResources().getIdentifier(
-                    resourceName, "drawable", getPackageName());
-            if (resourceId == 0) {
-                throw new IllegalStateException("Missing UI glyph resource: " + resourceName);
-            }
+        String resourceName = "icon_" + iconName.replace('-', '_');
+        int resourceId = getResources().getIdentifier(
+                resourceName, "drawable", getPackageName());
+        if (resourceId == 0) {
+            throw new IllegalStateException("Missing UI glyph resource: " + resourceName);
         }
 
         android.widget.ImageView image = new android.widget.ImageView(this);
         image.setImageResource(resourceId);
-        if (!"lock-play".equals(iconName) && !"close-circle".equals(iconName)) {
+        if (!"lock-play".equals(iconName)) {
             image.setColorFilter(tint);
         }
         image.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
@@ -3035,7 +3030,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 : "bold".equals(iconName) ? dp(24)
                 : "phone-charging".equals(iconName) ? dp(24)
                 : "power-off".equals(iconName) ? dp(19)
-                : ("history".equals(iconName) || "panel-bottom".equals(iconName)) ? dp(24)
+                : "panel-bottom".equals(iconName) ? dp(24)
                 : "position-arrows".equals(iconName) ? dp(27)
                 : "gregorian-date".equals(iconName) ? dp(25)
                 : dp(22);
