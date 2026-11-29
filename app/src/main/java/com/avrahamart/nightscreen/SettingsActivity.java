@@ -244,6 +244,7 @@ public class SettingsActivity extends Activity {
                 new LinearLayout.LayoutParams(-1, dp(1));
         headerDividerParams.bottomMargin = 0;
         root.addView(dashboardHeaderDivider, headerDividerParams);
+        SettingsUiScale.addFixedHeaderGap(this, root);
 
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -303,7 +304,7 @@ public class SettingsActivity extends Activity {
         activityCapabilityNotice = null;
 if (content == null) return;
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), dp(7), dp(10), 0);
+        content.setPadding(dp(10), 0, dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -319,7 +320,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         screenSubtitle.setVisibility(View.GONE);
         screenTitle.setTextSize(24);
         headerBack.setVisibility(View.VISIBLE);
-        headerTitleBlock.setPadding(0, 0, dp(46), 0);
+        headerTitleBlock.setPadding(0, 0, dp(50), 0);
         dashboardHeaderDivider.setVisibility(View.VISIBLE);
         headerTitleBlock.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
@@ -459,7 +460,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         headerBack.setVisibility(View.VISIBLE);
         dashboardHeaderDivider.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), dp(11), dp(10), 0);
+        content.setPadding(dp(10), 0, dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -1186,13 +1187,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         title.setIncludeFontPadding(false);
         panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
-        View divider = new View(this);
-        divider.setBackgroundColor(CARD_OUTLINE);
-        LinearLayout.LayoutParams dividerParams =
-                new LinearLayout.LayoutParams(-1, dp(1));
-        dividerParams.topMargin = dp(13);
-        dividerParams.bottomMargin = dp(10);
-        panel.addView(divider, dividerParams);
+        SettingsUiScale.addConfirmationDivider(this, panel, CARD_OUTLINE);
 
         TextView message = textView(
                 getString(R.string.settings_activity_text_292), 16, ON_SURFACE);
@@ -1201,7 +1196,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         message.setTextDirection(View.TEXT_DIRECTION_RTL);
         message.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         message.setLineSpacing(dp(3), 1.0f);
-        message.setPadding(dp(2), dp(2), dp(2), dp(4));
+        message.setIncludeFontPadding(false);
+        message.setPadding(dp(2), 0, dp(2), 0);
         panel.addView(message, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout actions = new LinearLayout(this);
@@ -1235,7 +1231,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
         LinearLayout.LayoutParams actionsParams =
                 new LinearLayout.LayoutParams(-1, dp(40));
-        actionsParams.topMargin = dp(28);
+        actionsParams.topMargin = dp(SettingsUiScale.CONFIRMATION_MESSAGE_GAP_DP);
         panel.addView(actions, actionsParams);
 
         dialog.setView(panel);
@@ -2530,7 +2526,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        panel.setPadding(dp(14), dp(9), dp(14), dp(9));
+        panel.setPadding(dp(20), dp(16), dp(20), dp(16));
         panel.setClipChildren(false);
         panel.setClipToPadding(false);
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
@@ -2616,10 +2612,10 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         sampleRow.setGravity(Gravity.CENTER);
         TextView sampleLabel = textView(getString(R.string.custom_color_sample), 17, ON_SURFACE);
         sampleRow.addView(sampleLabel, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(dp(42), dp(26));
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(dp(76), dp(44));
         previewParams.rightMargin = dp(10);
         sampleRow.addView(colorPreview, previewParams);
-        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, dp(38));
+        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, dp(60));
         sampleParams.topMargin = dp(4);
         panel.addView(sampleRow, sampleParams);
 
