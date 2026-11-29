@@ -54,9 +54,21 @@ public final class ScreensaverDreamService extends DreamService {
     private boolean lastPlaybackActive;
 
     private long lastDisplayMinute = -1;
+    private boolean displayReceiverRegistered;
+    private final android.content.BroadcastReceiver displayReceiver = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(android.content.Context context, Intent intent) {
+            if (!dreamActive || displayView == null) return;
+            if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
+            displayView.updateClock();
+            displayView.applyScreenAppearance(getWindow());
+            handler.removeCallbacks(tick);
+            handler.post(tick);
+        }
+    };
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!dreamActive || displayView == null) return;
+            if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
             long wall = System.currentTimeMillis();
             long minute = wall / 60_000L;
             if (minute != lastDisplayMinute) {
@@ -70,6 +82,7 @@ public final class ScreensaverDreamService extends DreamService {
             long delay = Math.max(250L, 60_000L - wall % 60_000L + 40L);
             if (progress || playerIntroWindowVisible || controlsIntroWindowVisible && controlsIntroWindowDeadline > 0)
                 delay = Math.min(delay, 1000L);
+            handler.removeCallbacks(this);
             handler.postDelayed(this, delay);
         }
     };
@@ -78,7 +91,9 @@ public final class ScreensaverDreamService extends DreamService {
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
-        if (prefs.getBoolean("autoStartPaused", false)) {
+        if (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
+                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getInt("batteryProtectionThreshold", 20))) {
             finish();
             return;
         }
@@ -142,7 +157,9 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
-        if (prefs != null && prefs.getBoolean("autoStartPaused", false)) {
+        if (prefs != null && (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
+                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getInt("batteryProtectionThreshold", 20)))) {
             // Android Dream activation is also automatic; end it while paused.
             finish();
             return;
@@ -154,6 +171,17 @@ public final class ScreensaverDreamService extends DreamService {
         if (prefs != null && preferenceListener != null) {
             prefs.registerOnSharedPreferenceChangeListener(preferenceListener);
         }
+        android.content.IntentFilter filter = new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+        filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+        filter.addAction(Intent.ACTION_DATE_CHANGED);
+        if (!displayReceiverRegistered) {
+            try {
+                if (Build.VERSION.SDK_INT >= 33) registerReceiver(displayReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+                else registerReceiver(displayReceiver, filter);
+                displayReceiverRegistered = true;
+            } catch (RuntimeException ignored) { }
+        }
         registerActiveSessionsListener();
         handler.removeCallbacks(tick);
         handler.post(tick);
@@ -164,6 +192,10 @@ public final class ScreensaverDreamService extends DreamService {
     public void onDreamingStopped() {
         dreamActive = false;
         ScreensaverSession.setDreamVisible(false);
+        if (displayReceiverRegistered) {
+            try { unregisterReceiver(displayReceiver); } catch (RuntimeException ignored) { }
+            displayReceiverRegistered = false;
+        }
         if (displayView != null) { displayView.suspendAnimations(); displayView.applyMediaFrame(false, null); }
         handler.removeCallbacksAndMessages(null);
         if (prefs != null && preferenceListener != null) {
@@ -178,6 +210,10 @@ public final class ScreensaverDreamService extends DreamService {
     public void onDetachedFromWindow() {
         dreamActive = false;
         ScreensaverSession.setDreamVisible(false);
+        if (displayReceiverRegistered) {
+            try { unregisterReceiver(displayReceiver); } catch (RuntimeException ignored) { }
+            displayReceiverRegistered = false;
+        }
         if (displayView != null) { displayView.suspendAnimations(); displayView.applyMediaFrame(false, null); }
         handler.removeCallbacksAndMessages(null);
         unregisterActiveSessionsListener();

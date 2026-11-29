@@ -24,7 +24,7 @@ public final class SettingIconRegistryTest {
                     uniqueIconNames.add(iconName));
         }
 
-        assertEquals(54, keys.length);
+        assertEquals(56, keys.length);
         assertEquals("Every setting must map to its own icon", 54, uniqueIconNames.size());
 
         assertEquals("hebrew-date", SettingIconRegistry.iconNameForKey("showHebrew"));

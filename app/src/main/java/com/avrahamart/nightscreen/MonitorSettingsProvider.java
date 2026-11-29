@@ -51,6 +51,9 @@ public final class MonitorSettingsProvider extends ContentProvider {
         if (METHOD_READ.equals(method)) {
             Bundle result = new Bundle();
             result.putBoolean("screensaverVisible", ScreensaverSession.isVisible());
+            result.putBoolean("batteryProtectionEnabled", prefs.getBoolean("batteryProtectionEnabled", false));
+            result.putString("batteryProtectionAction", prefs.getString("batteryProtectionAction", "dim"));
+            result.putInt("batteryProtectionThreshold", prefs.getInt("batteryProtectionThreshold", 20));
             result.putBoolean("autoStartOnDeviceLock",
                     prefs.getBoolean("autoStartOnDeviceLock", false));
             result.putBoolean("autoStartOnBoot",

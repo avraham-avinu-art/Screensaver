@@ -115,12 +115,15 @@ public class MainActivity extends Activity {
                     scheduleAutoOff(true);
                 }
             } else if (Intent.ACTION_BATTERY_CHANGED.equals(action)) {
+                if (BatteryProtection.shouldClose(MainActivity.this, prefs)) { finish(); return; }
                 updateChargingBatteryDisplay();
+                if (mainActivityResumed) applyScreenAppearance();
             } else if (Intent.ACTION_TIME_TICK.equals(action)
                     || Intent.ACTION_TIME_CHANGED.equals(action)
                     || Intent.ACTION_DATE_CHANGED.equals(action)
                     || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
                 updateClock();
+                applyScreenAppearance();
                 scheduleNextClockUpdate();
             } else if (Intent.ACTION_SCREEN_OFF.equals(action)) {
                 lastScreenOffElapsedRealtime = SystemClock.elapsedRealtime();
@@ -479,6 +482,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (BatteryProtection.shouldClose(this, prefs)) { finish(); return; }
         mainActivityResumed = true;
         ScreensaverSession.setActivityVisible(true);
         mainActivityPausedByDeviceLock = false;
@@ -1440,7 +1444,6 @@ public class MainActivity extends Activity {
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_USER_PRESENT);
-        filter.addAction(Intent.ACTION_TIME_TICK);
         filter.addAction(Intent.ACTION_TIME_CHANGED);
         filter.addAction(Intent.ACTION_DATE_CHANGED);
         filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);

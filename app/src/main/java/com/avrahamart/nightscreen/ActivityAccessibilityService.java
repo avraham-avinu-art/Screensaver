@@ -67,7 +67,12 @@ public final class ActivityAccessibilityService extends AccessibilityService {
         prefs.registerOnSharedPreferenceChangeListener(listener);
         connected = this;
         AccessibilityServiceInfo info = getServiceInfo();
-        configuredEventTypes = info == null ? 0 : info.eventTypes;
+        configuredEventTypes = AccessibilityEvent.TYPE_VIEW_CLICKED | AccessibilityEvent.TYPE_VIEW_LONG_CLICKED
+                | AccessibilityEvent.TYPE_VIEW_SCROLLED | AccessibilityEvent.TYPE_VIEW_SELECTED
+                | AccessibilityEvent.TYPE_VIEW_FOCUSED | AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
+                | AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED | AccessibilityEvent.TYPE_TOUCH_INTERACTION_START
+                | AccessibilityEvent.TYPE_TOUCH_INTERACTION_END | AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+                | AccessibilityEvent.TYPE_WINDOWS_CHANGED;
         updateMode();
     }
 
