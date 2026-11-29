@@ -59,7 +59,7 @@ final class SettingsUiScale {
         View divider = new View(context);
         divider.setBackgroundColor(color);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(context, 1));
-        params.topMargin = dp(context, 9);
+        params.topMargin = dp(context, 13);
         params.bottomMargin = dp(context, 10);
         panel.addView(divider, params);
     }

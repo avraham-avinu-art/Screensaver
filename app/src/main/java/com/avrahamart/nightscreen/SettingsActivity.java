@@ -163,8 +163,9 @@ public class SettingsActivity extends Activity {
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setTextDirection(View.TEXT_DIRECTION_RTL);
         root.setBackgroundColor(SURFACE);
-        root.setClipChildren(false);
-        root.setClipToPadding(false);
+        // Clip scrolling content to its own viewport, below the fixed header.
+        root.setClipChildren(true);
+        root.setClipToPadding(true);
         root.setPadding(0, initialTopInset, 0, initialBottomInset);
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -226,8 +227,8 @@ public class SettingsActivity extends Activity {
         settingsScroll.setFillViewport(true);
         settingsScroll.setVerticalScrollBarEnabled(false);
         settingsScroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
-        settingsScroll.setClipToPadding(false);
-        settingsScroll.setClipChildren(false);
+        settingsScroll.setClipToPadding(true);
+        settingsScroll.setClipChildren(true);
         settingsScroll.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         settingsScroll.setPadding(0, 0, 0, 0);
 
@@ -302,7 +303,7 @@ public class SettingsActivity extends Activity {
         activityCapabilityNotice = null;
 if (content == null) return;
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), dp(7), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -458,7 +459,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         headerBack.setVisibility(View.VISIBLE);
         dashboardHeaderDivider.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), dp(11), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -700,16 +701,18 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setPadding(dp(16), dp(14), dp(16), dp(14));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.settings_activity_text_077), 20, ON_SURFACE);
+        TextView title = textView(getString(R.string.settings_activity_text_077), 21, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        panel.addView(title, new LinearLayout.LayoutParams(-1, dp(34)));
+        panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
         SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         EditText search = new EditText(this);
         search.setSingleLine(true);
-        search.setTextSize(17);
+        search.setTextSize(16);
+        search.setGravity(Gravity.CENTER);
+        search.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         search.setTextColor(ON_SURFACE);
         search.setHintTextColor(MUTED);
         search.setHint(getString(R.string.settings_activity_text_280));
@@ -735,7 +738,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         final int[] activeFilter = {0};
         for (int i = 0; i < filterLabels.length; i++) {
             final int index = i;
-            TextView filter = textView(filterLabels[i], 16,
+            TextView filter = textView(filterLabels[i], 15,
                     index == activeFilter[0] ? Color.rgb(7, 31, 49) : ON_SURFACE);
             filter.setGravity(Gravity.CENTER);
             filter.setSingleLine(true);
@@ -752,7 +755,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             filterButtons[i] = filter;
         }
 
-        TextView loading = textView(getString(R.string.settings_activity_text_288), 15, MUTED);
+        TextView loading = textView(getString(R.string.settings_activity_text_288), 14, MUTED);
         loading.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams loadingParams = new LinearLayout.LayoutParams(-1, dp(34));
         loadingParams.topMargin = dp(4);
@@ -809,7 +812,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                     holder.icon.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
                     row.addView(holder.icon, new LinearLayout.LayoutParams(dp(30), dp(30)));
                     holder.check = new CheckBox(SettingsActivity.this);
-                    holder.check.setTextSize(16);
+                    holder.check.setTextSize(15);
+                    holder.check.setGravity(Gravity.CENTER);
+                    holder.check.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
                     holder.check.setTextColor(ON_SURFACE);
                     holder.check.setSingleLine(true);
                     holder.check.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -936,13 +941,13 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
-        TextView save = textView(getString(R.string.settings_activity_text_079), 18,
+        TextView save = textView(getString(R.string.settings_activity_text_079), 17,
                 Color.rgb(7, 31, 49));
         save.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         save.setGravity(Gravity.CENTER);
         save.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
         save.setClickable(true);
-        TextView cancel = textView(getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
+        TextView cancel = textView(getString(R.string.settings_activity_text_078), 17, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -1174,7 +1179,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(22), CARD_OUTLINE));
         if (Build.VERSION.SDK_INT >= 21) panel.setElevation(dp(3));
 
-        TextView title = textView(getString(R.string.settings_activity_text_290), 20, ON_SURFACE);
+        TextView title = textView(getString(R.string.settings_activity_text_290), 21, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -1185,14 +1190,14 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         divider.setBackgroundColor(CARD_OUTLINE);
         LinearLayout.LayoutParams dividerParams =
                 new LinearLayout.LayoutParams(-1, dp(1));
-        dividerParams.topMargin = dp(9);
+        dividerParams.topMargin = dp(13);
         dividerParams.bottomMargin = dp(10);
         panel.addView(divider, dividerParams);
 
         TextView message = textView(
-                getString(R.string.settings_activity_text_292), 17, ON_SURFACE);
-        message.setGravity(Gravity.RIGHT | Gravity.TOP);
-        message.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+                getString(R.string.settings_activity_text_292), 16, ON_SURFACE);
+        message.setGravity(Gravity.CENTER);
+        message.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         message.setTextDirection(View.TEXT_DIRECTION_RTL);
         message.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         message.setLineSpacing(dp(3), 1.0f);
@@ -1206,7 +1211,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.setPadding(dp(12), 0, dp(12), 0);
 
         TextView confirm = textView(
-                getString(R.string.settings_activity_text_293), 18, Color.rgb(7, 31, 49));
+                getString(R.string.settings_activity_text_293), 17, Color.rgb(7, 31, 49));
         confirm.setGravity(Gravity.CENTER);
         confirm.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         confirm.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
@@ -1214,7 +1219,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         confirm.setFocusable(true);
 
         TextView cancel = textView(
-                getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
+                getString(R.string.settings_activity_text_078), 17, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -1851,7 +1856,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         optionPaint.setTextSize(15f * getResources().getDisplayMetrics().scaledDensity);
         float optionWidth = 0f;
         for (String name : names) optionWidth = Math.max(optionWidth, optionPaint.measureText(name));
-        final int visibleWidth = (int) Math.ceil(optionWidth) + dp(42);
+        final int visibleWidth = (int) Math.ceil(optionWidth) + dp(54);
         final int dropdownWidth = dropdownWidthForOptions(names);
 
         LinearLayout row = new LinearLayout(this);
@@ -1865,7 +1870,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         row.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
 
         Spinner spinner = new Spinner(this);
-        spinner.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        spinner.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        spinner.setGravity(Gravity.CENTER);
         spinner.setContentDescription(label);
         spinner.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(
@@ -1876,6 +1882,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                         ? (TextView) convertView : new TextView(SettingsActivity.this);
                 view.setText(names[position]);
                 styleSpinnerText(view, true, false);
+                view.setTextDirection(View.TEXT_DIRECTION_LTR);
+                view.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+                view.setLayoutParams(new android.view.ViewGroup.LayoutParams(-1, -1));
                 return view;
             }
 
@@ -1890,7 +1899,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             }
         };
         spinner.setAdapter(adapter);
-        spinner.setPadding(dp(26), 0, dp(5), 0);
+        spinner.setPadding(dp(24), 0, dp(24), 0);
         spinner.setBackgroundColor(Color.TRANSPARENT);
         spinner.setDropDownWidth(Math.max(dropdownWidth, visibleWidth));
         if (Build.VERSION.SDK_INT >= 16) {
@@ -2526,11 +2535,11 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setClipToPadding(false);
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView heading = textView(getString(R.string.settings_activity_text_243), 20, ON_SURFACE);
+        TextView heading = textView(getString(R.string.settings_activity_text_243), 21, ON_SURFACE);
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         heading.setGravity(Gravity.CENTER);
         heading.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        panel.addView(heading, new LinearLayout.LayoutParams(-1, dp(30)));
+        panel.addView(heading, new LinearLayout.LayoutParams(-1, -2));
         SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         View colorPreview = new View(this);
@@ -2555,16 +2564,20 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             LinearLayout captionRow = new LinearLayout(this);
             captionRow.setOrientation(LinearLayout.HORIZONTAL);
             captionRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-            captionRow.setGravity(Gravity.CENTER_VERTICAL);
+            captionRow.setGravity(Gravity.CENTER);
             // Align both the right-side label and left-side value with the SeekBar's
             // usable track area, which is inset by 12dp on each side.
             captionRow.setPadding(dp(12), 0, dp(12), 0);
-            TextView caption = textView(captions[i], 18, ON_SURFACE);
-            captionRow.addView(caption, new LinearLayout.LayoutParams(0, dp(24), 1f));
-            TextView value = textView("", 16, ACCENT);
-            value.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+            TextView caption = textView(captions[i], 17, ON_SURFACE);
+            caption.setGravity(Gravity.CENTER);
+            caption.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            captionRow.addView(caption, new LinearLayout.LayoutParams(-2, dp(24)));
+            TextView value = textView("", 15, ACCENT);
+            value.setGravity(Gravity.CENTER);
             value.setTextDirection(View.TEXT_DIRECTION_LTR);
-            captionRow.addView(value, new LinearLayout.LayoutParams(-2, dp(24)));
+            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(-2, dp(24));
+            valueParams.rightMargin = dp(8);
+            captionRow.addView(value, valueParams);
             control.addView(captionRow, new LinearLayout.LayoutParams(-1, dp(24)));
 
             SeekBar bar = new SeekBar(this);
@@ -2601,7 +2614,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         sampleRow.setOrientation(LinearLayout.HORIZONTAL);
         sampleRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         sampleRow.setGravity(Gravity.CENTER);
-        TextView sampleLabel = textView(getString(R.string.custom_color_sample), 18, ON_SURFACE);
+        TextView sampleLabel = textView(getString(R.string.custom_color_sample), 17, ON_SURFACE);
         sampleRow.addView(sampleLabel, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(dp(42), dp(26));
         previewParams.rightMargin = dp(10);
@@ -2616,13 +2629,13 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.setGravity(Gravity.CENTER_VERTICAL);
         // Keep the outer edges of both action buttons aligned with the SeekBar track.
         actions.setPadding(dp(12), 0, dp(12), 0);
-        TextView save = textView(getString(R.string.settings_activity_text_079), 18, Color.rgb(7, 31, 49));
+        TextView save = textView(getString(R.string.settings_activity_text_079), 17, Color.rgb(7, 31, 49));
         save.setGravity(Gravity.CENTER);
         save.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         save.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
         save.setClickable(true);
         save.setFocusable(true);
-        TextView cancel = textView(getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
+        TextView cancel = textView(getString(R.string.settings_activity_text_078), 17, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -3184,7 +3197,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private void styleDropdownOptionText(TextView view, boolean selectedOption) {
         view.setTextColor(selectedOption ? Color.rgb(7, 31, 49) : ON_SURFACE);
-        view.setTextSize(17);
+        view.setTextSize(16);
         view.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         view.setIncludeFontPadding(false);
         view.setGravity(Gravity.CENTER);
@@ -3214,7 +3227,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private int dropdownWidthForOptions(String[] names) {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setTextSize(17f * getResources().getDisplayMetrics().scaledDensity);
+        paint.setTextSize(16f * getResources().getDisplayMetrics().scaledDensity);
         float longestText = 0f;
         for (String name : names) {
             if (name != null) longestText = Math.max(longestText, paint.measureText(name));
