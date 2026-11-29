@@ -24,6 +24,10 @@ final class MonitorSettingsSnapshot {
     final boolean autoStartOnWake;
     final boolean autoStartOnCharge;
     final boolean autoStartOnIdle;
+    final boolean accessibilityDetection;
+    final boolean accessibilityReady;
+    final long accessibilityLastActivity;
+    final Set<String> accessibilityForegroundPackages;
     final boolean autoStartPaused;
     final int idleWaitSeconds;
     final boolean useAndroidDreamForCharging;
@@ -41,6 +45,12 @@ final class MonitorSettingsSnapshot {
         autoStartOnWake = data.getBoolean("autoStartOnWake", false);
         autoStartOnCharge = data.getBoolean("autoStartOnCharge", false);
         autoStartOnIdle = data.getBoolean("autoStartOnIdle", false);
+        accessibilityDetection = data.getBoolean("accessibilityDetection", false);
+        accessibilityReady = data.getBoolean("accessibilityReady", false);
+        accessibilityLastActivity = data.getLong("accessibilityLastActivity", 0);
+        ArrayList<String> accessible = data.getStringArrayList("accessibilityForegroundPackages");
+        accessibilityForegroundPackages = accessible == null ? null
+                : Collections.unmodifiableSet(new HashSet<>(accessible));
         autoStartPaused = data.getBoolean("autoStartPaused", false);
         idleWaitSeconds = Math.max(30, Math.min(600, data.getInt("idleWaitSeconds", 30)));
         useAndroidDreamForCharging =
@@ -76,6 +86,8 @@ final class MonitorSettingsSnapshot {
                         prefs.getBoolean("autoStartOnWake", false));
                 data.putBoolean("autoStartOnCharge",
                         prefs.getBoolean("autoStartOnCharge", false));
+                data.putBoolean("accessibilityDetection", prefs.getBoolean("accessibilityDetection", false));
+                if (prefs.getBoolean("accessibilityDetection", false)) ActivityAccessibilityService.writeState(data);
                 data.putBoolean("autoStartOnIdle",
                         prefs.getBoolean("autoStartOnIdle", false));
                 data.putBoolean("autoStartPaused",

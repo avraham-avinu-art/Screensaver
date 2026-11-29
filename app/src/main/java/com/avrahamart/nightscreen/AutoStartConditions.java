@@ -32,7 +32,9 @@ final class AutoStartConditions {
                         settings.autoStartOnlyWhenLocked,
                         settings.preventAutoStartDuringUse,
                         settings.preventAutoStartForSelectedApps,
-                        settings.excludedForegroundPackages));
+                        settings.excludedForegroundPackages,
+                        settings.accessibilityDetection, settings.accessibilityReady,
+                        settings.accessibilityForegroundPackages));
     }
 
     static boolean canActivate(Context context, SharedPreferences prefs) {
@@ -42,12 +44,16 @@ final class AutoStartConditions {
                 () -> {
                     Set<String> selectedApps = prefs.getStringSet(
                             "excludedForegroundPackages", Collections.emptySet());
+                    MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(context);
                     return canActivate(
                             context,
                             prefs.getBoolean("autoStartOnlyWhenLocked", false),
                             prefs.getBoolean("preventAutoStartDuringUse", false),
                             prefs.getBoolean("pauseWhenExcludedAppActive", false),
-                            selectedApps == null ? Collections.emptySet() : selectedApps);
+                            selectedApps == null ? Collections.emptySet() : selectedApps,
+                            prefs.getBoolean("accessibilityDetection", false),
+                            snapshot != null && snapshot.accessibilityReady,
+                            snapshot == null ? null : snapshot.accessibilityForegroundPackages);
                 });
     }
 
@@ -75,7 +81,8 @@ final class AutoStartConditions {
             boolean onlyWhenLocked,
             boolean blockDuringAnyAppUse,
             boolean blockForSelectedApps,
-            Set<String> selectedApps) {
+            Set<String> selectedApps, boolean accessibilityMode,
+            boolean accessibilityReady, Set<String> accessibilityPackages) {
         if (onlyWhenLocked && !isDeviceLocked(context)) return false;
 
         boolean selectedFilterActive =
@@ -85,6 +92,14 @@ final class AutoStartConditions {
         // Both protections are evaluated before launch. The all-apps option blocks
         // any non-launcher app; the selected-apps option blocks only package names
         // explicitly chosen by the user. No Activity is closed after launch.
+        if (accessibilityMode && blockDuringAnyAppUse) {
+            if (!accessibilityReady || shouldBlockForForegroundApps(accessibilityPackages,
+                    context.getPackageName(), getHomePackage(context), true, false,
+                    Collections.emptySet())) return false;
+            // The separately configured selected-apps filter retains its existing source.
+            if (!selectedFilterActive) return true;
+            blockDuringAnyAppUse = false;
+        }
         Set<String> foregroundPackages = getForegroundPackages(context);
         if (foregroundPackages == null) {
             // Fail closed when Usage Access cannot reliably identify the foreground app.

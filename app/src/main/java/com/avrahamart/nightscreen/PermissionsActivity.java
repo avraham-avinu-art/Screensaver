@@ -37,10 +37,12 @@ public class PermissionsActivity extends Activity {
 
     private TextView notificationStatus;
     private TextView usageStatus;
+    private TextView accessibilityStatus;
     private TextView overlayStatus;
     private TextView adminStatus;
     private Button notificationButton;
     private Button usageButton;
+    private Button accessibilityButton;
     private Button overlayButton;
     private Button adminButton;
     private DevicePolicyManager devicePolicyManager;
@@ -77,7 +79,7 @@ public class PermissionsActivity extends Activity {
 
         FrameLayout header = new FrameLayout(this);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        header.setPadding(dp(2), dp(8), dp(2), dp(8));
+        header.setPadding(dp(2), dp(12), dp(2), dp(12));
 
         LinearLayout titleBlock = new LinearLayout(this);
         titleBlock.setOrientation(LinearLayout.VERTICAL);
@@ -93,10 +95,15 @@ public class PermissionsActivity extends Activity {
         title.setTextDirection(View.TEXT_DIRECTION_RTL);
         titleBlock.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
-        titleBlock.setPadding(0, 0, dp(48), 0);
+        titleBlock.setPadding(0, 0, dp(46), 0);
         header.addView(titleBlock, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         SettingsUiScale.addBackButton(this, header, ON_SURFACE, this::finish);
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
+        View headerDivider = new View(this);
+        headerDivider.setBackgroundColor(CARD_OUTLINE);
+        LinearLayout.LayoutParams headerDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
+        headerDividerParams.bottomMargin = dp(8);
+        root.addView(headerDivider, headerDividerParams);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(false);
@@ -111,6 +118,7 @@ public class PermissionsActivity extends Activity {
 
         addNotificationPermissionCard(cards);
         addUsageAccessPermissionCard(cards);
+        addAccessibilityPermissionCard(cards);
         addOverlayPermissionCard(cards);
         addDeviceAdminPermissionCard(cards);
 
@@ -166,6 +174,19 @@ public class PermissionsActivity extends Activity {
                                 Toast.LENGTH_LONG).show();
                     }
                     openUsageAccessSettings();
+                });
+    }
+
+    private void addAccessibilityPermissionCard(LinearLayout parent) {
+        LinearLayout card = makeCard(parent, getString(R.string.accessibility_permission_title),
+                getString(R.string.accessibility_permission_description));
+        accessibilityStatus = addStatus(card);
+        accessibilityButton = addPermissionButton(card,
+                getString(R.string.accessibility_permission_enable), v -> {
+                    AppToast.makeText(this, getString(ActivityAccessibilityService.isEnabled(this)
+                            ? R.string.accessibility_permission_manage_hint
+                            : R.string.accessibility_permission_request), Toast.LENGTH_LONG).show();
+                    ActivityAccessibilityService.openSettings(this);
                 });
     }
 
@@ -291,6 +312,15 @@ public class PermissionsActivity extends Activity {
                 ? getString(R.string.permissions_activity_text_026)
                 : getString(R.string.permissions_activity_text_010));
         usageButton.setEnabled(true);
+
+        boolean accessibilityGranted = ActivityAccessibilityService.isEnabled(this);
+        accessibilityStatus.setText(accessibilityGranted
+                ? getString(R.string.accessibility_permission_granted)
+                : getString(R.string.permissions_activity_text_023));
+        accessibilityStatus.setTextColor(accessibilityGranted ? ACCENT : MUTED);
+        accessibilityButton.setText(accessibilityGranted
+                ? getString(R.string.accessibility_permission_manage)
+                : getString(R.string.accessibility_permission_enable));
 
         boolean overlayGranted = Settings.canDrawOverlays(this);
         overlayStatus.setText(overlayGranted
@@ -418,17 +448,17 @@ public class PermissionsActivity extends Activity {
         panel.setPadding(dp(20), dp(18), dp(20), dp(16));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(22), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.permissions_activity_text_036), 18, ON_SURFACE);
+        TextView title = textView(getString(R.string.permissions_activity_text_036), 20, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        title.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+        title.setGravity(Gravity.CENTER);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         title.setIncludeFontPadding(false);
         panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
         SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         TextView message = textView(
                 getString(R.string.permissions_activity_text_037),
-                15, MUTED);
+                17, MUTED);
         message.setGravity(Gravity.RIGHT | Gravity.TOP);
         message.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         message.setLineSpacing(dp(2), 1f);
@@ -446,6 +476,7 @@ public class PermissionsActivity extends Activity {
         actionsParams.topMargin = dp(18);
 
         Button cancel = makeButton(getString(R.string.permissions_activity_text_038));
+        cancel.setTextSize(18);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(20), CARD_OUTLINE));
         cancel.setTextColor(ON_SURFACE);
         LinearLayout.LayoutParams cancelParams =
@@ -455,6 +486,7 @@ public class PermissionsActivity extends Activity {
         cancel.setOnClickListener(v -> dialog.dismiss());
 
         Button confirm = makeButton(getString(R.string.permissions_activity_text_039));
+        confirm.setTextSize(18);
         LinearLayout.LayoutParams confirmParams =
                 new LinearLayout.LayoutParams(0, -1, 1f);
         confirmParams.leftMargin = dp(6);

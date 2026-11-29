@@ -46,6 +46,8 @@ public final class MonitorSettingsProvider extends ContentProvider {
                     prefs.getBoolean("autoStartOnWake", false));
             result.putBoolean("autoStartOnCharge",
                     prefs.getBoolean("autoStartOnCharge", false));
+            result.putBoolean("accessibilityDetection", prefs.getBoolean("accessibilityDetection", false));
+            if (prefs.getBoolean("accessibilityDetection", false)) ActivityAccessibilityService.writeState(result);
             result.putBoolean("autoStartOnIdle",
                     prefs.getBoolean("autoStartOnIdle", false));
             result.putBoolean("autoStartPaused",

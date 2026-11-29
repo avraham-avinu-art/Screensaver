@@ -86,6 +86,7 @@ public class SettingsActivity extends Activity {
     private Switch wakeOnTrackChangeToggle;
     private Switch autoStartOnIdleToggle;
     private Switch preventUseToggle;
+    private Switch accessibilityDetectionToggle;
     private Switch excludedAppsToggle;
     private TextView activityCapabilityNotice;
 
@@ -240,10 +241,10 @@ public class SettingsActivity extends Activity {
         GradientDrawable headerDividerGradient = new GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{SURFACE, CARD_OUTLINE, ACCENT, CARD_OUTLINE, SURFACE});
-        dashboardHeaderDivider.setBackground(headerDividerGradient);
+        dashboardHeaderDivider.setBackgroundColor(CARD_OUTLINE);
         LinearLayout.LayoutParams headerDividerParams =
                 new LinearLayout.LayoutParams(-1, dp(1));
-        headerDividerParams.bottomMargin = dp(17);
+        headerDividerParams.bottomMargin = dp(8);
         scrollContent.addView(dashboardHeaderDivider, headerDividerParams);
 
         content = new LinearLayout(this);
@@ -316,12 +317,12 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         screenHeader.setVisibility(View.VISIBLE);
         // The dashboard uses only the right-aligned "הגדרות" title.
         screenHeader.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        screenHeader.setPadding(dp(2), dp(7), dp(2), dp(4));
+        screenHeader.setPadding(dp(2), dp(12), dp(2), dp(12));
         screenSubtitle.setVisibility(View.GONE);
         screenTitle.setTextSize(24);
         headerBack.setVisibility(View.VISIBLE);
-        headerTitleBlock.setPadding(0, 0, dp(48), 0);
-        dashboardHeaderDivider.setVisibility(View.GONE);
+        headerTitleBlock.setPadding(0, 0, dp(46), 0);
+        dashboardHeaderDivider.setVisibility(View.VISIBLE);
         headerTitleBlock.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
@@ -458,7 +459,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 : category == CATEGORY_PLAYER ? R.string.settings_activity_text_009
                 : R.string.settings_activity_text_011));
         headerBack.setVisibility(View.VISIBLE);
-        dashboardHeaderDivider.setVisibility(View.GONE);
+        dashboardHeaderDivider.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
         content.setPadding(0, dp(10), 0, 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
@@ -702,7 +703,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setPadding(dp(16), dp(14), dp(16), dp(14));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.settings_activity_text_077), 18, ON_SURFACE);
+        TextView title = textView(getString(R.string.settings_activity_text_077), 20, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -711,7 +712,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
         EditText search = new EditText(this);
         search.setSingleLine(true);
-        search.setTextSize(15);
+        search.setTextSize(17);
         search.setTextColor(ON_SURFACE);
         search.setHintTextColor(MUTED);
         search.setHint(getString(R.string.settings_activity_text_280));
@@ -737,7 +738,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         final int[] activeFilter = {0};
         for (int i = 0; i < filterLabels.length; i++) {
             final int index = i;
-            TextView filter = textView(filterLabels[i], 14,
+            TextView filter = textView(filterLabels[i], 16,
                     index == activeFilter[0] ? Color.rgb(7, 31, 49) : ON_SURFACE);
             filter.setGravity(Gravity.CENTER);
             filter.setSingleLine(true);
@@ -754,7 +755,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             filterButtons[i] = filter;
         }
 
-        TextView loading = textView(getString(R.string.settings_activity_text_288), 13, MUTED);
+        TextView loading = textView(getString(R.string.settings_activity_text_288), 15, MUTED);
         loading.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams loadingParams = new LinearLayout.LayoutParams(-1, dp(34));
         loadingParams.topMargin = dp(4);
@@ -811,7 +812,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                     holder.icon.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
                     row.addView(holder.icon, new LinearLayout.LayoutParams(dp(30), dp(30)));
                     holder.check = new CheckBox(SettingsActivity.this);
-                    holder.check.setTextSize(14);
+                    holder.check.setTextSize(16);
                     holder.check.setTextColor(ON_SURFACE);
                     holder.check.setSingleLine(true);
                     holder.check.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -883,7 +884,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         list.setItemsCanFocus(false);
         listFrame.addView(list, new FrameLayout.LayoutParams(-1, -1));
 
-        TextView empty = textView(getString(R.string.settings_activity_text_281), 14, MUTED);
+        TextView empty = textView(getString(R.string.settings_activity_text_281), 16, MUTED);
         empty.setGravity(Gravity.CENTER);
         listFrame.addView(empty, new FrameLayout.LayoutParams(-1, -1));
         list.setEmptyView(empty);
@@ -938,13 +939,13 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
-        TextView save = textView(getString(R.string.settings_activity_text_079), 16,
+        TextView save = textView(getString(R.string.settings_activity_text_079), 18,
                 Color.rgb(7, 31, 49));
         save.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         save.setGravity(Gravity.CENTER);
         save.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
         save.setClickable(true);
-        TextView cancel = textView(getString(R.string.settings_activity_text_078), 16, ON_SURFACE);
+        TextView cancel = textView(getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -1137,6 +1138,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 "autoStartOnlyWhenLocked", false);
         addCheck(content, getString(R.string.settings_activity_text_129),
                 "preventAutoStartDuringUse", false);
+        addCheck(content, getString(R.string.accessibility_detection_title),
+                "accessibilityDetection", false);
         addCheck(content, getString(R.string.settings_activity_text_128),
                 "pauseWhenExcludedAppActive", false);
         if (currentSettingsGroup != null && currentSettingsGroup.getChildCount() > 1) {
@@ -1174,36 +1177,12 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(22), CARD_OUTLINE));
         if (Build.VERSION.SDK_INT >= 21) panel.setElevation(dp(3));
 
-        LinearLayout heading = new LinearLayout(this);
-        heading.setOrientation(LinearLayout.HORIZONTAL);
-        heading.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        heading.setGravity(Gravity.CENTER_VERTICAL);
-
-        FrameLayout iconShell = new FrameLayout(this);
-        iconShell.setBackgroundColor(Color.TRANSPARENT);
-        View resetIcon = makeIconGlyph("setting-reset-all", ACCENT);
-        iconShell.addView(resetIcon,
-                new FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER));
-        heading.addView(iconShell, new LinearLayout.LayoutParams(dp(46), dp(46)));
-
-        LinearLayout titleBlock = new LinearLayout(this);
-        titleBlock.setOrientation(LinearLayout.VERTICAL);
-        titleBlock.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        titleBlock.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView title = textView(
-                getString(R.string.settings_activity_text_290), 18, ON_SURFACE);
+        TextView title = textView(getString(R.string.settings_activity_text_290), 20, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        title.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+        title.setGravity(Gravity.CENTER);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         title.setIncludeFontPadding(false);
-        titleBlock.addView(title, new LinearLayout.LayoutParams(-1, -2));
-
-        LinearLayout.LayoutParams titleBlockParams =
-                new LinearLayout.LayoutParams(0, -2, 1f);
-        titleBlockParams.rightMargin = dp(1);
-        heading.addView(titleBlock, titleBlockParams);
-        panel.addView(heading, new LinearLayout.LayoutParams(-1, -2));
+        panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
         View divider = new View(this);
         divider.setBackgroundColor(CARD_OUTLINE);
@@ -1214,7 +1193,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.addView(divider, dividerParams);
 
         TextView message = textView(
-                getString(R.string.settings_activity_text_292), 15, ON_SURFACE);
+                getString(R.string.settings_activity_text_292), 17, ON_SURFACE);
         message.setGravity(Gravity.RIGHT | Gravity.TOP);
         message.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         message.setTextDirection(View.TEXT_DIRECTION_RTL);
@@ -1230,7 +1209,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.setPadding(dp(12), 0, dp(12), 0);
 
         TextView confirm = textView(
-                getString(R.string.settings_activity_text_293), 16, Color.rgb(7, 31, 49));
+                getString(R.string.settings_activity_text_293), 18, Color.rgb(7, 31, 49));
         confirm.setGravity(Gravity.CENTER);
         confirm.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         confirm.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
@@ -1238,7 +1217,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         confirm.setFocusable(true);
 
         TextView cancel = textView(
-                getString(R.string.settings_activity_text_078), 16, ON_SURFACE);
+                getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -1254,7 +1233,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
         LinearLayout.LayoutParams actionsParams =
                 new LinearLayout.LayoutParams(-1, dp(40));
-        actionsParams.topMargin = dp(10);
+        actionsParams.topMargin = dp(28);
         panel.addView(actions, actionsParams);
 
         dialog.setView(panel);
@@ -1358,6 +1337,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                         || "batteryProtectionThreshold".equals(key)) return getString(R.string.settings_activity_text_143);
                 if ("pauseWhenExcludedAppActive".equals(key)
                         || "preventAutoStartDuringUse".equals(key)
+                        || "accessibilityDetection".equals(key)
                         || "autoStartOnlyWhenLocked".equals(key)) {
                     return getString(R.string.settings_activity_text_144);
                 }
@@ -1419,6 +1399,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             case "batteryProtectionEnabled":
             case "useAndroidDreamForCharging":
             case "autoStartOnlyWhenLocked":
+            case "accessibilityDetection":
             case "preventAutoStartDuringUse":
             case "pauseWhenExcludedAppActive":
             case "settingsButtonAlwaysVisible":
@@ -1537,6 +1518,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private String settingDescription(String key) {
+        if ("accessibilityDetection".equals(key)) return getString(R.string.accessibility_detection_description);
         if ("resetAllSettings".equals(key)) return getString(R.string.settings_activity_text_314);
         if ("showHebrew".equals(key)) return getString(R.string.settings_activity_text_145);
         if ("showGregorian".equals(key)) return getString(R.string.settings_activity_text_146);
@@ -1619,6 +1601,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         if ("wakeOnTrackChange".equals(key)) wakeOnTrackChangeToggle = toggle;
         if ("autoStartOnIdle".equals(key)) autoStartOnIdleToggle = toggle;
         if ("preventAutoStartDuringUse".equals(key)) preventUseToggle = toggle;
+        if ("accessibilityDetection".equals(key)) accessibilityDetectionToggle = toggle;
         if ("pauseWhenExcludedAppActive".equals(key)) excludedAppsToggle = toggle;
         toggle.setChecked(getBool(key, defaultValue));
         if (Build.VERSION.SDK_INT >= 21) {
@@ -1650,7 +1633,12 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
             } catch (Throwable ignored) {
             }
-            if ("useAndroidDreamForCharging".equals(key)) {
+            if ("accessibilityDetection".equals(key)) {
+                String disabled = PermissionDependencySync.disableFeaturesWithoutPermissions(this);
+                if (!disabled.isEmpty()) AppToast.makeText(this, disabled, Toast.LENGTH_LONG).show();
+                refreshPermissionDependentToggles();
+                LockScreenMonitorService.sync(this);
+            } else if ("useAndroidDreamForCharging".equals(key)) {
                 prefs.edit().putBoolean("autoStartOverlayPermissionPending", false).apply();
                 LockScreenMonitorService.sync(this);
                 if (checked) {
@@ -1859,8 +1847,12 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         final int selectedPosition = selectedIndex(key, values);
         // The two night-mode hour selectors use a slightly shorter closed
         // control; keep enough room for the displayed hour and chevron.
-        final int visibleWidth = Math.max(dp(108),
-                spinnerVisibleWidthForOption(names[selectedPosition]) - dp(12));
+        Paint optionPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        optionPaint.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        optionPaint.setTextSize(15f * getResources().getDisplayMetrics().scaledDensity);
+        float optionWidth = 0f;
+        for (String name : names) optionWidth = Math.max(optionWidth, optionPaint.measureText(name));
+        final int visibleWidth = (int) Math.ceil(optionWidth) + dp(42);
         final int dropdownWidth = dropdownWidthForOptions(names);
 
         LinearLayout row = new LinearLayout(this);
@@ -1899,7 +1891,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             }
         };
         spinner.setAdapter(adapter);
-        spinner.setPadding(dp(7), 0, dp(7), 0);
+        spinner.setPadding(dp(26), 0, dp(5), 0);
         spinner.setBackgroundColor(Color.TRANSPARENT);
         spinner.setDropDownWidth(Math.max(dropdownWidth, visibleWidth));
         if (Build.VERSION.SDK_INT >= 16) {
@@ -1916,7 +1908,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         FrameLayout.LayoutParams dropdownIconParams =
                 new FrameLayout.LayoutParams(dp(18), dp(18),
                         Gravity.LEFT | Gravity.CENTER_VERTICAL);
-        dropdownIconParams.leftMargin = dp(8);
+        dropdownIconParams.leftMargin = dp(4);
         spinnerContainer.addView(dropdownIcon, dropdownIconParams);
 
         LinearLayout.LayoutParams spinnerParams =
@@ -2535,28 +2527,15 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         panel.setClipToPadding(false);
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView heading = textView(getString(R.string.settings_activity_text_243), 18, ON_SURFACE);
+        TextView heading = textView(getString(R.string.settings_activity_text_243), 20, ON_SURFACE);
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         heading.setGravity(Gravity.CENTER);
         heading.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         panel.addView(heading, new LinearLayout.LayoutParams(-1, dp(30)));
         SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
-        LinearLayout sampleRow = new LinearLayout(this);
-        sampleRow.setOrientation(LinearLayout.HORIZONTAL);
-        sampleRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        sampleRow.setGravity(Gravity.CENTER_VERTICAL);
         View colorPreview = new View(this);
-        LinearLayout.LayoutParams previewParams =
-                new LinearLayout.LayoutParams(-1, dp(34));
         colorPreview.setBackground(makeCustomColorPreview(current));
-        // Reduce only the preview width to 75%; preserve its original height.
-        colorPreview.setScaleX(0.75f);
-        sampleRow.addView(colorPreview, previewParams);
-        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, dp(40));
-        // Add a little breathing room between the dialog heading and the color sample.
-        sampleParams.topMargin = dp(6);
-        panel.addView(sampleRow, sampleParams);
 
         String[] captions = {getString(R.string.settings_activity_text_245), getString(R.string.settings_activity_text_246), getString(R.string.settings_activity_text_247)};
         int[] maxes = {359, 100, 100};
@@ -2581,9 +2560,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             // Align both the right-side label and left-side value with the SeekBar's
             // usable track area, which is inset by 12dp on each side.
             captionRow.setPadding(dp(12), 0, dp(12), 0);
-            TextView caption = textView(captions[i], 16, ON_SURFACE);
+            TextView caption = textView(captions[i], 18, ON_SURFACE);
             captionRow.addView(caption, new LinearLayout.LayoutParams(0, dp(24), 1f));
-            TextView value = textView("", 14, ACCENT);
+            TextView value = textView("", 16, ACCENT);
             value.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
             value.setTextDirection(View.TEXT_DIRECTION_LTR);
             captionRow.addView(value, new LinearLayout.LayoutParams(-2, dp(24)));
@@ -2619,19 +2598,32 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             panel.addView(control, controlParams);
         }
 
+        LinearLayout sampleRow = new LinearLayout(this);
+        sampleRow.setOrientation(LinearLayout.HORIZONTAL);
+        sampleRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        sampleRow.setGravity(Gravity.CENTER);
+        TextView sampleLabel = textView(getString(R.string.custom_color_sample), 18, ON_SURFACE);
+        sampleRow.addView(sampleLabel, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(dp(42), dp(26));
+        previewParams.rightMargin = dp(10);
+        sampleRow.addView(colorPreview, previewParams);
+        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, dp(38));
+        sampleParams.topMargin = dp(4);
+        panel.addView(sampleRow, sampleParams);
+
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
         // Keep the outer edges of both action buttons aligned with the SeekBar track.
         actions.setPadding(dp(12), 0, dp(12), 0);
-        TextView save = textView(getString(R.string.settings_activity_text_079), 16, Color.rgb(7, 31, 49));
+        TextView save = textView(getString(R.string.settings_activity_text_079), 18, Color.rgb(7, 31, 49));
         save.setGravity(Gravity.CENTER);
         save.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         save.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
         save.setClickable(true);
         save.setFocusable(true);
-        TextView cancel = textView(getString(R.string.settings_activity_text_078), 16, ON_SURFACE);
+        TextView cancel = textView(getString(R.string.settings_activity_text_078), 18, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -2648,7 +2640,10 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actionsParams.topMargin = dp(6);
         panel.addView(actions, actionsParams);
 
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(panel).create();
+        ScrollView dialogScroll = new ScrollView(this);
+        dialogScroll.setVerticalScrollBarEnabled(false);
+        dialogScroll.addView(panel, new ScrollView.LayoutParams(-1, -2));
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(dialogScroll).create();
         save.setOnClickListener(v -> {
             int selected = Color.HSVToColor(hsv);
             persistOption(key, String.format(Locale.US, "#%08X", selected));
@@ -2669,7 +2664,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             int screenHeight = getResources().getDisplayMetrics().heightPixels;
             window.setLayout(Math.min(dp(390),
                     getResources().getDisplayMetrics().widthPixels - dp(36)),
-                    Math.min(dp(430), Math.max(dp(300), screenHeight - dp(100))));
+                    Math.min(dp(470), Math.max(dp(250), screenHeight - dp(80))));
         }
     }
 
@@ -2683,11 +2678,16 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private boolean requestMissingFeaturePermission(String key, Switch toggle) {
         boolean idle = "autoStartOnIdle".equals(key);
-        boolean filter = "preventAutoStartDuringUse".equals(key)
-                || "pauseWhenExcludedAppActive".equals(key);
+        boolean mode = "accessibilityDetection".equals(key);
+        boolean useProtection = "preventAutoStartDuringUse".equals(key);
+        boolean filter = "pauseWhenExcludedAppActive".equals(key);
+        boolean useAccessibility = getBool("accessibilityDetection", false);
+        boolean needsAccessibility = mode || (useAccessibility && (idle || useProtection));
+        boolean needsUsage = filter || (!useAccessibility && (idle || useProtection));
         boolean track = "wakeOnTrackChange".equals(key) && getBool("showPlayer", false);
-        if (!idle && !filter && !track) return false;
-        String stage = (idle || filter) && !hasUsageAccess() ? "usage"
+        if (!idle && !filter && !track && !mode && !useProtection) return false;
+        String stage = needsAccessibility && !ActivityAccessibilityService.isEnabled(this) ? "accessibility"
+                : needsUsage && !hasUsageAccess() ? "usage"
                 : track && !hasNotificationAccess() ? "notification"
                 : (idle || track) && !hasBackgroundActivityStartPermission() ? "overlay" : "";
         if (stage.isEmpty()) return false;
@@ -2699,6 +2699,10 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private boolean openFeaturePermissionStage(String stage, String key) {
+        if ("accessibility".equals(stage)) {
+            AppToast.makeText(this, getString(R.string.accessibility_permission_request), Toast.LENGTH_LONG).show();
+            return ActivityAccessibilityService.openSettings(this);
+        }
         if ("overlay".equals(stage)) {
             AppToast.makeText(this, getString(R.string.settings_activity_text_282),
                     Toast.LENGTH_LONG).show();
@@ -2733,12 +2737,17 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         if (key.isEmpty()) return false;
         boolean idle = "autoStartOnIdle".equals(key);
         boolean track = "wakeOnTrackChange".equals(key);
-        boolean filter = "preventAutoStartDuringUse".equals(key)
-                || "pauseWhenExcludedAppActive".equals(key);
-        boolean granted = "usage".equals(stage) ? hasUsageAccess()
+        boolean mode = "accessibilityDetection".equals(key);
+        boolean useProtection = "preventAutoStartDuringUse".equals(key);
+        boolean filter = "pauseWhenExcludedAppActive".equals(key);
+        boolean useAccessibility = getBool("accessibilityDetection", false);
+        boolean needsAccessibility = mode || (useAccessibility && (idle || useProtection));
+        boolean needsUsage = filter || (!useAccessibility && (idle || useProtection));
+        boolean granted = "accessibility".equals(stage) ? ActivityAccessibilityService.isEnabled(this)
+                : "usage".equals(stage) ? hasUsageAccess()
                 : "notification".equals(stage) ? hasNotificationAccess()
                 : "overlay".equals(stage) && hasBackgroundActivityStartPermission();
-        if (!granted || (!idle && !track && !filter)
+        if (!granted || (!idle && !track && !filter && !mode && !useProtection)
                 || (track && !getBool("showPlayer", false))) {
             clearPendingFeaturePermission();
             return false;
@@ -2749,7 +2758,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             clearPendingFeaturePermission();
             return false;
         }
-        boolean ready = (!(idle || filter) || hasUsageAccess())
+        boolean ready = (!needsUsage || hasUsageAccess())
+                && (!needsAccessibility || ActivityAccessibilityService.isEnabled(this))
                 && (!track || hasNotificationAccess());
         clearPendingFeaturePermission();
         if (ready) {
@@ -2760,6 +2770,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private void refreshPermissionDependentToggles() {
+        setSwitchSilently(accessibilityDetectionToggle, getBool("accessibilityDetection", false));
         setSwitchSilently(preventUseToggle, getBool("preventAutoStartDuringUse", false));
         setSwitchSilently(excludedAppsToggle, getBool("pauseWhenExcludedAppActive", false));
         if (showPlayerToggle != null) {
@@ -3175,7 +3186,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private void styleDropdownOptionText(TextView view, boolean selectedOption) {
         view.setTextColor(selectedOption ? Color.rgb(7, 31, 49) : ON_SURFACE);
-        view.setTextSize(15);
+        view.setTextSize(17);
         view.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         view.setIncludeFontPadding(false);
         view.setGravity(Gravity.CENTER);
@@ -3205,7 +3216,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private int dropdownWidthForOptions(String[] names) {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setTextSize(15f * getResources().getDisplayMetrics().scaledDensity);
+        paint.setTextSize(17f * getResources().getDisplayMetrics().scaledDensity);
         float longestText = 0f;
         for (String name : names) {
             if (name != null) longestText = Math.max(longestText, paint.measureText(name));
