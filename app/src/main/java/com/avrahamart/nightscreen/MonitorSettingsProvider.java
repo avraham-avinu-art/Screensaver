@@ -25,9 +25,21 @@ public final class MonitorSettingsProvider extends ContentProvider {
     static final String METHOD_CLAIM_SCREEN_OFF_SUPPRESS = "claimScreenOffAutoStartSuppress";
     private static final Object LOCK_MUTEX = new Object();
 
+    private SharedPreferences.OnSharedPreferenceChangeListener settingsListener;
     @Override
     public boolean onCreate() {
-        return getContext() != null;
+        Context context = getContext();
+        if (context == null) return false;
+        settingsListener = (prefs, key) -> {
+            if (key == null || "wakeOnTrackChange".equals(key) || "showPlayer".equals(key)
+                    || "autoStartPaused".equals(key) || "autoStartOnCharge".equals(key)
+                    || "useAndroidDreamForCharging".equals(key)) {
+                context.getContentResolver().notifyChange(android.net.Uri.parse("content://" + AUTHORITY), null);
+            }
+        };
+        context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                .registerOnSharedPreferenceChangeListener(settingsListener);
+        return true;
     }
 
     @Override
@@ -38,6 +50,10 @@ public final class MonitorSettingsProvider extends ContentProvider {
 
         if (METHOD_READ.equals(method)) {
             Bundle result = new Bundle();
+            result.putBoolean("screensaverVisible", ScreensaverSession.isVisible());
+            result.putBoolean("batteryProtectionEnabled", prefs.getBoolean("batteryProtectionEnabled", false));
+            result.putString("batteryProtectionAction", prefs.getString("batteryProtectionAction", "dim"));
+            result.putInt("batteryProtectionThreshold", prefs.getInt("batteryProtectionThreshold", 20));
             result.putBoolean("autoStartOnDeviceLock",
                     prefs.getBoolean("autoStartOnDeviceLock", false));
             result.putBoolean("autoStartOnBoot",
@@ -97,20 +113,23 @@ public final class MonitorSettingsProvider extends ContentProvider {
 
         if (METHOD_SET_SCREEN_OFF_SUPPRESS.equals(method)) {
             boolean enabled = extras != null && extras.getBoolean("enabled", false);
-            boolean saved = prefs.edit()
-                    .putBoolean("suppressNextDeviceLockScreenOff", enabled)
-                    .commit();
-            return resultBoolean("saved", saved);
+            synchronized (LOCK_MUTEX) {
+                SharedPreferences.Editor editor = prefs.edit().putBoolean("suppressNextDeviceLockScreenOff", enabled);
+                if (enabled) editor.putLong("screenOffSuppressCreatedWall", System.currentTimeMillis());
+                else editor.remove("screenOffSuppressCreatedWall");
+                return resultBoolean("saved", editor.commit());
+            }
         }
 
         if (METHOD_CLAIM_SCREEN_OFF_SUPPRESS.equals(method)) {
             synchronized (LOCK_MUTEX) {
                 boolean pending = prefs.getBoolean("suppressNextDeviceLockScreenOff", false);
                 if (!pending) return resultBoolean("suppressed", false);
-                boolean saved = prefs.edit()
-                        .remove("suppressNextDeviceLockScreenOff")
-                        .commit();
-                return resultBoolean("suppressed", saved);
+                long age = System.currentTimeMillis() - prefs.getLong("screenOffSuppressCreatedWall", 0L);
+                boolean valid = ScreensaverSession.isVisible() || (age >= 0L && age <= 30_000L);
+                boolean saved = prefs.edit().remove("suppressNextDeviceLockScreenOff")
+                        .remove("screenOffSuppressCreatedWall").commit();
+                return resultBoolean("suppressed", valid && saved);
             }
         }
 

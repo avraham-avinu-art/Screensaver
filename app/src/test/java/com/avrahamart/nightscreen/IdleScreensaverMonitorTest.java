@@ -45,6 +45,20 @@ public final class IdleScreensaverMonitorTest {
         assertEquals(130L, IdleScreensaverMonitor.latestIdleStart(100L, 150L, 130L));
     }
 
+    @Test public void clockJumpIsDetectedWithoutConfusingNormalElapsedTime() {
+        assertFalse(IdleScreensaverMonitor.clockChanged(1000, 100, 3000, 2100));
+        assertTrue(IdleScreensaverMonitor.clockChanged(1000, 100, 30000, 2100));
+        assertTrue(IdleScreensaverMonitor.clockChanged(30000, 100, 1000, 2100));
+    }
+    @Test public void failedLaunchHasBoundedWait() {
+        assertFalse(IdleScreensaverMonitor.launchTimedOut(100, 10099));
+        assertTrue(IdleScreensaverMonitor.launchTimedOut(100, 10100));
+    }
+    @Test public void accessibilityPollingApproachesTheSelectedDeadline() {
+        assertEquals(30000L, IdleScreensaverMonitor.accessibilityPollDelay(1000, 1000, 60000));
+        assertEquals(5000L, IdleScreensaverMonitor.accessibilityPollDelay(1000, 56000, 60000));
+        assertEquals(2000L, IdleScreensaverMonitor.accessibilityPollDelay(1000, 61000, 60000));
+    }
     @Test
     public void invalidIdleDurationNeverLaunches() {
         assertFalse(IdleScreensaverMonitor.shouldLaunch(

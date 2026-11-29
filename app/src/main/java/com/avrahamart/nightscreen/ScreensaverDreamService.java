@@ -53,16 +53,38 @@ public final class ScreensaverDreamService extends DreamService {
     private long currentMediaDurationMs;
     private boolean lastPlaybackActive;
 
+    private long lastDisplayMinute = -1;
+    private boolean displayReceiverRegistered;
+    private final android.content.BroadcastReceiver displayReceiver = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(android.content.Context context, Intent intent) {
+            if (!dreamActive || displayView == null) return;
+            if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
+            lastDisplayMinute = System.currentTimeMillis() / 60_000L;
+            displayView.updateClock();
+            displayView.applyScreenAppearance(getWindow());
+            handler.removeCallbacks(tick);
+            handler.post(tick);
+        }
+    };
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!dreamActive || displayView == null) return;
-            displayView.updateClock();
-            displayView.applyScreenAppearance(getWindow());
-            if (mediaController != null && hasExpiredIntroWindow()) {
-                renderMedia(mediaController);
+            long wall = System.currentTimeMillis();
+            long minute = wall / 60_000L;
+            if (minute != lastDisplayMinute) {
+                if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
+                lastDisplayMinute = minute;
+                displayView.updateClock();
+                displayView.applyScreenAppearance(getWindow());
             }
-            updateMediaProgress();
-            handler.postDelayed(this, 1000L);
+            if (mediaController != null && hasExpiredIntroWindow()) renderMedia(mediaController);
+            boolean progress = mediaProgressNeedsTick();
+            if (progress) updateMediaProgress();
+            long delay = Math.max(250L, 60_000L - wall % 60_000L + 40L);
+            if (progress || playerIntroWindowVisible || controlsIntroWindowVisible && controlsIntroWindowDeadline > 0)
+                delay = Math.min(delay, 1000L);
+            handler.removeCallbacks(this);
+            handler.postDelayed(this, delay);
         }
     };
 
@@ -70,7 +92,9 @@ public final class ScreensaverDreamService extends DreamService {
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
-        if (prefs.getBoolean("autoStartPaused", false)) {
+        if (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
+                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getInt("batteryProtectionThreshold", 20))) {
             finish();
             return;
         }
@@ -134,15 +158,30 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
-        if (prefs != null && prefs.getBoolean("autoStartPaused", false)) {
+        if (prefs != null && (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
+                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getInt("batteryProtectionThreshold", 20)))) {
             // Android Dream activation is also automatic; end it while paused.
             finish();
             return;
         }
         hideSystemUi();
         dreamActive = true;
+        lastDisplayMinute = -1;
+        ScreensaverSession.setDreamVisible(true);
         if (prefs != null && preferenceListener != null) {
             prefs.registerOnSharedPreferenceChangeListener(preferenceListener);
+        }
+        android.content.IntentFilter filter = new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+        filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+        filter.addAction(Intent.ACTION_DATE_CHANGED);
+        if (!displayReceiverRegistered) {
+            try {
+                if (Build.VERSION.SDK_INT >= 33) registerReceiver(displayReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+                else registerReceiver(displayReceiver, filter);
+                displayReceiverRegistered = true;
+            } catch (RuntimeException ignored) { }
         }
         registerActiveSessionsListener();
         handler.removeCallbacks(tick);
@@ -153,7 +192,13 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDreamingStopped() {
         dreamActive = false;
-        handler.removeCallbacks(tick);
+        ScreensaverSession.setDreamVisible(false);
+        if (displayReceiverRegistered) {
+            try { unregisterReceiver(displayReceiver); } catch (RuntimeException ignored) { }
+            displayReceiverRegistered = false;
+        }
+        if (displayView != null) { displayView.suspendAnimations(); displayView.applyMediaFrame(false, null); }
+        handler.removeCallbacksAndMessages(null);
         if (prefs != null && preferenceListener != null) {
             prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener);
         }
@@ -165,7 +210,13 @@ public final class ScreensaverDreamService extends DreamService {
     @Override
     public void onDetachedFromWindow() {
         dreamActive = false;
-        handler.removeCallbacks(tick);
+        ScreensaverSession.setDreamVisible(false);
+        if (displayReceiverRegistered) {
+            try { unregisterReceiver(displayReceiver); } catch (RuntimeException ignored) { }
+            displayReceiverRegistered = false;
+        }
+        if (displayView != null) { displayView.suspendAnimations(); displayView.applyMediaFrame(false, null); }
+        handler.removeCallbacksAndMessages(null);
         unregisterActiveSessionsListener();
         detachMediaController();
         if (prefs != null && preferenceListener != null) {
@@ -405,7 +456,9 @@ public final class ScreensaverDreamService extends DreamService {
     }
 
     private void renderMedia(MediaController selected) {
-        if (displayView == null || selected == null) return;
+        if (!dreamActive || displayView == null || selected == null) return;
+        handler.removeCallbacks(tick);
+        handler.postDelayed(tick, 1000L);
         PlaybackState state = selected.getPlaybackState();
         MediaMetadata metadata = selected.getMetadata();
         if (state == null) {
@@ -467,7 +520,7 @@ public final class ScreensaverDreamService extends DreamService {
         boolean introOnly = getBool("showPlayerOnlyAtStart", false);
         boolean playerVisible = !introOnly || isPlayerIntroWindowOpen();
         displayView.setMediaText(title, artist, getBool("showDetails", true) && !artist.isEmpty());
-        displayView.setMediaArtwork(currentArtwork(), true);
+        displayView.setMediaArtwork(playerVisible ? currentArtwork() : null, playerVisible);
         displayView.setPlayerVisible(playerVisible);
 
         String controlsMode = getString("playerControlsDisplayMode", "on");
@@ -580,6 +633,15 @@ public final class ScreensaverDreamService extends DreamService {
 
     private long lastTrackPositionMs = -1L;
 
+    private boolean mediaProgressNeedsTick() {
+        if (mediaController == null || displayView == null || displayView.mediaProgressRow.getVisibility() != View.VISIBLE
+                || currentMediaDurationMs <= 0L) return false;
+        try {
+            PlaybackState state = mediaController.getPlaybackState();
+            return state != null && state.getState() == PlaybackState.STATE_PLAYING;
+        } catch (RuntimeException ignored) { return false; }
+    }
+
     private void updateMediaProgress() {
         if (displayView == null || mediaController == null || currentMediaDurationMs <= 0L) return;
         try {
@@ -599,7 +661,7 @@ public final class ScreensaverDreamService extends DreamService {
     }
 
     private Bitmap currentArtwork() {
-        if (mediaController == null) return null;
+        if (mediaController == null || !getBool("frameEnabled", false) || !getBool("frameUseAlbumArt", true)) return null;
         try {
             MediaMetadata metadata = mediaController.getMetadata();
             Bitmap artwork = metadata == null ? null

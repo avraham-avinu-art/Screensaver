@@ -22,7 +22,7 @@ final class SettingsUiScale {
     private SettingsUiScale() {}
 
     static final int CONFIRMATION_MESSAGE_GAP_DP = 22;
-    private static final int FIXED_HEADER_GAP_DP = 7;
+    private static final int TOTAL_HEADER_GAP_DP = 7;
 
     static Context wrap(Context base) {
         Configuration config = new Configuration(base.getResources().getConfiguration());
@@ -127,10 +127,37 @@ final class SettingsUiScale {
         return back;
     }
 
-    // This spacer is a sibling of the ScrollView, so its height never scrolls.
+    // Android 15+ can enforce a transparent status bar. Paint the top inset
+    // behind the system icons to match the header, without changing the body.
+    static void applySystemBarBackground(LinearLayout root, int bodyColor, int headerColor) {
+        root.setBackground(new Drawable() {
+            private final Paint paint = new Paint();
+            @Override public void draw(Canvas canvas) {
+                Rect b = getBounds();
+                paint.setColor(bodyColor);
+                canvas.drawRect(b, paint);
+                paint.setColor(headerColor);
+                canvas.drawRect(b.left, b.top, b.right,
+                        Math.min(b.bottom, b.top + root.getPaddingTop()), paint);
+            }
+            @Override public void setAlpha(int alpha) { }
+            @Override public void setColorFilter(ColorFilter filter) { }
+            @Override public int getOpacity() { return PixelFormat.OPAQUE; }
+        });
+    }
+
+    private static int fixedHeaderGapPx(Context context) {
+        return (dp(context, TOTAL_HEADER_GAP_DP) + 1) / 2;
+    }
+
+    static int scrollingHeaderGapPx(Context context) {
+        return dp(context, TOTAL_HEADER_GAP_DP) - fixedHeaderGapPx(context);
+    }
+
+    // Half stays outside the ScrollView, and half scrolls with its content.
     static void addFixedHeaderGap(Context context, LinearLayout root) {
         View gap = new View(context);
-        root.addView(gap, new LinearLayout.LayoutParams(-1, dp(context, FIXED_HEADER_GAP_DP)));
+        root.addView(gap, new LinearLayout.LayoutParams(-1, fixedHeaderGapPx(context)));
     }
 
     static void addConfirmationDivider(Context context, LinearLayout panel, int color) {

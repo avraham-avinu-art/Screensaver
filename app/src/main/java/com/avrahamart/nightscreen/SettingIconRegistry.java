@@ -59,6 +59,8 @@ final class SettingIconRegistry {
             "screenBackgroundColor",
             "fontColor",
             "frameColor",
+            "batteryProtectionAction",
+            "displayProfiles",
             "resetAllSettings"
     };
 
@@ -124,6 +126,8 @@ final class SettingIconRegistry {
             case "screenBackgroundColor": return "palette";
             case "fontColor": return "paint-roller";
             case "frameColor": return "pipette";
+            case "batteryProtectionAction": return "setting-battery-action";
+            case "displayProfiles": return "setting-display-profiles";
             case "resetAllSettings": return "setting-reset-all";
             default:
                 throw new IllegalArgumentException("Unknown setting key: " + key);

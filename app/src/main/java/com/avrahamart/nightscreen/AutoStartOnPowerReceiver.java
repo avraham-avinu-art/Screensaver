@@ -57,7 +57,7 @@ public final class AutoStartOnPowerReceiver extends BroadcastReceiver {
         if (settings == null) return;
 
         if (Intent.ACTION_POWER_CONNECTED.equals(action)) {
-            if (!settings.autoStartOnCharge || settings.useAndroidDreamForCharging) return;
+            if (!settings.autoStartOnCharge || settings.useAndroidDreamForCharging || settings.screensaverVisible) return;
             if (!AutoStartConditions.canActivate(context, settings)) return;
             if (!canLaunchFromBackground(context)) return;
             if (!claimPowerConnectedEvent(context)) return;
@@ -113,7 +113,7 @@ public final class AutoStartOnPowerReceiver extends BroadcastReceiver {
     private void launchOnDeviceLockIfStillLocked(Context context) {
         MonitorSettingsSnapshot settings = MonitorSettingsSnapshot.read(context);
         if (!LockScreenMonitorService.isLockMonitoringActive()
-                || settings == null || !settings.autoStartOnDeviceLock
+                || settings == null || settings.screensaverVisible || !settings.autoStartOnDeviceLock
                 || settings.deviceLockActivationConsumed
                 || !AutoStartConditions.canActivate(context, settings)) return;
 
@@ -159,6 +159,7 @@ public final class AutoStartOnPowerReceiver extends BroadcastReceiver {
                         settings.deviceLockActivationConsumed,
                         deepSleep);
         if (!afterDeepSleep
+                || settings.screensaverVisible
                 || !AutoStartConditions.canActivate(context, settings)
                 || !LockScreenMonitorService.isLockMonitoringActive()
                 || isMainActivityVisible(context)

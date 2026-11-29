@@ -115,12 +115,15 @@ public class MainActivity extends Activity {
                     scheduleAutoOff(true);
                 }
             } else if (Intent.ACTION_BATTERY_CHANGED.equals(action)) {
+                if (BatteryProtection.shouldClose(MainActivity.this, prefs)) { finish(); return; }
                 updateChargingBatteryDisplay();
+                if (mainActivityResumed) applyScreenAppearance();
             } else if (Intent.ACTION_TIME_TICK.equals(action)
                     || Intent.ACTION_TIME_CHANGED.equals(action)
                     || Intent.ACTION_DATE_CHANGED.equals(action)
                     || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
                 updateClock();
+                applyScreenAppearance();
                 scheduleNextClockUpdate();
             } else if (Intent.ACTION_SCREEN_OFF.equals(action)) {
                 lastScreenOffElapsedRealtime = SystemClock.elapsedRealtime();
@@ -479,7 +482,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (BatteryProtection.shouldClose(this, prefs)) { finish(); return; }
         mainActivityResumed = true;
+        ScreensaverSession.setActivityVisible(true);
         mainActivityPausedByDeviceLock = false;
         String disabledFeatures =
                 PermissionDependencySync.disableFeaturesWithoutPermissions(this);
@@ -538,11 +543,15 @@ public class MainActivity extends Activity {
         mainActivityPausedByDeviceLock =
                 keyguardManager != null && keyguardManager.isKeyguardLocked();
         mainActivityResumed = false;
+        ScreensaverSession.setActivityVisible(false);
         stopClockUpdates();
+        if (displayView != null) displayView.suspendAnimations();
         handler.removeCallbacks(mediaSessionRefreshRunnable);
         stopMediaProgressTicker();
         unregisterActiveSessionsListener();
         detachMediaController();
+        currentAlbumArt = null;
+        if (displayView != null) displayView.applyMediaFrame(false, null);
         super.onPause();
     }
 
@@ -569,6 +578,7 @@ public class MainActivity extends Activity {
         stopTitleMarquee();
         stopArtistMarquee();
         detachMediaController();
+        handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
 
@@ -1435,7 +1445,6 @@ public class MainActivity extends Activity {
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_USER_PRESENT);
-        filter.addAction(Intent.ACTION_TIME_TICK);
         filter.addAction(Intent.ACTION_TIME_CHANGED);
         filter.addAction(Intent.ACTION_DATE_CHANGED);
         filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
@@ -2362,6 +2371,10 @@ public class MainActivity extends Activity {
 
     
     private void updateAlbumArtwork(MediaMetadata metadata) {
+        if (!getBool("frameEnabled", false) || !getBool("frameUseAlbumArt", true)) {
+            currentAlbumArt = null;
+            return;
+        }
         Bitmap artwork = null;
         if (metadata != null) {
             try { artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART); }
@@ -2375,7 +2388,9 @@ public class MainActivity extends Activity {
                 catch (Throwable ignored) {}
             }
         }
-        currentAlbumArt = artwork != null && !artwork.isRecycled() ? artwork : null;
+        currentAlbumArt = getBool("frameEnabled", false) && getBool("frameUseAlbumArt", true)
+                ? ArtworkMemory.fit(artwork, mediaMirror == null ? 0 : mediaMirror.getWidth(),
+                mediaMirror == null ? 0 : mediaMirror.getHeight()) : null;
         if (mediaMirror != null) {
             boolean active = mediaController != null && hasUsableMediaSession(mediaController);
             applyMediaFrame(active);
@@ -2394,6 +2409,7 @@ public class MainActivity extends Activity {
         lastObservedTrackPositionMs = -1L;
         lastPlaybackWasActive = false;
         currentAlbumArt = null;
+        if (displayView != null) displayView.applyMediaFrame(false, null);
         if (mediaMirror != null) mediaMirror.setVisibility(View.GONE);
         stopTitleMarquee();
         stopArtistMarquee();

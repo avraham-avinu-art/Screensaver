@@ -58,21 +58,32 @@ public class PermissionsActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
-        window.setStatusBarColor(SURFACE);
+        window.setStatusBarColor(CARD_SURFACE);
         window.setNavigationBarColor(SURFACE);
         window.getDecorView().setSystemUiVisibility(0);
+        if (Build.VERSION.SDK_INT >= 29) window.setStatusBarContrastEnforced(false);
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setTextDirection(View.TEXT_DIRECTION_RTL);
-        root.setBackgroundColor(SURFACE);
+        SettingsUiScale.applySystemBarBackground(root, SURFACE, CARD_SURFACE);
         root.setPadding(0, 0, 0, 0);
         if (Build.VERSION.SDK_INT >= 21) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
-                int topInset = insets.getSystemWindowInsetTop();
-                int bottomInset = insets.getSystemWindowInsetBottom();
-                view.setPadding(0, topInset, 0, bottomInset);
+                if (Build.VERSION.SDK_INT >= 30) {
+                    int bars = android.view.WindowInsets.Type.statusBars()
+                            | android.view.WindowInsets.Type.navigationBars();
+                    android.graphics.Insets stable = insets.getInsetsIgnoringVisibility(bars);
+                    view.setPadding(0, stable.top, 0, stable.bottom);
+                    return new android.view.WindowInsets.Builder(insets)
+                            .setInsets(bars, android.graphics.Insets.NONE)
+                            .setInsetsIgnoringVisibility(bars, android.graphics.Insets.NONE)
+                            .build();
+                }
+                view.setPadding(0, insets.getSystemWindowInsetTop(), 0,
+                        insets.getSystemWindowInsetBottom());
                 return insets;
             });
         }
@@ -115,7 +126,7 @@ public class PermissionsActivity extends Activity {
         cards.setOrientation(LinearLayout.VERTICAL);
         cards.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         cards.setTextDirection(View.TEXT_DIRECTION_RTL);
-        cards.setPadding(dp(10), 0, dp(10), 0);
+        cards.setPadding(dp(10), SettingsUiScale.scrollingHeaderGapPx(this), dp(10), 0);
 
         addNotificationPermissionCard(cards);
         addUsageAccessPermissionCard(cards);
@@ -138,6 +149,8 @@ public class PermissionsActivity extends Activity {
             AppToast.makeText(this, disabledFeatures, Toast.LENGTH_LONG).show();
         }
         updatePermissionStatuses();
+        LockScreenMonitorService.sync(this);
+        NightScreenApplication.syncChargerReceiver(this);
     }
 
     private void addNotificationPermissionCard(LinearLayout parent) {

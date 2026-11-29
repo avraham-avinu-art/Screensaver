@@ -21,11 +21,15 @@ import java.util.Set;
 /** Shared gate for every automatic activation entry point. */
 final class AutoStartConditions {
     private static final long USAGE_LOOKBACK_MS = 24L * 60L * 60L * 1000L;
+    private static final Map<String, Set<String>> resumedCache = new HashMap<>();
+    private static long cacheWall, cacheElapsed;
+    private static final long CACHE_OVERLAP_MS = 1000L;
 
     private AutoStartConditions() { }
 
     static boolean canActivate(Context context, MonitorSettingsSnapshot settings) {
-        if (settings == null) return false;
+        if (settings == null || settings.screensaverVisible || BatteryProtection.blocks(context, settings.batteryProtectionEnabled,
+                settings.batteryProtectionAction, settings.batteryProtectionThreshold)) return false;
         return shouldAllowAutomaticActivation(settings.autoStartPaused,
                 () -> canActivate(
                         context,
@@ -38,7 +42,10 @@ final class AutoStartConditions {
     }
 
     static boolean canActivate(Context context, SharedPreferences prefs) {
+        if (ScreensaverSession.isVisible()) return false;
         if (prefs == null) return true;
+        if (BatteryProtection.blocks(context, prefs.getBoolean("batteryProtectionEnabled", false),
+                prefs.getString("batteryProtectionAction", "dim"), prefs.getInt("batteryProtectionThreshold", 20))) return false;
         return shouldAllowAutomaticActivation(
                 prefs.getBoolean("autoStartPaused", false),
                 () -> {
@@ -170,8 +177,8 @@ final class AutoStartConditions {
      * Returns packages with at least one resumed activity according to UsageEvents.
      * A null result means the foreground state could not be determined.
      */
-    private static Set<String> getForegroundPackages(Context context) {
-        if (!hasUsageAccess(context)) return null;
+    private static synchronized Set<String> getForegroundPackages(Context context) {
+        if (!hasUsageAccess(context)) { cacheWall = 0; resumedCache.clear(); return null; }
 
         UsageStatsManager usage =
                 (UsageStatsManager) context.getSystemService(Context.USAGE_STATS_SERVICE);
@@ -179,13 +186,19 @@ final class AutoStartConditions {
 
         long now = System.currentTimeMillis();
         long bootTime = now - SystemClock.elapsedRealtime();
-        long begin = Math.max(bootTime, now - USAGE_LOOKBACK_MS);
+        long elapsed = SystemClock.elapsedRealtime();
+        boolean rebuild = cacheWall == 0 || now < cacheWall
+                || Math.abs((now - cacheWall) - (elapsed - cacheElapsed)) > 5_000L
+                || now - cacheWall > USAGE_LOOKBACK_MS;
+        if (rebuild) resumedCache.clear();
+        long begin = rebuild ? Math.max(bootTime, now - USAGE_LOOKBACK_MS)
+                : Math.max(bootTime, cacheWall - CACHE_OVERLAP_MS);
 
         try {
             UsageEvents events = usage.queryEvents(begin, now);
-            if (events == null) return null;
+            if (events == null) { cacheWall = 0; resumedCache.clear(); return null; }
 
-            Map<String, Set<String>> resumedByPackage = new HashMap<>();
+            Map<String, Set<String>> resumedByPackage = resumedCache;
             UsageEvents.Event event = new UsageEvents.Event();
 
             while (events.hasNextEvent()) {
@@ -232,8 +245,12 @@ final class AutoStartConditions {
             for (Map.Entry<String, Set<String>> entry : resumedByPackage.entrySet()) {
                 if (!entry.getValue().isEmpty()) foregroundPackages.add(entry.getKey());
             }
+            cacheWall = now;
+            cacheElapsed = elapsed;
             return foregroundPackages;
         } catch (Throwable error) {
+            cacheWall = 0;
+            resumedCache.clear();
             android.util.Log.w("NightScreenAutoStart",
                     "Could not identify foreground apps from usage events.", error);
             return null;

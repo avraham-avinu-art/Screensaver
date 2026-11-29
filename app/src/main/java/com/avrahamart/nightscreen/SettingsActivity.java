@@ -127,7 +127,7 @@ public class SettingsActivity extends Activity {
         Window window = getWindow();
         window.setWindowAnimations(0);
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        window.setStatusBarColor(SURFACE);
+        window.setStatusBarColor(CARD_SURFACE);
         window.setNavigationBarColor(SURFACE);
         if (Build.VERSION.SDK_INT >= 29) {
             window.setStatusBarContrastEnforced(false);
@@ -161,7 +161,7 @@ public class SettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setTextDirection(View.TEXT_DIRECTION_RTL);
-        root.setBackgroundColor(SURFACE);
+        SettingsUiScale.applySystemBarBackground(root, SURFACE, CARD_SURFACE);
         // Clip scrolling content to its own viewport, below the fixed header.
         root.setClipChildren(true);
         root.setClipToPadding(true);
@@ -297,7 +297,7 @@ public class SettingsActivity extends Activity {
         activityCapabilityNotice = null;
 if (content == null) return;
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), SettingsUiScale.scrollingHeaderGapPx(this), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -451,7 +451,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 : R.string.settings_activity_text_011));
         headerBack.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), SettingsUiScale.scrollingHeaderGapPx(this), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -774,8 +774,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
         ArrayList<PickerEntry> allEntries = new ArrayList<>();
         ArrayList<PickerEntry> visibleEntries = new ArrayList<>();
-        java.util.concurrent.ConcurrentHashMap<String,
-                android.graphics.drawable.Drawable> iconCache = new java.util.concurrent.ConcurrentHashMap<>();
+        android.util.LruCache<String, android.graphics.drawable.Drawable> iconCache =
+                new android.util.LruCache<>(48);
         Set<String> iconsLoading = java.util.concurrent.ConcurrentHashMap.newKeySet();
         java.util.concurrent.ExecutorService loader =
                 java.util.concurrent.Executors.newFixedThreadPool(2);
@@ -960,6 +960,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         dialog.setOnDismissListener(ignored -> {
             dismissed.set(true);
             loader.shutdownNow();
+            iconCache.evictAll();
         });
         dialog.show();
         Window window = dialog.getWindow();
@@ -1124,6 +1125,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                         getString(R.string.settings_activity_text_309)},
                 new String[]{"10", "15", "20", "25", "30"},
                 "batteryProtectionThreshold");
+        addSegmentedChoices(content, getString(R.string.battery_action_title),
+                new String[]{getString(R.string.battery_action_dim), getString(R.string.battery_action_block), getString(R.string.battery_action_close)},
+                new String[]{"dim", "block", "close"}, "batteryProtectionAction");
 
         addCheck(content, getString(R.string.settings_activity_text_127),
                 "useAndroidDreamForCharging", getBool("useAndroidDreamForCharging", false));
@@ -1145,7 +1149,43 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 "accessibilityDetection", false);
         addCheck(content, getString(R.string.settings_activity_text_130),
                 "settingsButtonAlwaysVisible", false);
+        addDisplayProfiles(content);
         addResetAllSettingsControl(content);
+    }
+
+    private void addDisplayProfiles(LinearLayout parent) {
+        LinearLayout card = addSettingCard(parent, getString(R.string.display_profiles_title), "displayProfiles");
+        int[] titles = {R.string.display_profile_day, R.string.display_profile_night, R.string.display_profile_charge};
+        for (int index = 0; index < titles.length; index++) {
+            final int slot = index;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            TextView label = textView(getString(titles[index]), 15, ON_SURFACE);
+            row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+            Button save = makeActionButton(getString(R.string.settings_activity_text_079));
+            Button load = makeActionButton(getString(R.string.display_profile_load));
+            row.addView(save, new LinearLayout.LayoutParams(0, dp(42), 1f));
+            LinearLayout.LayoutParams loadParams = new LinearLayout.LayoutParams(0, dp(42), 1f);
+            loadParams.rightMargin = dp(5);
+            row.addView(load, loadParams);
+            load.setEnabled(DisplayProfiles.exists(prefs, slot));
+            save.setOnClickListener(view -> {
+                if (DisplayProfiles.save(prefs, slot)) {
+                    load.setEnabled(true);
+                    AppToast.makeText(this, getString(R.string.display_profile_saved), Toast.LENGTH_SHORT).show();
+                } else AppToast.makeText(this, getString(R.string.display_profile_error), Toast.LENGTH_LONG).show();
+            });
+            load.setOnClickListener(view -> {
+                if (DisplayProfiles.load(prefs, slot)) {
+                    AppToast.makeText(this, getString(R.string.display_profile_loaded), Toast.LENGTH_SHORT).show();
+                    showCategory(currentCategory);
+                } else AppToast.makeText(this, getString(R.string.display_profile_error), Toast.LENGTH_LONG).show();
+            });
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+            params.topMargin = dp(8);
+            card.addView(row, params);
+        }
     }
 
     private void addResetAllSettingsControl(LinearLayout parent) {
@@ -1323,7 +1363,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                     return getString(R.string.settings_activity_text_142);
                 }
                 if ("batteryProtectionEnabled".equals(key)
-                        || "batteryProtectionThreshold".equals(key)) return getString(R.string.settings_activity_text_143);
+                        || "batteryProtectionThreshold".equals(key) || "batteryProtectionAction".equals(key)) return getString(R.string.settings_activity_text_143);
+                if ("displayProfiles".equals(key)) return getString(R.string.display_profiles_title);
                 if ("accessibilityDetection".equals(key)) {
                     return getString(R.string.accessibility_detection_group);
                 }
@@ -1509,6 +1550,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private String settingDescription(String key) {
+        if ("batteryProtectionAction".equals(key)) return getString(R.string.battery_action_description);
+        if ("displayProfiles".equals(key)) return getString(R.string.display_profiles_description);
         if ("accessibilityDetection".equals(key)) return getString(R.string.accessibility_detection_description);
         if ("resetAllSettings".equals(key)) return getString(R.string.settings_activity_text_314);
         if ("showHebrew".equals(key)) return getString(R.string.settings_activity_text_145);

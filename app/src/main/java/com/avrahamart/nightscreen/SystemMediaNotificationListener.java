@@ -37,25 +37,51 @@ public class SystemMediaNotificationListener extends NotificationListenerService
     private MediaSessionManager mediaSessionManager;
     private MediaSessionManager.OnActiveSessionsChangedListener sessionsListener;
     private long lastWakeElapsedRealtime;
+    private boolean observingSettings;
+    private final android.database.ContentObserver settingsObserver = new android.database.ContentObserver(handler) {
+        @Override public void onChange(boolean selfChange) { syncMediaMonitoring(); }
+    };
 
     @Override
     public void onListenerConnected() {
         super.onListenerConnected();
-        NightScreenApplication.syncChargerReceiver(this);
-        registerMediaSessions();
+        if (!observingSettings) {
+            getContentResolver().registerContentObserver(android.net.Uri.parse("content://" + MonitorSettingsProvider.AUTHORITY), false, settingsObserver);
+            observingSettings = true;
+        }
+        syncMediaMonitoring();
+        LockScreenMonitorService.sync(this);
     }
 
     @Override
     public void onListenerDisconnected() {
+        stopSettingsObserver();
         unregisterMediaSessions();
         NightScreenApplication.syncChargerReceiver(this);
+        LockScreenMonitorService.sync(this);
         super.onListenerDisconnected();
     }
 
     @Override
     public void onDestroy() {
+        stopSettingsObserver();
         unregisterMediaSessions();
         super.onDestroy();
+    }
+
+    private void syncMediaMonitoring() {
+        NightScreenApplication.syncChargerReceiver(this);
+        MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(this);
+        if (snapshot == null) return;
+        if (snapshot.wakeOnTrackChange && snapshot.showPlayer && !snapshot.autoStartPaused) registerMediaSessions();
+        else unregisterMediaSessions();
+    }
+
+    private void stopSettingsObserver() {
+        if (observingSettings) {
+            getContentResolver().unregisterContentObserver(settingsObserver);
+            observingSettings = false;
+        }
     }
 
     private void registerMediaSessions() {
@@ -74,6 +100,7 @@ public class SystemMediaNotificationListener extends NotificationListenerService
             Log.w(TAG, "Media session access is not available.", error);
             unregisterMediaSessions();
         } catch (Throwable error) {
+            unregisterMediaSessions();
             Log.w(TAG, "Could not observe active media sessions.", error);
         }
     }
@@ -228,7 +255,7 @@ public class SystemMediaNotificationListener extends NotificationListenerService
 
     private void wakeForTrackChange() {
         MonitorSettingsSnapshot settings = MonitorSettingsSnapshot.read(this);
-        if (settings == null || !settings.wakeOnTrackChange || !settings.showPlayer) return;
+        if (settings == null || settings.screensaverVisible || !settings.wakeOnTrackChange || !settings.showPlayer) return;
         // Track-change wake is an automatic activation too: apply the same
         // foreground-app exclusions before waking the display or launching.
         if (!AutoStartConditions.canActivate(this, settings)) return;

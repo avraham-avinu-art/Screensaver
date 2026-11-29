@@ -68,8 +68,7 @@ public final class PermissionDependencySync {
         if (disableWakeStart) editor.putBoolean("autoStartOnWake", false);
         if (disablePlayer) editor.putBoolean("showPlayer", false)
                 .putBoolean("showPlayerPermissionPending", false);
-        if (disableUseProtection) editor.putBoolean("preventAutoStartDuringUse", false);
-        if (disableExcludedApps) editor.putBoolean("pauseWhenExcludedAppActive", false);
+        // Keep requested protection enabled: the launch gate fails closed while permission is missing.
         if (disableIdleStart) editor.putBoolean("autoStartOnIdle", false);
         if (disableTrackWake) editor.putBoolean("wakeOnTrackChange", false);
         if (disablePlayer) editor.putBoolean("wakeOnTrackChange", false);
@@ -78,7 +77,7 @@ public final class PermissionDependencySync {
             MonitorSettingsSnapshot.resetDeviceLockActivation(context);
         }
 
-        if (disableLockStart || disableWakeStart) {
+        if (disableLockStart || disableWakeStart || disableIdleStart || disableChargeStart || disablePlayer) {
             LockScreenMonitorService.sync(context);
         }
         if (disableLockStart || disableChargeStart || disableWakeStart) {
@@ -101,11 +100,11 @@ public final class PermissionDependencySync {
         if (disablePlayer) {
             messages.add(context.getString(R.string.permission_sync_text_005));
         }
-        if (accessibilityMode && !detectionAvailable && (disableUseProtection || disableIdleStart)) {
+        if (accessibilityMode && !detectionAvailable && disableIdleStart) {
             messages.add(context.getString(R.string.accessibility_permission_missing));
         }
-        if ((!accessibilityMode && disableUseProtection) || disableExcludedApps) {
-            messages.add(context.getString(R.string.permission_sync_text_006));
+        if (disableUseProtection || disableExcludedApps) {
+            messages.add(context.getString(R.string.protection_permission_required));
         }
         if (disableIdleStart && (!accessibilityMode || detectionAvailable)) {
             messages.add(context.getString(accessibilityMode
