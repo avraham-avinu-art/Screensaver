@@ -44,6 +44,7 @@ final class SettingsUiScale {
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(android.graphics.Color.rgb(31, 42, 59));
         bg.setCornerRadius(dp(context, 12));
+        bg.setStroke(Math.max(1, dp(context, 1)), android.graphics.Color.rgb(62, 88, 116));
         back.setBackground(bg);
         back.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         back.setContentDescription(context.getString(R.string.settings_back));
