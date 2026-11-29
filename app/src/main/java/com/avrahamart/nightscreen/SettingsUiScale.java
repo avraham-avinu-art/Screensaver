@@ -1,0 +1,63 @@
+package com.avrahamart.nightscreen;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** Consistent settings UI density for wide screens; retains the user's font scale. */
+final class SettingsUiScale {
+    private SettingsUiScale() {}
+
+    static Context wrap(Context base) {
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        int width = config.screenWidthDp;
+        int height = config.screenHeightDp;
+        if (width <= 0 || height <= 0) return base;
+        float scale = Math.max(1f, Math.min(2f, Math.min(width / 420f, height / 360f)));
+        if (scale <= 1f) return base;
+        int oldDensity = config.densityDpi;
+        config.densityDpi = Math.round(oldDensity * scale);
+        float actualScale = (float) config.densityDpi / oldDensity;
+        config.screenWidthDp = Math.round(width / actualScale);
+        config.screenHeightDp = Math.round(height / actualScale);
+        if (config.smallestScreenWidthDp > 0) {
+            config.smallestScreenWidthDp = Math.round(config.smallestScreenWidthDp / actualScale);
+        }
+        return base.createConfigurationContext(config);
+    }
+
+    private static int dp(Context context, float value) {
+        return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    static View addBackButton(Context context, FrameLayout header, int color, Runnable onBack) {
+        TextView back = new TextView(context);
+        back.setText("\u203A");
+        back.setTextSize(32);
+        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setTextColor(color);
+        back.setGravity(Gravity.CENTER);
+        back.setTextDirection(View.TEXT_DIRECTION_LTR);
+        back.setContentDescription(context.getString(R.string.settings_back));
+        back.setFocusable(true);
+        back.setOnClickListener(v -> onBack.run());
+        header.addView(back, new FrameLayout.LayoutParams(dp(context, 48), dp(context, 48),
+                Gravity.RIGHT | Gravity.CENTER_VERTICAL));
+        header.setMinimumHeight(dp(context, 48));
+        return back;
+    }
+
+    static void addDialogDivider(Context context, LinearLayout panel, int color) {
+        View divider = new View(context);
+        divider.setBackgroundColor(color);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(context, 1));
+        params.topMargin = dp(context, 9);
+        params.bottomMargin = dp(context, 10);
+        panel.addView(divider, params);
+    }
+}

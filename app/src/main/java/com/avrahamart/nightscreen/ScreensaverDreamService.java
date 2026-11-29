@@ -79,7 +79,7 @@ public final class ScreensaverDreamService extends DreamService {
         setScreenBright(true);
         hideSystemUi();
 
-        displayView = new ScreensaverDisplayView(this, prefs,
+        displayView = new ScreensaverDisplayView(SettingsUiScale.wrap(this), prefs,
                 new ScreensaverDisplayView.Actions() {
                     @Override public void onOpenSettings() {
                         openSettings();

@@ -39,11 +39,6 @@
             android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
-            android:name=".GuideActivity"
-            android:label="@string/guide_activity_label"
-            android:exported="false"
-            android:screenOrientation="unspecified" />
-        <activity
             android:name=".MainActivity"
             android:theme="@style/AppTheme.Fullscreen"
             android:exported="true">

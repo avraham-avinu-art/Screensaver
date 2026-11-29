@@ -1,409 +1,370 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8' ?>
 <resources>
-    <string name="screen_lock_admin_description" formatted="false">מאפשר לשומר מסך לכבות את המסך ולנעול את המכשיר בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך והנעילה נשארים לפי הגדרות המכשיר</string>
-
-    <!-- SettingsActivity user-facing text -->
-    <string name="settings_activity_text_001" formatted="false">הגדרות</string>
-    <string name="settings_activity_text_002" formatted="false">התאמה אישית של שומר מסך</string>
-    <string name="settings_activity_text_003" formatted="false">הפעלה והתנהגות</string>
-    <string name="settings_activity_text_004" formatted="false">הגדרת הזמנים ואפשרויות ההפעלה</string>
-    <string name="settings_activity_text_005" formatted="false">מראה ועיצוב</string>
-    <string name="settings_activity_text_006" formatted="false">התאמת גופנים צבעים ובהירות</string>
-    <string name="settings_activity_text_007" formatted="false">שעון ותאריך</string>
-    <string name="settings_activity_text_008" formatted="false">התאמת תצוגת השעה והתאריך</string>
-    <string name="settings_activity_text_009" formatted="false">נגן מדיה</string>
-    <string name="settings_activity_text_010" formatted="false">הצגת והתאמת נגן המערכת</string>
-    <string name="settings_activity_text_011" formatted="false">הגדרות מתקדמות</string>
-    <string name="settings_activity_text_012" formatted="false">מצבים מיוחדים והגדרות נוספות</string>
-    <string name="settings_activity_text_013" formatted="false">ניהול הרשאות</string>
-    <string name="settings_activity_text_014" formatted="false">מדריך שימוש</string>
-    <string name="settings_activity_text_015" formatted="false">תאריך עברי</string>
-    <string name="settings_activity_text_016" formatted="false">תבנית התאריך העברי</string>
-    <string name="settings_activity_text_017" formatted="false">תאריך לועזי</string>
-    <string name="settings_activity_text_018" formatted="false">d \'ב\'MMMM yyyy</string>
-    <string name="settings_activity_text_019" formatted="false">תבנית התאריך הלועזי</string>
-    <string name="settings_activity_text_020" formatted="false">תצוגת שעה</string>
-    <string name="settings_activity_text_021" formatted="false">24 שעות</string>
-    <string name="settings_activity_text_022" formatted="false">12 שעות</string>
-    <string name="settings_activity_text_023" formatted="false">סוג השעון</string>
-    <string name="settings_activity_text_024" formatted="false">דיגיטלי</string>
-    <string name="settings_activity_text_025" formatted="false">אנלוגי</string>
-    <string name="settings_activity_text_026" formatted="false">עיצוב לוח השעון</string>
-    <string name="settings_activity_text_027" formatted="false">מספרים בלבד</string>
-    <string name="settings_activity_text_028" formatted="false">קווים בלבד</string>
-    <string name="settings_activity_text_029" formatted="false">קווים ומספרים</string>
-    <string name="settings_activity_text_030" formatted="false">גודל</string>
-    <string name="settings_activity_text_031" formatted="false">קטן</string>
-    <string name="settings_activity_text_032" formatted="false">בינוני</string>
-    <string name="settings_activity_text_033" formatted="false">רגיל</string>
-    <string name="settings_activity_text_034" formatted="false">גדול</string>
-    <string name="settings_activity_text_035" formatted="false">ענק</string>
-    <string name="settings_activity_text_036" formatted="false">עובי הגופן</string>
-    <string name="settings_activity_text_037" formatted="false">דק</string>
-    <string name="settings_activity_text_038" formatted="false">מודגש</string>
-    <string name="settings_activity_text_039" formatted="false">עבה</string>
-    <string name="settings_activity_text_040" formatted="false">כיוון הטקסט</string>
-    <string name="settings_activity_text_041" formatted="false">ימין</string>
-    <string name="settings_activity_text_042" formatted="false">מרכז</string>
-    <string name="settings_activity_text_043" formatted="false">שמאל</string>
-    <string name="settings_activity_text_044" formatted="false">מיקום</string>
-    <string name="settings_activity_text_045" formatted="false">בראש המסך</string>
-    <string name="settings_activity_text_046" formatted="false">ברבע העליון</string>
-    <string name="settings_activity_text_047" formatted="false">במרכז המסך</string>
-    <string name="settings_activity_text_048" formatted="false">הזזה אופקית</string>
-    <string name="settings_activity_text_049" formatted="false">מרחשוון</string>
-    <string name="settings_activity_text_050" formatted="false">חשוון</string>
-    <string name="settings_activity_text_051" formatted="false">מרחשון</string>
-    <string name="settings_activity_text_052" formatted="false">חשון</string>
-    <string name="settings_activity_text_053" formatted="false">ב</string>
-    <string name="settings_activity_text_054" formatted="false">ה</string>
-    <string name="settings_activity_text_056" formatted="false">זמן מסך</string>
-    <string name="settings_activity_text_057" formatted="false">לפי המכשיר</string>
-    <string name="settings_activity_text_058" formatted="false">1 דק\'</string>
-    <string name="settings_activity_text_059" formatted="false">5 דק\'</string>
-    <string name="settings_activity_text_060" formatted="false">ללא כיבוי</string>
-    <string name="settings_activity_text_061" formatted="false">מניעת נעילה בזמן פעילות</string>
-    <string name="settings_activity_text_062" formatted="false">המשך הצגה במסך נעילה</string>
-    <string name="settings_activity_text_063" formatted="false">הפעלה אוטומטית בנעילה</string>
-    <string name="settings_activity_text_064" formatted="false">הפעלה אוטומטית בהדלקה</string>
-    <string name="settings_activity_text_065" formatted="false">הפעלה אוטומטית בהתעוררות</string>
-    <string name="settings_activity_text_066" formatted="false">הפעלה אוטומטית בטעינה</string>
-    <string name="settings_activity_text_067" formatted="false">רק כשהמכשיר נעול</string>
-    <string name="settings_activity_text_068" formatted="false">ללא כיבוי בטעינה</string>
-    <string name="settings_activity_text_069" formatted="false">תצוגת סוללה בטעינה</string>
-    <string name="settings_activity_text_070" formatted="false">ללא</string>
-    <string name="settings_activity_text_071" formatted="false">אחוזים</string>
-    <string name="settings_activity_text_072" formatted="false">סמל</string>
-    <string name="settings_activity_text_073" formatted="false">סמל ואחוזים</string>
-    <string name="settings_activity_text_074" formatted="false">בחירת אפליקציות</string>
-    <string name="settings_activity_text_075" formatted="false">כדי לזהות איזה אפליקציה פעילה במסך, יש לאפשר לשומר מסך גישה לנתוני שימוש במסך הבא</string>
-    <string name="settings_activity_text_076" formatted="false">הגדרת נתוני שימוש אינה זמינה במכשיר זה</string>
-    <string name="settings_activity_text_077" formatted="false">בחירת אפליקציות לחסימה</string>
-    <string name="settings_activity_text_078" formatted="false">ביטול</string>
-    <string name="settings_activity_text_079" formatted="false">שמירה</string>
-    <string name="settings_activity_text_080" formatted="false">צבע המסך</string>
-    <string name="settings_activity_text_081" formatted="false">שחור</string>
-    <string name="settings_activity_text_082" formatted="false">כחול</string>
-    <string name="settings_activity_text_083" formatted="false">כחול כהה</string>
-    <string name="settings_activity_text_084" formatted="false">טורקיז</string>
-    <string name="settings_activity_text_085" formatted="false">אפור פחם</string>
-    <string name="settings_activity_text_086" formatted="false">ירוק יער</string>
-    <string name="settings_activity_text_087" formatted="false">כחול עמוק</string>
-    <string name="settings_activity_text_088" formatted="false">אפור אבן</string>
-    <string name="settings_activity_text_089" formatted="false">סגנון הרקע</string>
-    <string name="settings_activity_text_090" formatted="false">אחיד</string>
-    <string name="settings_activity_text_091" formatted="false">מעבר צבע</string>
-    <string name="settings_activity_text_092" formatted="false">זוהר עדין</string>
-    <string name="settings_activity_text_093" formatted="false">הצללה</string>
-    <string name="settings_activity_text_094" formatted="false">בהירות המסך</string>
-    <string name="settings_activity_text_095" formatted="false">סוג הגופן</string>
-    <string name="settings_activity_text_096" formatted="false">ברירת מחדל</string>
-    <string name="settings_activity_text_097" formatted="false">צבע הגופן</string>
-    <string name="settings_activity_text_098" formatted="false">לבן</string>
-    <string name="settings_activity_text_099" formatted="false">כחול עדין</string>
-    <string name="settings_activity_text_100" formatted="false">כסף</string>
-    <string name="settings_activity_text_101" formatted="false">אפור</string>
-    <string name="settings_activity_text_102" formatted="false">אפור בהיר</string>
-    <string name="settings_activity_text_103" formatted="false">נגן המערכת</string>
-    <string name="settings_activity_text_104" formatted="false">כבוי</string>
-    <string name="settings_activity_text_105" formatted="false">פועל</string>
-    <string name="settings_activity_text_106" formatted="false">פועל בתחילת שיר</string>
-    <string name="settings_activity_text_107" formatted="false">פרטי האמן</string>
-    <string name="settings_activity_text_108" formatted="false">הצגת שורת מיקום ופקדי הנגן</string>
-    <string name="settings_activity_text_109" formatted="false">גודל הנגן</string>
-    <string name="settings_activity_text_110" formatted="false">מיקום הנגן</string>
-    <string name="settings_activity_text_111" formatted="false">ברבע התחתון</string>
-    <string name="settings_activity_text_112" formatted="false">בתחתית המסך</string>
-    <string name="settings_activity_text_113" formatted="false">הזזה אופקית של הנגן</string>
-    <string name="settings_activity_text_114" formatted="false">הצג מסגרת</string>
-    <string name="settings_activity_text_115" formatted="false">תמונת האלבום ברקע</string>
-    <string name="settings_activity_text_116" formatted="false">צבע מסגרת</string>
-    <string name="settings_activity_text_117" formatted="false">עובי מסגרת</string>
-    <string name="settings_activity_text_118" formatted="false">עיגול פינות</string>
-    <string name="settings_activity_text_119" formatted="false">ישר</string>
-    <string name="settings_activity_text_120" formatted="false">עדין</string>
-    <string name="settings_activity_text_121" formatted="false">מעוגל</string>
-    <string name="settings_activity_text_122" formatted="false">מצב לילה אוטומטי</string>
-    <string name="settings_activity_text_125" formatted="false">הפעלת חיסכון בסוללה</string>
-    <string name="settings_activity_text_126" formatted="false">אחוז הסוללה להפעלת חיסכון</string>
-    <string name="settings_activity_text_127" formatted="false">הפעלה אוטומטית בטעינה דרך הגדרות אנדרואיד</string>
-    <string name="settings_activity_text_128" formatted="false">מניעה באפליקציות מסוימות</string>
-    <string name="settings_activity_text_129" formatted="false">מניעת הפעלה בזמן שימוש</string>
-    <string name="settings_activity_text_130" formatted="false">תצוגת סמל ההגדרות</string>
-    <string name="settings_activity_text_131" formatted="false">הצגת השעון</string>
-    <string name="settings_activity_text_132" formatted="false">הצגת תאריכים</string>
-    <string name="settings_activity_text_133" formatted="false">התאמת השעון והתאריך</string>
-    <string name="settings_activity_text_134" formatted="false">הגדרת זמני הפעילות</string>
-    <string name="settings_activity_text_135" formatted="false">הפעלות אוטומטיות</string>
-    <string name="settings_activity_text_136" formatted="false">שומר מסך במצב טעינה</string>
-    <string name="settings_activity_text_137" formatted="false">התאמת מראה המסך</string>
-    <string name="settings_activity_text_138" formatted="false">גופן וצבע הטקסט</string>
-    <string name="settings_activity_text_139" formatted="false">מסגרת לנגן</string>
-    <string name="settings_activity_text_140" formatted="false">הצגת הנגן</string>
-    <string name="settings_activity_text_141" formatted="false">סמל ההגדרות</string>
-    <string name="settings_activity_text_142" formatted="false">מצב לילה</string>
-    <string name="settings_activity_text_143" formatted="false">הגנה על הסוללה</string>
-    <string name="settings_activity_text_144" formatted="false">מניעת הפעלה אוטומטית</string>
-    <string name="settings_activity_text_145" formatted="false">הצגת התאריך העברי מתחת השעה</string>
-    <string name="settings_activity_text_146" formatted="false">הצגת התאריך הלועזי מתחת השעה</string>
-    <string name="settings_activity_text_147" formatted="false">בחירת תבנית התצוגה של התאריך העברי</string>
-    <string name="settings_activity_text_148" formatted="false">בחירת תבנית התצוגה של התאריך הלועזי</string>
-    <string name="settings_activity_text_149" formatted="false">בחירת גודל התצוגה של השעון והתאריך</string>
-    <string name="settings_activity_text_150" formatted="false">בחירה בין תצוגת שעון דיגיטלי לבין תצוגת שעון אנלוגי עם מחוגים</string>
-    <string name="settings_activity_text_151" formatted="false">בחירת עיצוב השעון האנלוגי</string>
-    <string name="settings_activity_text_152" formatted="false">בחירת צורת יישור הטקסט של השעון והתאריך</string>
-    <string name="settings_activity_text_153" formatted="false">בחירת צורת יישור הטקסט בנגן המדיה</string>
-    <string name="settings_activity_text_154" formatted="false">הגבלת כל ההפעלות האוטומטיות, שיפעלו רק כשהמכשיר נעול</string>
-    <string name="settings_activity_text_155" formatted="false">ההגדרה מונעת את ההפעלה האוטומטית של השומר מסך בכל פעם שיש אפליקציה שפתוחה במסך</string>
-    <string name="settings_activity_text_156" formatted="false">מונע את ההפעלה רק כאשר אחת מהאפליקציות שנבחרו פעילה במסך</string>
-    <string name="settings_activity_text_157" formatted="false">בחירת עובי הגופן של השעון והתאריך</string>
-    <string name="settings_activity_text_158" formatted="false">בחירת מיקום הצגת השעון והתאריך במסך</string>
-    <string name="settings_activity_text_159" formatted="false">בחירת משך זמן הצגת השומר מסך</string>
-    <string name="settings_activity_text_160" formatted="false">מניעת נעילת המכשיר למשך כל זמן הפעילות שמוגדר לשומר מסך</string>
-    <string name="settings_activity_text_161" formatted="false">הצמדת השומר מסך על מסך הנעילה גם לאחר כיבוי המסך בסיום הפעילות</string>
-    <string name="settings_activity_text_162" formatted="false">הפעלת השומר מסך באופן אוטומטי בעת נעילת המכשיר</string>
-    <string name="settings_activity_text_163" formatted="false">הפעלת השומר מסך באופן אוטומטי לאחר הפעלת המכשיר</string>
-    <string name="settings_activity_text_164" formatted="false">הפעלת השומר מסך באופן אוטומטי לאחר יציאה של המכשיר ממצב שינה</string>
-    <string name="settings_activity_text_165" formatted="false">הפעלת השומר מסך באופן אוטומטי בחיבור המכשיר לטעינה</string>
-    <string name="settings_activity_text_166" formatted="false">השארת השומר מסך פועל כל עוד המכשיר מחובר לטעינה</string>
-    <string name="settings_activity_text_167" formatted="false">בחירת צבע הרקע של שומר המסך</string>
-    <string name="settings_activity_text_168" formatted="false">התאמת בהירות התצוגה של שומר המסך</string>
-    <string name="settings_activity_text_169" formatted="false">בחירת סוג הגופן שיוצג במסך</string>
-    <string name="settings_activity_text_170" formatted="false">בחירת צבע הגופנים והפריטים המופיעים במסך</string>
-    <string name="settings_activity_text_171" formatted="false">תצוגה קבועה של סמל ההגדרות.\nללא הפעלת הגדרה זו הסמל מוסתר, ומוצג בכל פעם רק למשך מספר שניות לאחר נגיעה במסך</string>
-    <string name="settings_activity_text_172" formatted="false">הצגת נגן המערכת בזמן שהוא פועל</string>
-    <string name="settings_activity_text_173" formatted="false">הצגת הנגן רק בתחילת כל שיר</string>
-    <string name="settings_activity_text_174" formatted="false">כשמופיע בפרטי השיר את שם האמן, הצגת שם האמן מעל שם השיר</string>
-    <string name="settings_activity_text_175" formatted="false">בחירה בתצוגת נגן מלא, כולל שורת המיקום, זמני השיר ולחצני השליטה בנגן</string>
-    <string name="settings_activity_text_176" formatted="false">בחירה באופן הצגת אחוז הסוללה בזמן שהמכשיר מחובר לטעינה</string>
-    <string name="settings_activity_text_177" formatted="false">הזזת מיקום השעון והתאריך ימינה או שמאלה</string>
-    <string name="settings_activity_text_178" formatted="false">הזזת מיקום הנגן ימינה או שמאלה</string>
-    <string name="settings_activity_text_179" formatted="false">בחירת אופן הצגת צבע הרקע של המסך</string>
-    <string name="settings_activity_text_180" formatted="false">הפחתת בהירות התצוגה של השומר מסך בשעות שנבחרו, ללא שינוי הבהירות בהגדרות המכשיר</string>
-    <string name="settings_activity_text_181" formatted="false">השעה שבה מצב לילה אוטומטי מתחיל</string>
-    <string name="settings_activity_text_182" formatted="false">השעה שבה מצב לילה אוטומטי מסתיים</string>
-    <string name="settings_activity_text_183" formatted="false">בחירת תצוגת שעה של 12 או 24 שעות</string>
-    <string name="settings_activity_text_184" formatted="false">הפחתת בהירות המסך באופן אוטומטי כשהסוללה יורדת מתחת לסף שנבחר</string>
-    <string name="settings_activity_text_185" formatted="false">קובע מה יפעיל את ההפעלה אוטומטית של השומר מסך בזמן טעינה.\nבמסלול הרגיל מופעל ישירות על ידי האפליקציה, ובמסלול החלופי מופעל על ידי הגדרת שומר המסך של Android</string>
-    <string name="settings_activity_text_186" formatted="false">מתחת לאחוז הסוללה שנבחר תופעל הפחתת בהירות, כל עוד המכשיר אינו בטעינה</string>
-    <string name="settings_activity_text_187" formatted="false">בחירת גודל התצוגה של הנגן</string>
-    <string name="settings_activity_text_188" formatted="false">בחירת מיקום הצגת הנגן במסך</string>
-    <string name="settings_activity_text_189" formatted="false">הצגת הנגן בתוך חלונית עם מסגרת</string>
-    <string name="settings_activity_text_190" formatted="false">הצגת תמונת האלבום כרקע פנימי בתוך מסגרת הנגן בלבד</string>
-    <string name="settings_activity_text_191" formatted="false">בחירת צבע המסגרת סביב הנגן</string>
-    <string name="settings_activity_text_192" formatted="false">בחירת עובי קו המסגרת</string>
-    <string name="settings_activity_text_193" formatted="false">בחירת מידת עיגול פינות המסגרת</string>
-    <string name="settings_activity_text_228" formatted="false">הגדרות שומר המסך של Android אינן זמינות במכשיר זה</string>
-    <string name="settings_activity_text_230" formatted="false">לא היה ניתן לפתוח את הגדרות שומר המסך של Android.\nפתח בעצמך בהגדרות, תבחר שם את שומר מסך והגדר הפעלה בזמן טעינה</string>
-    <string name="settings_activity_text_231" formatted="false">כדי לאפשר הפעלה אוטומטית לאחר אתחול או התעוררות, יש לאפשר לשומר מסך הצגה מעל אפליקציות אחרות</string>
-    <string name="settings_activity_text_232" formatted="false">כדי לזהות איזה אפליקציה פעילה במסך, יש לאפשר לשומר מסך "הרשאת גישה לנתוני שימוש"</string>
-    <string name="settings_activity_text_233" formatted="false">איפוס לברירת מחדל</string>
-    <string name="settings_activity_text_234" formatted="false">איפוס</string>
-    <string name="settings_activity_text_235" formatted="false">לברירת המחדל</string>
-    <string name="settings_activity_text_236" formatted="false">שמאלה</string>
-    <string name="settings_activity_text_237" formatted="false">ימינה</string>
-    <string name="settings_activity_text_238" formatted="false">לא זוהה שקיים במכשיר מסך נעילה. ולכן ההגדרות שקשורות למסך הנעילה עשויות שלא להיות רלוונטיות למכשיר זה</string>
-    <string name="settings_activity_text_239" formatted="false">זוהתה במכשיר תמיכה ב־Android Automotive.\nבחלק ממערכות המולטימדיה אין מסך נעילה רגיל, ולכן הגדרות הקשורות לנעילה עשויות להיות לא רלוונטיות</string>
-    <string name="settings_activity_text_240" formatted="false">לא ניתן לזהות את הגדרת זמן כיבוי המסך שמוגדר במכשיר.\nבסיום זמן הפעילות השומר מסך ייסגר, אך כיבוי המסך נשאר תלוי בהגדרות המכשיר</string>
-    <string name="settings_activity_text_241" formatted="false">לא זוהה במכשיר כיבוי מסך אוטומטי. ולכן בבחירת זמן מסך מוקצב, השומר מסך ייסגר בתום הזמן, אך המסך עצמו עשוי להישאר דולק</string>
-    <string name="settings_activity_text_242" formatted="false">זמן כיבוי המסך שמוגדר במכשיר ארוך מזמן הפעילות שבחרת.\nולכן בסיום הפעילות השומר מסך ייסגר, אך המסך ישאר פועל לפי הגדרות המכשיר</string>
-    <string name="settings_activity_text_243" formatted="false">בחירת צבע מותאם אישית</string>
-    <string name="settings_activity_text_245" formatted="false">גוון</string>
-    <string name="settings_activity_text_246" formatted="false">רוויה</string>
-    <string name="settings_activity_text_247" formatted="false">בהירות</string>
-    <string name="settings_activity_text_248" formatted="false">ההפעלה האוטומטית יכולה לפעול, אך ההתראה המתמשכת לא תופיע במגירת ההתראות ללא הרשאת התראות</string>
-    <string name="settings_activity_text_249" formatted="false">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את "שומר מסך" והפעל את ההרשאה</string>
-    <string name="settings_activity_text_250" formatted="false">ההגדרה הצגת הנגן נשארה כבויה מפני שלא ניתנה הרשאת גישה להתראות</string>
-    <string name="settings_activity_text_251" formatted="false">כדי לאפשר הפעלה אוטומטית בטעינה, בחר במסך הבא את "שומר מסך" ואפשר "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_252" formatted="false">ההגדרה הפעלה אוטומטית בטעינה נשארה כבויה מפני שלא ניתנה הרשאת "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_253" formatted="false">כדי לאפשר הפעלה אוטומטית בנעילה, אפשר במסך הבא לשומר מסך את ההרשאה "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_254" formatted="false">ההגדרה הפעלה האוטומטית בנעילת המכשיר נשארה כבויה מפני שלא ניתנה הרשאת "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_264" formatted="false">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_265" formatted="false">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
-    <!-- MainActivity: screen display, media player, and lifecycle messages -->
-    <string name="main_activity_text_001" formatted="false">לחץ שוב על חזרה כדי לצאת</string>
-    <string name="main_activity_text_002" formatted="false">הגדרות</string>
-    <string name="main_activity_text_005" formatted="false">הבא</string>
-    <string name="main_activity_text_006" formatted="false">נגן</string>
-    <string name="main_activity_text_007" formatted="false">הקודם</string>
-    <string name="main_activity_text_008" formatted="false">יום ה׳ · 22.10.2026</string>
-    <string name="main_activity_text_009" formatted="false">כ״ט בתשרי תשפ״ז אבגדהוזחטיכלמנסעפצקרשת</string>
-    <string name="main_activity_text_010" formatted="false">לא היה ניתן לפתוח את מסך ההגדרות</string>
-    <string name="main_activity_text_011" formatted="false">d \'ב\'MMMM yyyy</string>
-    <string name="main_activity_text_012" formatted="false">מרחשוון</string>
-    <string name="main_activity_text_013" formatted="false">חשוון</string>
-    <string name="main_activity_text_014" formatted="false">מרחשון</string>
-    <string name="main_activity_text_015" formatted="false">חשון</string>
-    <string name="main_activity_text_016" formatted="false">ב</string>
-    <string name="main_activity_text_017" formatted="false">ה</string>
-    <string name="main_activity_text_018" formatted="false">לפנה״צ</string>
-    <string name="main_activity_text_019" formatted="false">אחה״צ</string>
-    <string name="main_activity_text_020" formatted="false">יום א\'</string>
-    <string name="main_activity_text_021" formatted="false">יום ב\'</string>
-    <string name="main_activity_text_022" formatted="false">יום ג\'</string>
-    <string name="main_activity_text_023" formatted="false">יום ד\'</string>
-    <string name="main_activity_text_024" formatted="false">יום ה\'</string>
-    <string name="main_activity_text_025" formatted="false">יום ו\'</string>
-    <string name="main_activity_text_026" formatted="false">שבת</string>
-    <string name="main_activity_text_027" formatted="false">מדיה</string>
-    <string name="main_activity_text_028" formatted="false">אמן לא ידוע</string>
-    <string name="main_activity_text_029" formatted="false">אמן לא ידוע</string>
-    <string name="main_activity_text_030" formatted="false">לא ידוע</string>
-    <string name="main_activity_text_031" formatted="false">השהה</string>
-    <string name="main_activity_text_032" formatted="false">שומר מסך\n</string>
-    <!-- PermissionsActivity: permission cards, prompts, and status messages -->
-    <string name="permissions_activity_text_001" formatted="false">ניהול הרשאות</string>
-    <string name="permissions_activity_text_002" formatted="false">הרשאות הנדרשות לפעילות האפליקציה</string>
-    <string name="permissions_activity_text_003" formatted="false">הרשאת גישה להתראות</string>
-    <string name="permissions_activity_text_004" formatted="false">ההרשאה נדרשת כדי להציג את נגן המערכת, ולצורך כך יש לאפשר גישה להתראות</string>
-    <string name="permissions_activity_text_005" formatted="false">הפעל הרשאת גישה להתראות</string>
-    <string name="permissions_activity_text_006" formatted="false">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גישת להתראות של השומר מסך</string>
-    <string name="permissions_activity_text_007" formatted="false">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את "שומר מסך" והפעל את ההרשאה</string>
-    <string name="permissions_activity_text_008" formatted="false">הרשאת גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_009" formatted="false">נדרשת לזיהוי אינטראקציות של המשתמש ואפליקציות שנמצאות בחזית. ההרשאה משמשת להפעלה בחוסר פעילות ולמניעת הפעלה אוטומטית בזמן שימוש.</string>
-    <string name="permissions_activity_text_010" formatted="false">הפעל הרשאת גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_011" formatted="false">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גיש לנתוני שימוש של השומר מסך</string>
-    <string name="permissions_activity_text_012" formatted="false">כדי לזהות איזה אפליקציה פעילה במסך, בחר במסך הבא את "שומר מסך" ואפשר גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_013" formatted="false">הרשאת תצוגה על אפליקציות</string>
-    <string name="permissions_activity_text_014" formatted="false">ההרשאה נדרשת לצורך ההפעלה האוטומטית של השומר מסך, כדי שההפעלה תוכל להתבצע גם כאשר האפליקציה ברקע</string>
-    <string name="permissions_activity_text_015" formatted="false">הפעל הרשאת תצוגה על אפליקציות</string>
-    <string name="permissions_activity_text_016" formatted="false">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הגדרת התצוגה מעל אפליקציות אחרות של השומר מסך</string>
-    <string name="permissions_activity_text_017" formatted="false">כדי לאפשר הפעלה אוטומטית, בחר במסך הבא את "שומר מסך" ואפשר "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="permissions_activity_text_018" formatted="false">הרשאת מנהל מכשיר</string>
-    <string name="permissions_activity_text_019" formatted="false">ההרשאה מאפשרת לאפליקציה לכבות את המסך ולנעול את המכשיר בעצמה בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך ונעילת המכשיר נשארים לפי הגדרות המכשיר</string>
-    <string name="permissions_activity_text_020" formatted="false">הפעל הרשאת מנהל מכשיר</string>
-    <string name="permissions_activity_text_021" formatted="false">כדי לאפשר את נעילת המכשיר בסיום זמן הפעילות, אשר במסך הבא את הרשאת מנהל המכשיר</string>
-    <string name="permissions_activity_text_022" formatted="false">ההרשאה ניתנה - גישה להתראות פעילה</string>
-    <string name="permissions_activity_text_023" formatted="false">ההרשאה עדיין לא ניתנה</string>
-    <string name="permissions_activity_text_024" formatted="false">ניהול הרשאת גישה להתראות</string>
-    <string name="permissions_activity_text_025" formatted="false">ההרשאה ניתנה - זיהוי אפליקציה פעילה זמין</string>
-    <string name="permissions_activity_text_026" formatted="false">ניהול הרשאת גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_027" formatted="false">ההרשאה ניתנה - תצוגה מעל אפליקציות אחרות פעילה</string>
-    <string name="permissions_activity_text_028" formatted="false">ניהול הרשאת תצוגה מעל אפליקציות</string>
-    <string name="permissions_activity_text_029" formatted="false">ההרשאה ניתנה - הרשאת מנהל המכשיר פעילה</string>
-    <string name="permissions_activity_text_030" formatted="false">ההרשאה עדיין לא ניתנה</string>
-    <string name="permissions_activity_text_031" formatted="false">בטל הרשאת מנהל מכשיר</string>
-    <string name="permissions_activity_text_032" formatted="false">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
-    <string name="permissions_activity_text_033" formatted="false">לא ניתן לפתוח את הגדרות הגישה לנתוני שימוש במכשיר</string>
-    <string name="permissions_activity_text_034" formatted="false">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="permissions_activity_text_035" formatted="false">לא ניתן לפתוח את בקשת הרשאת מנהל המכשיר</string>
-    <string name="permissions_activity_text_036" formatted="false">ביטול הרשאת מנהל מכשיר</string>
-    <string name="permissions_activity_text_037" formatted="false">האם לבטל את ההרשאת מנהל מכשיר של השומר מסך?</string>
-    <string name="permissions_activity_text_038" formatted="false">ביטול</string>
-    <string name="permissions_activity_text_039" formatted="false">בטל הרשאה</string>
-    <string name="permissions_activity_text_040" formatted="false">מבטל הרשאה…</string>
-    <string name="permissions_activity_text_041" formatted="false">בקשת ביטול ההרשאה נשלחה ל־Android</string>
-    <string name="permissions_activity_text_042" formatted="false">Android לא איפשר לבטל את ההרשאה מתוך האפליקציה.\nפתח את הגדרות האבטחה להמשך ידני</string>
-    <string name="permissions_activity_text_043" formatted="false">לא ניתן להשלים את ביטול ההרשאה כרגע.\nפתח את הגדרות האבטחה להמשך ידני</string>
-    <string name="permissions_activity_text_044" formatted="false">הרשאת מנהל המכשיר בוטלה בהצלחה</string>
-    <string name="permissions_activity_text_045" formatted="false">Android עדיין מדווח שההרשאה פעילה.\nאפשר להשלים את הביטול דרך הגדרות האבטחה</string>
-    <string name="permissions_activity_text_046" formatted="false">פתח הגדרות &gt; אבטחה &gt; אפליקציות מנהל מכשיר &gt; שומר מסך, כדי לבטל את ההרשאה</string>
-
-    <!-- GuideActivity: concise user guide -->
-    <string name="guide_activity_text_001" formatted="false">מדריך שימוש</string>
-    <string name="guide_activity_text_002" formatted="false">הסבר קצר על השימוש והאפשרויות החשובות.</string>
-    <string name="guide_activity_text_003" formatted="false">המסך הראשי</string>
-    <string name="guide_activity_text_004" formatted="false">נגיעה באזור פנוי מציגה את סמל ההגדרות למשך כ־3 שניות. הקשה עליו פותחת את ההגדרות. ליציאה, החליקו כלפי מעלה מהקצה התחתון. אפשר להגדיר שהסמל יישאר מוצג תמיד.</string>
-    <string name="guide_activity_text_005" formatted="false">זמן הפעילות ומסך הנעילה</string>
-    <string name="guide_activity_text_006" formatted="false">„לפי המכשיר” משתמש בזמן כיבוי המסך שהוגדר ב־Android. בחירה בדקה או בחמש דקות קובעת לכמה זמן יוצג שומר המסך; כיבוי המסך עצמו תלוי גם בהגדרות המכשיר. „ללא כיבוי” משאיר את השומר ואת המסך פעילים עד שיוצאים ממנו.\n\n„מניעת נעילה בזמן פעילות” מונעת ממסך הנעילה להופיע מעל השומר בזמן שהוא מוצג. „המשך הצגה במסך נעילה” מאפשר לשומר להישאר פעיל לאחר כיבוי המסך בסיום הזמן ולהופיע שוב כשהמסך נדלק. הרשאת מנהל מכשיר נדרשת רק אם רוצים שהאפליקציה תנעל את המכשיר בעצמה.</string>
-    <string name="guide_activity_text_007" formatted="false">הפעלה אוטומטית</string>
-    <string name="guide_activity_text_008" formatted="false">אפשר להפעיל כמה דרכי הפעלה במקביל: בנעילת המכשיר, בהדלקתו, בהתעוררות ממצב שינה ובחיבור לטעינה. „הפעלה בחוסר פעילות” מפעילה את השומר לאחר הזמן שנבחר ללא פעילות ש־Android מזהה. הספירה מתחילה בהפעלת האפשרות ומתאפסת כשמזוהה פעילות. אפשרות זו דורשת גישה לנתוני שימוש.</string>
-    <string name="guide_activity_text_009" formatted="false">סינון הפעלה אוטומטית</string>
-    <string name="guide_activity_text_010" formatted="false">„רק כשהמכשיר נעול” מגבילה את כל ההפעלות האוטומטיות למצב נעול. „מניעת הפעלה בזמן שימוש” חוסמת הפעלה כשאפליקציה אחרת פעילה. „מניעה באפליקציות מסוימות” חוסמת רק באפליקציות שבחרתם. המסננים משפיעים על הפעלה אוטומטית בלבד, ולא על הפעלה ידנית. לבחירת אפליקציות, פתחו את הרשימה, סמנו את הרצויות ולחצו על שמירה.</string>
-    <string name="guide_activity_text_011" formatted="false">שעון ותאריך</string>
-    <string name="guide_activity_text_012" formatted="false">אפשר להציג כל אחד משני התאריכים בנפרד, לשנות את תבניתם ולבחור שעון דיגיטלי או אנלוגי. יום השבוע מופיע לפני התאריך הלועזי; כאשר מוצג רק התאריך העברי, הוא מופיע לפניו.</string>
-    <string name="guide_activity_text_013" formatted="false">נגן מדיה</string>
-    <string name="guide_activity_text_014" formatted="false">הנגן מציג מדיה פעילה במכשיר. אפשר להציג אותו תמיד או רק בתחילת שיר; את פקדי הנגן אפשר להגדיר בנפרד. משך ההצגה נקבע ב„משך הצגה בתחילת שיר”. שם האמן ותמונת האלבום יופיעו רק אם אפליקציית הנגינה מספקת אותם. נדרשת הרשאת גישה להתראות.</string>
-    <string name="guide_activity_text_015" formatted="false">טעינה ומצבי סוללה</string>
-    <string name="guide_activity_text_016" formatted="false">„הפעלה אוטומטית בטעינה” מפעילה את השומר בחיבור המטען. „ללא כיבוי בטעינה” אינה מפעילה אותו בעצמה, אלא משאירה את השומר ואת המסך פעילים כל עוד המכשיר בטעינה. תצוגת הסוללה מופיעה רק בזמן טעינה. „הדלקה במעבר שיר” מעירה את המסך במעבר שיר בזמן טעינה, כאשר נגן פעיל וההרשאות הנדרשות זמינות.\n\nאפשר גם להשתמש בשומר המסך המובנה של Android. במקרה כזה יש לבחור את שומר המסך של האפליקציה בהגדרות Android ולהגדיר הפעלה בזמן טעינה.</string>
-    <string name="guide_activity_text_017" formatted="false">מראה, בהירות ומצב לילה</string>
-    <string name="guide_activity_text_018" formatted="false">אפשר לבחור צבע וסגנון רקע, גופן וצבע טקסט. בהירות „לפי המכשיר” עוקבת אחר Android; בחירה באחוזים משפיעה על שומר המסך בלבד. מצב לילה מפחית את בהירות השומר בשעות שנבחרו, גם בטווח שחוצה חצות. הגנה על הסוללה מגבילה את הבהירות כשהמכשיר אינו בטעינה והסוללה מגיעה לסף שנבחר. האפשרויות האלה אינן משנות את בהירות המכשיר.</string>
-    <string name="guide_activity_text_019" formatted="false">הרשאות</string>
-    <string name="guide_activity_text_020" formatted="false">גישה להתראות נדרשת לנגן ולזיהוי מעבר שיר. גישה לנתוני שימוש נדרשת להפעלה בחוסר פעילות ולזיהוי אפליקציות פעילות לצורך סינון. תצוגה מעל אפליקציות נדרשת להפעלה אוטומטית כשהאפליקציה ברקע. הרשאת מנהל מכשיר נדרשת רק לנעילה יזומה של המכשיר בסיום הפעילות. ביטול הרשאה שנדרשת לאפשרות פעילה יכבה את אותה אפשרות.</string>
-    <string name="guide_activity_text_021" formatted="false">אפשרויות נוספות</string>
-    <string name="guide_activity_text_022" formatted="false">ההתראה הקבועה מאפשרת להשהות ולחדש את כל ההפעלות האוטומטיות בלי לשנות את ההגדרות. „איפוס ההגדרות” מחזיר את הגדרות האפליקציה לברירת המחדל בלבד; הרשאות והגדרות Android אינן משתנות.</string>
-    <string name="guide_activity_text_023" formatted="false">פתרון תקלות</string>
-    <string name="guide_activity_text_024" formatted="false">הנגן לא מופיע? ודאו שיש מדיה פעילה, שהצגת הנגן מופעלת ושהרשאת הגישה להתראות ניתנה. הפעלה אוטומטית לא מתבצעת? בדקו שהאירוע המתאים מופעל, שההרשאות ניתנו ושההפעלה לא הושהתה בהתראה. המסך נשאר דולק בזמן טעינה? בדקו אם „ללא כיבוי בטעינה” מופעל.</string>
-    <!-- GuideActivity: full user guide sections -->
-    <!-- AutoStartNotificationController: persistent service notification -->
-    <string name="auto_start_notification_text_001" formatted="false">שירות ההפעלה האוטומטית פעיל</string>
-    <string name="auto_start_notification_text_002" formatted="false">ניתן להשהות זמנית את ההפעלה האוטומטית בלי לשנות את ההגדרות</string>
-    <string name="auto_start_notification_text_003" formatted="false">הפעלה אוטומטית של השומר מסך</string>
-    <string name="auto_start_notification_text_004" formatted="false">התראה מתמשכת לשירות ההפעלה האוטומטית</string>
-    <string name="auto_start_notification_text_005" formatted="false">ההפעלה האוטומטית מושהית</string>
-    <string name="auto_start_notification_text_006" formatted="false">הפעלה מחדש תחזיר את הפעילות לפי ההגדרות הקיימות</string>
-    <string name="auto_start_notification_text_007" formatted="false">השהייה</string>
-    <string name="auto_start_notification_text_008" formatted="false">הפעלה מחדש</string>
-    <!-- PermissionDependencySync: notifications shown when dependent features are disabled -->
-    <string name="permission_sync_text_001" formatted="false">ההגדרה הפעלה אוטומטית בנעילה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
-    <string name="permission_sync_text_002" formatted="false">ההגדרה הפעלה האוטומטית בטעינה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
-    <string name="permission_sync_text_003" formatted="false">ההגדרה הפעלה האוטומטית בהפעלת המכשיר כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
-    <string name="permission_sync_text_004" formatted="false">ההגדרה הפעלה האוטומטית בהתעוררות כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
-    <string name="permission_sync_text_005" formatted="false">ההגדרה הצגת הנגן כובתה מפני שהרשאת הגישה להתראות בוטלה</string>
-    <string name="permission_sync_text_006" formatted="false">ההגדרה מניעת הפעלה בזמן שימוש כובתה מפני שהרשאת נתוני השימוש בוטלה</string>
-    <!-- Quick Settings tile and custom-view accessibility labels -->
-    <string name="tile_service_text_001" formatted="false">שומר מסך</string>
-    <string name="tile_service_text_002" formatted="false">הפעלה או סיום של השומר מסך</string>
-    <string name="battery_indicator_text_001" formatted="false">תצוגת סוללה בטעינה</string>
-    <string name="analog_clock_text_001" formatted="false">שעון אנלוגי</string>
-    <!-- Android application and component labels -->
-    <string name="app_name" formatted="false">שומר מסך</string>
-    <string name="settings_activity_label" formatted="false">הגדרות</string>
-    <string name="permissions_activity_label" formatted="false">הרשאות</string>
-    <string name="guide_activity_label" formatted="false">מדריך שימוש</string>
-    <string name="notification_listener_service_label" formatted="false">Night Screen</string>
-
-    <string name="settings_activity_text_266" formatted="false">הדלקה במעבר שיר</string>
-    <string name="settings_activity_text_268" formatted="false">החל משעה:</string>
-    <string name="settings_activity_text_269" formatted="false">ועד השעה:</string>
-    <string name="settings_activity_text_270" formatted="false">הפעלה בחוסר פעילות</string>
-    <string name="settings_activity_text_271" formatted="false">זמן חוסר פעילות</string>
-    <string name="settings_activity_text_272" formatted="false">מעיר את המסך ומציג את השומר מסך למשך מספר שניות בכל מעבר שיר. בזמן טעינה בלבד</string>
-    <string name="settings_activity_text_273" formatted="false">מפעילה את שומר המסך לאחר שלא זוהתה אינטראקציה של המשתמש לפי אירועי השימוש של Android במשך הזמן שנבחר. ההפעלה אינה מוגבלת למסך הבית, אך רמת הדיווח עשויה להשתנות בין מכשירים ואפליקציות.</string>
-    <string name="settings_activity_text_274" formatted="false">הפעלת ההגדרה מחייבת הצגת נגן מדיה פעיל והרשאת גישה להתראות</string>
-    <string name="settings_activity_text_275" formatted="false">משך הזמן ללא אינטראקציה של המשתמש לפני הפעלת שומר המסך.</string>
-    <string name="settings_activity_text_276" formatted="false">ההפעלה דרך הגדרות Android עדיין אינה פעילה.\nפתח את הגדרות שומר המסך של Android, הפעל אותו, בחר בשומר המסך של האפליקציה והגדר הפעלה בזמן טעינה</string>
-    <string name="settings_activity_text_277" formatted="false">כדי להדליק את ההגדרה, יש להפעיל תחילה גם את ההגדרה הצגת נגן המדיה</string>
-    <string name="settings_activity_text_278" formatted="false">כדי לאפשר זיהוי מעבר שיר, יש לאפשר תחילה את ההרשאת גישה להתראות</string>
-    <string name="settings_activity_text_279" formatted="false">כדי להפעיל שומר מסך בחוסר פעילות, יש לאפשר גישה לנתוני שימוש ותצוגה מעל אפליקציות אחרות.</string>
-    <string name="settings_activity_text_280" formatted="false">חיפוש אפליקציה</string>
-    <string name="settings_activity_text_281" formatted="false">לא נמצאו אפליקציות מתאימות</string>
-    <string name="settings_activity_text_282" formatted="false">כדי לאפשר הפעלה אוטומטית כשהאפליקציה ברקע, יש לאפשר לשומר מסך הרשאת תצוגה מעל אפליקציות</string>
-    <string name="settings_activity_text_283" formatted="false">לא ניתן לפתוח את הגדרות ההרשאה.\nפתח בהגדרות Android את "תצוגה מעל אפליקציות אחרות"</string>
-    <string name="settings_activity_text_284" formatted="false">משך הצגה בתחילת שיר</string>
-    <string name="settings_activity_text_285" formatted="false">מגדיר את משך הזמן בהגדרות הבאות- הצגת הנגן בתחילת שיר, הצגת פקדי הנגן בתחילת שיר, והדלקת המסך במעבר שיר בזמן טעינה</string>
-    <string name="permission_sync_text_007" formatted="false">ההגדרה הפעלה האוטומטית בחוסר פעילות כובתה מפני שחסרה הרשאת נתוני שימוש או הרשאת תצוגה מעל אפליקציות</string>
-    <string name="permission_sync_text_008" formatted="false">ההגדרה הדלקה במעבר שיר כובתה מפני שחסרה גישה להתראות או הרשאת תצוגה מעל אפליקציות</string>
-
-    <string name="settings_activity_text_286" formatted="false">אפליקציות משתמש</string>
-    <string name="settings_activity_text_287" formatted="false">אפליקציות מערכת</string>
-    <string name="settings_activity_text_288" formatted="false">טוען את רשימת האפליקציות…</string>
-    <string name="settings_activity_text_289" formatted="false">הגדרת שעות מצב לילה</string>
-    <string name="settings_activity_text_290" formatted="false">איפוס ההגדרות</string>
-    <string name="settings_activity_text_291" formatted="false">איפוס</string>
-    <string name="settings_activity_text_292" formatted="false">האם אתה בטוח שברצונך לאפס את כל הגדרות האפליקציה לברירת המחדל?</string>
-    <string name="settings_activity_text_293" formatted="false">אישור</string>
-    <string name="settings_activity_text_294" formatted="false">כל ההגדרות אופסו לברירת המחדל</string>
-    <string name="settings_activity_text_295" formatted="false">איפוס ההגדרות נכשל. נסה שוב</string>
-    <string name="settings_activity_text_296" formatted="false">חצי דק\'</string>
-    <string name="settings_activity_text_297" formatted="false">1 דק\'</string>
-    <string name="settings_activity_text_298" formatted="false">2 דק\'</string>
-    <string name="settings_activity_text_299" formatted="false">5 דק\'</string>
-    <string name="settings_activity_text_300" formatted="false">10 דק\'</string>
-    <string name="settings_activity_text_301" formatted="false">3 שניות</string>
-    <string name="settings_activity_text_302" formatted="false">6 שניות</string>
-    <string name="settings_activity_text_303" formatted="false">10 שניות</string>
-    <string name="settings_activity_text_304" formatted="false">15 שניות</string>
-    <string name="settings_activity_text_305" formatted="false">10%</string>
-    <string name="settings_activity_text_306" formatted="false">15%</string>
-    <string name="settings_activity_text_307" formatted="false">20%</string>
-    <string name="settings_activity_text_308" formatted="false">25%</string>
-    <string name="settings_activity_text_309" formatted="false">30%</string>
-    <string name="settings_activity_text_310" formatted="false">25%</string>
-    <string name="settings_activity_text_311" formatted="false">50%</string>
-    <string name="settings_activity_text_312" formatted="false">75%</string>
-    <string name="settings_activity_text_313" formatted="false">100%</string>
-    <string name="settings_activity_text_314" formatted="false">מחזיר את הגדרות האפליקציה לברירת המחדל.\nהרשאות התלויות בהגדרות Android אינן משתנות</string>
-
-    <string name="settings_activity_text_316" formatted="false">איפוס</string>
+    <string name="analog_clock_text_001">שעון אנלוגי</string>
+    <string name="app_name">שומר מסך</string>
+    <string name="auto_start_notification_text_001">שירות ההפעלה האוטומטית פעיל</string>
+    <string name="auto_start_notification_text_002">ניתן להשהות זמנית את ההפעלה האוטומטית בלי לשנות את ההגדרות</string>
+    <string name="auto_start_notification_text_003">הפעלה אוטומטית של השומר מסך</string>
+    <string name="auto_start_notification_text_004">התראה מתמשכת לשירות ההפעלה האוטומטית</string>
+    <string name="auto_start_notification_text_005">ההפעלה האוטומטית מושהית</string>
+    <string name="auto_start_notification_text_006">הפעלה מחדש תחזיר את הפעילות לפי ההגדרות הקיימות</string>
+    <string name="auto_start_notification_text_007">השהייה</string>
+    <string name="auto_start_notification_text_008">הפעלה מחדש</string>
+    <string name="battery_indicator_text_001">תצוגת סוללה בטעינה</string>
+    <string name="main_activity_text_001">לחץ שוב על חזרה כדי לצאת</string>
+    <string name="main_activity_text_002">הגדרות</string>
+    <string name="main_activity_text_005">הבא</string>
+    <string name="main_activity_text_006">נגן</string>
+    <string name="main_activity_text_007">הקודם</string>
+    <string name="main_activity_text_008">יום ה׳ · 22.10.2026</string>
+    <string name="main_activity_text_009">כ״ט בתשרי תשפ״ז אבגדהוזחטיכלמנסעפצקרשת</string>
+    <string name="main_activity_text_010">לא היה ניתן לפתוח את מסך ההגדרות</string>
+    <string name="main_activity_text_011">d \'ב\'MMMM yyyy</string>
+    <string name="main_activity_text_012">מרחשוון</string>
+    <string name="main_activity_text_013">חשוון</string>
+    <string name="main_activity_text_014">מרחשון</string>
+    <string name="main_activity_text_015">חשון</string>
+    <string name="main_activity_text_016">ב</string>
+    <string name="main_activity_text_017">ה</string>
+    <string name="main_activity_text_018">לפנה״צ</string>
+    <string name="main_activity_text_019">אחה״צ</string>
+    <string name="main_activity_text_020">יום א\'</string>
+    <string name="main_activity_text_021">יום ב\'</string>
+    <string name="main_activity_text_022">יום ג\'</string>
+    <string name="main_activity_text_023">יום ד\'</string>
+    <string name="main_activity_text_024">יום ה\'</string>
+    <string name="main_activity_text_025">יום ו\'</string>
+    <string name="main_activity_text_026">שבת</string>
+    <string name="main_activity_text_027">מדיה</string>
+    <string name="main_activity_text_028">אמן לא ידוע</string>
+    <string name="main_activity_text_029">אמן לא ידוע</string>
+    <string name="main_activity_text_030">לא ידוע</string>
+    <string name="main_activity_text_031">השהה</string>
+    <string name="main_activity_text_032">שומר מסך\n</string>
+    <string name="notification_listener_service_label">Night Screen</string>
+    <string name="permission_sync_text_001">ההגדרה הפעלה אוטומטית בנעילה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
+    <string name="permission_sync_text_002">ההגדרה הפעלה האוטומטית בטעינה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
+    <string name="permission_sync_text_003">ההגדרה הפעלה האוטומטית בהפעלת המכשיר כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
+    <string name="permission_sync_text_004">ההגדרה הפעלה האוטומטית בהתעוררות כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
+    <string name="permission_sync_text_005">ההגדרה הצגת הנגן כובתה מפני שהרשאת הגישה להתראות בוטלה</string>
+    <string name="permission_sync_text_006">ההגדרה מניעת הפעלה בזמן שימוש כובתה מפני שהרשאת נתוני השימוש בוטלה</string>
+    <string name="permission_sync_text_007">ההגדרה הפעלה האוטומטית בחוסר פעילות כובתה מפני שחסרה הרשאת נתוני שימוש או הרשאת תצוגה מעל אפליקציות</string>
+    <string name="permission_sync_text_008">ההגדרה הדלקה במעבר שיר כובתה מפני שחסרה גישה להתראות או הרשאת תצוגה מעל אפליקציות</string>
+    <string name="permissions_activity_label">הרשאות</string>
+    <string name="permissions_activity_text_001">ניהול הרשאות</string>
+    <string name="permissions_activity_text_002">הרשאות הנדרשות לפעילות האפליקציה</string>
+    <string name="permissions_activity_text_003">הרשאת גישה להתראות</string>
+    <string name="permissions_activity_text_004">ההרשאה נדרשת כדי להציג את נגן המערכת, ולצורך כך יש לאפשר גישה להתראות</string>
+    <string name="permissions_activity_text_005">הפעל הרשאת גישה להתראות</string>
+    <string name="permissions_activity_text_006">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גישת להתראות של השומר מסך</string>
+    <string name="permissions_activity_text_007">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
+    <string name="permissions_activity_text_008">הרשאת גישה לנתוני שימוש</string>
+    <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך ההפעלה האוטומטית של השומר מסך בחוסר פעילות, ולמניעת הפעלה אוטומטית בזמן שימוש</string>
+    <string name="permissions_activity_text_010">הפעל הרשאת גישה לנתוני שימוש</string>
+    <string name="permissions_activity_text_011">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גיש לנתוני שימוש של השומר מסך</string>
+    <string name="permissions_activity_text_012">כדי לזהות איזה אפליקציה פעילה במסך, בחר במסך הבא את שומר מסך ואפשר גישה לנתוני שימוש</string>
+    <string name="permissions_activity_text_013">הרשאת תצוגה על אפליקציות</string>
+    <string name="permissions_activity_text_014">ההרשאה נדרשת לצורך ההפעלה האוטומטית של השומר מסך, כדי שההפעלה תוכל להתבצע גם כאשר האפליקציה ברקע</string>
+    <string name="permissions_activity_text_015">הפעל הרשאת תצוגה על אפליקציות</string>
+    <string name="permissions_activity_text_016">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הגדרת התצוגה מעל אפליקציות אחרות של השומר מסך</string>
+    <string name="permissions_activity_text_017">כדי לאפשר הפעלה אוטומטית, בחר במסך הבא את שומר מסך ואפשר תצוגה מעל אפליקציות אחרות</string>
+    <string name="permissions_activity_text_018">הרשאת מנהל מכשיר</string>
+    <string name="permissions_activity_text_019">ההרשאה מאפשרת לאפליקציה לכבות את המסך ולנעול את המכשיר בעצמה בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך ונעילת המכשיר נשארים לפי הגדרות המכשיר</string>
+    <string name="permissions_activity_text_020">הפעל הרשאת מנהל מכשיר</string>
+    <string name="permissions_activity_text_021">כדי לאפשר את נעילת המכשיר בסיום זמן הפעילות, אשר במסך הבא את הרשאת מנהל המכשיר</string>
+    <string name="permissions_activity_text_022">ההרשאה ניתנה - גישה להתראות פעילה</string>
+    <string name="permissions_activity_text_023">ההרשאה עדיין לא ניתנה</string>
+    <string name="permissions_activity_text_024">ניהול הרשאת גישה להתראות</string>
+    <string name="permissions_activity_text_025">ההרשאה ניתנה - זיהוי אפליקציה פעילה זמין</string>
+    <string name="permissions_activity_text_026">ניהול הרשאת גישה לנתוני שימוש</string>
+    <string name="permissions_activity_text_027">ההרשאה ניתנה - תצוגה מעל אפליקציות אחרות פעילה</string>
+    <string name="permissions_activity_text_028">ניהול הרשאת תצוגה מעל אפליקציות</string>
+    <string name="permissions_activity_text_029">ההרשאה ניתנה - הרשאת מנהל המכשיר פעילה</string>
+    <string name="permissions_activity_text_030">ההרשאה עדיין לא ניתנה</string>
+    <string name="permissions_activity_text_031">בטל הרשאת מנהל מכשיר</string>
+    <string name="permissions_activity_text_032">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
+    <string name="permissions_activity_text_033">לא ניתן לפתוח את הגדרות הגישה לנתוני שימוש במכשיר</string>
+    <string name="permissions_activity_text_034">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="permissions_activity_text_035">לא ניתן לפתוח את בקשת הרשאת מנהל המכשיר</string>
+    <string name="permissions_activity_text_036">ביטול הרשאת מנהל מכשיר</string>
+    <string name="permissions_activity_text_037">האם לבטל את ההרשאת מנהל מכשיר של השומר מסך?</string>
+    <string name="permissions_activity_text_038">ביטול</string>
+    <string name="permissions_activity_text_039">בטל הרשאה</string>
+    <string name="permissions_activity_text_040">מבטל הרשאה…</string>
+    <string name="permissions_activity_text_041">בקשת ביטול ההרשאה נשלחה ל־Android</string>
+    <string name="permissions_activity_text_042">Android לא איפשר לבטל את ההרשאה מתוך האפליקציה.\nפתח את הגדרות האבטחה להמשך ידני</string>
+    <string name="permissions_activity_text_043">לא ניתן להשלים את ביטול ההרשאה כרגע.\nפתח את הגדרות האבטחה להמשך ידני</string>
+    <string name="permissions_activity_text_044">הרשאת מנהל המכשיר בוטלה בהצלחה</string>
+    <string name="permissions_activity_text_045">Android עדיין מדווח שההרשאה פעילה.\nאפשר להשלים את הביטול דרך הגדרות האבטחה</string>
+    <string name="permissions_activity_text_046">פתח הגדרות &gt; אבטחה &gt; אפליקציות מנהל מכשיר &gt; שומר מסך, כדי לבטל את ההרשאה</string>
+    <string name="screen_lock_admin_description">מאפשר לשומר מסך לכבות את המסך ולנעול את המכשיר בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך והנעילה נשארים לפי הגדרות המכשיר</string>
+    <string name="settings_activity_label">הגדרות</string>
+    <string name="settings_activity_text_001">הגדרות</string>
+    <string name="settings_activity_text_002">התאמה אישית של שומר מסך</string>
+    <string name="settings_activity_text_003">הפעלה והתנהגות</string>
+    <string name="settings_activity_text_004">הגדרת הזמנים ואפשרויות ההפעלה</string>
+    <string name="settings_activity_text_005">מראה ועיצוב</string>
+    <string name="settings_activity_text_006">התאמת גופנים צבעים ובהירות</string>
+    <string name="settings_activity_text_007">שעון ותאריך</string>
+    <string name="settings_activity_text_008">התאמת תצוגת השעה והתאריך</string>
+    <string name="settings_activity_text_009">נגן מדיה</string>
+    <string name="settings_activity_text_010">הצגת והתאמת נגן המערכת</string>
+    <string name="settings_activity_text_011">הגדרות מתקדמות</string>
+    <string name="settings_activity_text_012">מצבים מיוחדים והגדרות נוספות</string>
+    <string name="settings_activity_text_013">ניהול הרשאות</string>
+    <string name="settings_activity_text_015">תאריך עברי</string>
+    <string name="settings_activity_text_016">תבנית התאריך העברי</string>
+    <string name="settings_activity_text_017">תאריך לועזי</string>
+    <string name="settings_activity_text_018">d \'ב\'MMMM yyyy</string>
+    <string name="settings_activity_text_019">תבנית התאריך הלועזי</string>
+    <string name="settings_activity_text_020">תצוגת שעה</string>
+    <string name="settings_activity_text_021">24 שעות</string>
+    <string name="settings_activity_text_022">12 שעות</string>
+    <string name="settings_activity_text_023">סוג השעון</string>
+    <string name="settings_activity_text_024">דיגיטלי</string>
+    <string name="settings_activity_text_025">אנלוגי</string>
+    <string name="settings_activity_text_026">עיצוב לוח השעון</string>
+    <string name="settings_activity_text_027">מספרים בלבד</string>
+    <string name="settings_activity_text_028">קווים בלבד</string>
+    <string name="settings_activity_text_029">קווים ומספרים</string>
+    <string name="settings_activity_text_030">גודל</string>
+    <string name="settings_activity_text_031">קטן</string>
+    <string name="settings_activity_text_032">בינוני</string>
+    <string name="settings_activity_text_033">רגיל</string>
+    <string name="settings_activity_text_034">גדול</string>
+    <string name="settings_activity_text_035">ענק</string>
+    <string name="settings_activity_text_036">עובי הגופן</string>
+    <string name="settings_activity_text_037">דק</string>
+    <string name="settings_activity_text_038">מודגש</string>
+    <string name="settings_activity_text_039">עבה</string>
+    <string name="settings_activity_text_040">כיוון הטקסט</string>
+    <string name="settings_activity_text_041">ימין</string>
+    <string name="settings_activity_text_042">מרכז</string>
+    <string name="settings_activity_text_043">שמאל</string>
+    <string name="settings_activity_text_044">מיקום</string>
+    <string name="settings_activity_text_045">בראש המסך</string>
+    <string name="settings_activity_text_046">ברבע העליון</string>
+    <string name="settings_activity_text_047">במרכז המסך</string>
+    <string name="settings_activity_text_048">הזזה אופקית</string>
+    <string name="settings_activity_text_049">מרחשוון</string>
+    <string name="settings_activity_text_050">חשוון</string>
+    <string name="settings_activity_text_051">מרחשון</string>
+    <string name="settings_activity_text_052">חשון</string>
+    <string name="settings_activity_text_053">ב</string>
+    <string name="settings_activity_text_054">ה</string>
+    <string name="settings_activity_text_056">זמן מסך</string>
+    <string name="settings_activity_text_057">לפי המכשיר</string>
+    <string name="settings_activity_text_058">1 דק\'</string>
+    <string name="settings_activity_text_059">5 דק\'</string>
+    <string name="settings_activity_text_060">ללא כיבוי</string>
+    <string name="settings_activity_text_061">מניעת נעילה בזמן פעילות</string>
+    <string name="settings_activity_text_062">המשך הצגה במסך נעילה</string>
+    <string name="settings_activity_text_063">הפעלה אוטומטית בנעילה</string>
+    <string name="settings_activity_text_064">הפעלה אוטומטית בהדלקה</string>
+    <string name="settings_activity_text_065">הפעלה אוטומטית בהתעוררות</string>
+    <string name="settings_activity_text_066">הפעלה אוטומטית בטעינה</string>
+    <string name="settings_activity_text_067">רק כשהמכשיר נעול</string>
+    <string name="settings_activity_text_068">ללא כיבוי בטעינה</string>
+    <string name="settings_activity_text_069">תצוגת סוללה בטעינה</string>
+    <string name="settings_activity_text_070">ללא</string>
+    <string name="settings_activity_text_071">אחוזים</string>
+    <string name="settings_activity_text_072">סמל</string>
+    <string name="settings_activity_text_073">סמל ואחוזים</string>
+    <string name="settings_activity_text_074">בחירת אפליקציות</string>
+    <string name="settings_activity_text_075">כדי לזהות איזה אפליקציה פעילה במסך, יש לאפשר לשומר מסך גישה לנתוני שימוש במסך הבא</string>
+    <string name="settings_activity_text_076">הגדרת נתוני שימוש אינה זמינה במכשיר זה</string>
+    <string name="settings_activity_text_077">בחירת אפליקציות לחסימה</string>
+    <string name="settings_activity_text_078">ביטול</string>
+    <string name="settings_activity_text_079">שמירה</string>
+    <string name="settings_activity_text_080">צבע המסך</string>
+    <string name="settings_activity_text_081">שחור</string>
+    <string name="settings_activity_text_082">כחול</string>
+    <string name="settings_activity_text_083">כחול כהה</string>
+    <string name="settings_activity_text_084">טורקיז</string>
+    <string name="settings_activity_text_085">אפור פחם</string>
+    <string name="settings_activity_text_086">ירוק יער</string>
+    <string name="settings_activity_text_087">כחול עמוק</string>
+    <string name="settings_activity_text_088">אפור אבן</string>
+    <string name="settings_activity_text_089">סגנון הרקע</string>
+    <string name="settings_activity_text_090">אחיד</string>
+    <string name="settings_activity_text_091">מעבר צבע</string>
+    <string name="settings_activity_text_092">זוהר עדין</string>
+    <string name="settings_activity_text_093">הצללה</string>
+    <string name="settings_activity_text_094">בהירות המסך</string>
+    <string name="settings_activity_text_095">סוג הגופן</string>
+    <string name="settings_activity_text_096">ברירת מחדל</string>
+    <string name="settings_activity_text_097">צבע הגופן</string>
+    <string name="settings_activity_text_098">לבן</string>
+    <string name="settings_activity_text_099">כחול עדין</string>
+    <string name="settings_activity_text_100">כסף</string>
+    <string name="settings_activity_text_101">אפור</string>
+    <string name="settings_activity_text_102">אפור בהיר</string>
+    <string name="settings_activity_text_103">נגן המערכת</string>
+    <string name="settings_activity_text_104">כבוי</string>
+    <string name="settings_activity_text_105">פועל</string>
+    <string name="settings_activity_text_106">פועל בתחילת שיר</string>
+    <string name="settings_activity_text_107">פרטי האמן</string>
+    <string name="settings_activity_text_108">הצגת שורת מיקום ופקדי הנגן</string>
+    <string name="settings_activity_text_109">גודל הנגן</string>
+    <string name="settings_activity_text_110">מיקום הנגן</string>
+    <string name="settings_activity_text_111">ברבע התחתון</string>
+    <string name="settings_activity_text_112">בתחתית המסך</string>
+    <string name="settings_activity_text_113">הזזה אופקית של הנגן</string>
+    <string name="settings_activity_text_114">הצג מסגרת</string>
+    <string name="settings_activity_text_115">תמונת האלבום ברקע</string>
+    <string name="settings_activity_text_116">צבע מסגרת</string>
+    <string name="settings_activity_text_117">עובי מסגרת</string>
+    <string name="settings_activity_text_118">עיגול פינות</string>
+    <string name="settings_activity_text_119">ישר</string>
+    <string name="settings_activity_text_120">עדין</string>
+    <string name="settings_activity_text_121">מעוגל</string>
+    <string name="settings_activity_text_122">מצב לילה אוטומטי</string>
+    <string name="settings_activity_text_125">הפעלת חיסכון בסוללה</string>
+    <string name="settings_activity_text_126">אחוז הסוללה להפעלת חיסכון</string>
+    <string name="settings_activity_text_127">הפעלה אוטומטית בטעינה דרך הגדרות אנדרואיד</string>
+    <string name="settings_activity_text_128">מניעה באפליקציות מסוימות</string>
+    <string name="settings_activity_text_129">מניעת הפעלה בזמן שימוש</string>
+    <string name="settings_activity_text_130">תצוגת סמל ההגדרות</string>
+    <string name="settings_activity_text_131">הצגת השעון</string>
+    <string name="settings_activity_text_132">הצגת תאריכים</string>
+    <string name="settings_activity_text_133">התאמת השעון והתאריך</string>
+    <string name="settings_activity_text_134">הגדרת זמני הפעילות</string>
+    <string name="settings_activity_text_135">הפעלות אוטומטיות</string>
+    <string name="settings_activity_text_136">שומר מסך במצב טעינה</string>
+    <string name="settings_activity_text_137">התאמת מראה המסך</string>
+    <string name="settings_activity_text_138">גופן וצבע הטקסט</string>
+    <string name="settings_activity_text_139">מסגרת לנגן</string>
+    <string name="settings_activity_text_140">הצגת הנגן</string>
+    <string name="settings_activity_text_141">סמל ההגדרות</string>
+    <string name="settings_activity_text_142">מצב לילה</string>
+    <string name="settings_activity_text_143">הגנה על הסוללה</string>
+    <string name="settings_activity_text_144">מניעת הפעלה אוטומטית</string>
+    <string name="settings_activity_text_145">הצגת התאריך העברי מתחת השעה</string>
+    <string name="settings_activity_text_146">הצגת התאריך הלועזי מתחת השעה</string>
+    <string name="settings_activity_text_147">בחירת תבנית התצוגה של התאריך העברי</string>
+    <string name="settings_activity_text_148">בחירת תבנית התצוגה של התאריך הלועזי</string>
+    <string name="settings_activity_text_149">בחירת גודל התצוגה של השעון והתאריך</string>
+    <string name="settings_activity_text_150">בחירה בין תצוגת שעון דיגיטלי לבין תצוגת שעון אנלוגי עם מחוגים</string>
+    <string name="settings_activity_text_151">בחירת עיצוב השעון האנלוגי</string>
+    <string name="settings_activity_text_152">בחירת צורת יישור הטקסט של השעון והתאריך</string>
+    <string name="settings_activity_text_153">בחירת צורת יישור הטקסט בנגן המדיה</string>
+    <string name="settings_activity_text_154">הגבלת כל ההפעלות האוטומטיות, שיפעלו רק כשהמכשיר נעול</string>
+    <string name="settings_activity_text_155">מונע את ההפעלה האוטומטית של השומר מסך בכל פעם שיש אפליקציה שפתוחה במסך</string>
+    <string name="settings_activity_text_156">מונע את ההפעלה רק כאשר אחת מהאפליקציות שנבחרו פעילה במסך</string>
+    <string name="settings_activity_text_157">בחירת עובי הגופן של השעון והתאריך</string>
+    <string name="settings_activity_text_158">בחירת מיקום הצגת השעון והתאריך במסך</string>
+    <string name="settings_activity_text_159">בחירת משך זמן הצגת השומר מסך</string>
+    <string name="settings_activity_text_160">מניעת נעילת המכשיר למשך כל זמן הפעילות שמוגדר לשומר מסך</string>
+    <string name="settings_activity_text_161">הצמדת השומר מסך על מסך הנעילה גם לאחר כיבוי המסך בסיום הפעילות</string>
+    <string name="settings_activity_text_162">הפעלת השומר מסך באופן אוטומטי בעת נעילת המכשיר</string>
+    <string name="settings_activity_text_163">הפעלת השומר מסך באופן אוטומטי לאחר הפעלת המכשיר</string>
+    <string name="settings_activity_text_164">הפעלת השומר מסך באופן אוטומטי לאחר יציאה של המכשיר ממצב שינה</string>
+    <string name="settings_activity_text_165">הפעלת השומר מסך באופן אוטומטי בחיבור המכשיר לטעינה</string>
+    <string name="settings_activity_text_166">השארת השומר מסך פועל כל עוד המכשיר מחובר לטעינה</string>
+    <string name="settings_activity_text_167">בחירת צבע הרקע של שומר המסך</string>
+    <string name="settings_activity_text_168">התאמת בהירות התצוגה של שומר המסך</string>
+    <string name="settings_activity_text_169">בחירת סוג הגופן שיוצג במסך</string>
+    <string name="settings_activity_text_170">בחירת צבע הגופנים והפריטים המופיעים במסך</string>
+    <string name="settings_activity_text_171">תצוגה קבועה של סמל ההגדרות.\nללא הפעלת הגדרה זו הסמל מוסתר, ומוצג בכל פעם רק למשך מספר שניות לאחר נגיעה במסך</string>
+    <string name="settings_activity_text_172">הצגת נגן המערכת בזמן שהוא פועל</string>
+    <string name="settings_activity_text_173">הצגת הנגן רק בתחילת כל שיר</string>
+    <string name="settings_activity_text_174">כשמופיע בפרטי השיר את שם האמן, הצגת שם האמן מעל שם השיר</string>
+    <string name="settings_activity_text_175">בחירה בתצוגת נגן מלא, כולל שורת המיקום, זמני השיר ולחצני השליטה בנגן</string>
+    <string name="settings_activity_text_176">בחירה באופן הצגת אחוז הסוללה בזמן שהמכשיר מחובר לטעינה</string>
+    <string name="settings_activity_text_177">הזזת מיקום השעון והתאריך ימינה או שמאלה</string>
+    <string name="settings_activity_text_178">הזזת מיקום הנגן ימינה או שמאלה</string>
+    <string name="settings_activity_text_179">בחירת אופן הצגת צבע הרקע של המסך</string>
+    <string name="settings_activity_text_180">הפחתת בהירות התצוגה של השומר מסך בשעות שנבחרו, ללא שינוי הבהירות בהגדרות המכשיר</string>
+    <string name="settings_activity_text_181">השעה שבה מצב לילה אוטומטי מתחיל</string>
+    <string name="settings_activity_text_182">השעה שבה מצב לילה אוטומטי מסתיים</string>
+    <string name="settings_activity_text_183">בחירת תצוגת שעה של 12 או 24 שעות</string>
+    <string name="settings_activity_text_184">הפחתת בהירות המסך באופן אוטומטי כשהסוללה יורדת מתחת לסף שנבחר</string>
+    <string name="settings_activity_text_185">קובע מה יפעיל את ההפעלה אוטומטית של השומר מסך בזמן טעינה.\nבמסלול הרגיל מופעל ישירות על ידי האפליקציה, ובמסלול החלופי מופעל על ידי הגדרת שומר המסך של Android</string>
+    <string name="settings_activity_text_186">מתחת לאחוז הסוללה שנבחר תופעל הפחתת בהירות, כל עוד המכשיר אינו בטעינה</string>
+    <string name="settings_activity_text_187">בחירת גודל התצוגה של הנגן</string>
+    <string name="settings_activity_text_188">בחירת מיקום הצגת הנגן במסך</string>
+    <string name="settings_activity_text_189">הצגת הנגן בתוך חלונית עם מסגרת</string>
+    <string name="settings_activity_text_190">הצגת תמונת האלבום כרקע פנימי בתוך מסגרת הנגן בלבד</string>
+    <string name="settings_activity_text_191">בחירת צבע המסגרת סביב הנגן</string>
+    <string name="settings_activity_text_192">בחירת עובי קו המסגרת</string>
+    <string name="settings_activity_text_193">בחירת מידת עיגול פינות המסגרת</string>
+    <string name="settings_activity_text_228">הגדרות שומר המסך של Android אינן זמינות במכשיר זה</string>
+    <string name="settings_activity_text_230">לא היה ניתן לפתוח את הגדרות שומר המסך של Android.\nפתח בעצמך בהגדרות, תבחר שם את שומר מסך והגדר הפעלה בזמן טעינה</string>
+    <string name="settings_activity_text_231">כדי לאפשר הפעלה אוטומטית לאחר אתחול או התעוררות, יש לאפשר לשומר מסך הצגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_232">כדי לזהות איזה אפליקציה פעילה במסך, יש לאפשר לשומר מסך הרשאת גישה לנתוני שימוש</string>
+    <string name="settings_activity_text_233">איפוס לברירת מחדל</string>
+    <string name="settings_activity_text_234">איפוס</string>
+    <string name="settings_activity_text_235">לברירת המחדל</string>
+    <string name="settings_activity_text_236">שמאלה</string>
+    <string name="settings_activity_text_237">ימינה</string>
+    <string name="settings_activity_text_238">לא זוהה שקיים במכשיר מסך נעילה. ולכן ההגדרות שקשורות למסך הנעילה עשויות שלא להיות רלוונטיות למכשיר זה</string>
+    <string name="settings_activity_text_239">זוהתה במכשיר תמיכה ב־Android Automotive.\nבחלק ממערכות המולטימדיה אין מסך נעילה רגיל, ולכן הגדרות הקשורות לנעילה עשויות להיות לא רלוונטיות</string>
+    <string name="settings_activity_text_240">לא ניתן לזהות את הגדרת זמן כיבוי המסך שמוגדר במכשיר.\nבסיום זמן הפעילות השומר מסך ייסגר, אך כיבוי המסך נשאר תלוי בהגדרות המכשיר</string>
+    <string name="settings_activity_text_241">לא זוהה במכשיר כיבוי מסך אוטומטי. ולכן בבחירת זמן מסך מוקצב, השומר מסך ייסגר בתום הזמן, אך המסך עצמו עשוי להישאר דולק</string>
+    <string name="settings_activity_text_242">זמן כיבוי המסך שמוגדר במכשיר ארוך מזמן הפעילות שבחרת.\nולכן בסיום הפעילות השומר מסך ייסגר, אך המסך ישאר פועל לפי הגדרות המכשיר</string>
+    <string name="settings_activity_text_243">בחירת צבע מותאם אישית</string>
+    <string name="settings_activity_text_245">גוון</string>
+    <string name="settings_activity_text_246">רוויה</string>
+    <string name="settings_activity_text_247">בהירות</string>
+    <string name="settings_activity_text_248">ההפעלה האוטומטית יכולה לפעול, אך ההתראה המתמשכת לא תופיע במגירת ההתראות ללא הרשאת התראות</string>
+    <string name="settings_activity_text_249">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
+    <string name="settings_activity_text_250">ההגדרה הצגת הנגן נשארה כבויה מפני שלא ניתנה הרשאת גישה להתראות</string>
+    <string name="settings_activity_text_251">כדי לאפשר הפעלה אוטומטית בטעינה, בחר במסך הבא את שומר מסך ואפשר תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_252">ההגדרה הפעלה אוטומטית בטעינה נשארה כבויה מפני שלא ניתנה הרשאת תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_253">כדי לאפשר הפעלה אוטומטית בנעילה, אפשר במסך הבא לשומר מסך את ההרשאה תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_254">ההגדרה הפעלה האוטומטית בנעילת המכשיר נשארה כבויה מפני שלא ניתנה הרשאת תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_264">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_265">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
+    <string name="settings_activity_text_266">הדלקה במעבר שיר</string>
+    <string name="settings_activity_text_268">החל משעה:</string>
+    <string name="settings_activity_text_269">ועד השעה:</string>
+    <string name="settings_activity_text_270">הפעלה בחוסר פעילות</string>
+    <string name="settings_activity_text_271">זמן חוסר פעילות</string>
+    <string name="settings_activity_text_272">מעיר את המסך ומציג את השומר מסך למשך מספר שניות בכל מעבר שיר. בזמן טעינה בלבד</string>
+    <string name="settings_activity_text_273">הפעלת השומר מסך באופן אוטומטי לאחר שהאפליקציה לא זיהתה שימוש במכשיר במשך הזמן שנבחר</string>
+    <string name="settings_activity_text_274">הפעלת ההגדרה מחייבת הצגת נגן מדיה פעיל והרשאת גישה להתראות</string>
+    <string name="settings_activity_text_275">משך הזמן ללא אינטראקציה של המשתמש לפני הפעלת שומר המסך.</string>
+    <string name="settings_activity_text_276">ההפעלה דרך הגדרות Android עדיין אינה פעילה.\nפתח את הגדרות שומר המסך של Android, הפעל אותו, בחר בשומר המסך של האפליקציה והגדר הפעלה בזמן טעינה</string>
+    <string name="settings_activity_text_277">כדי להדליק את ההגדרה, יש להפעיל תחילה גם את ההגדרה הצגת נגן המדיה</string>
+    <string name="settings_activity_text_278">כדי לאפשר זיהוי מעבר שיר, יש לאפשר תחילה את ההרשאת גישה להתראות</string>
+    <string name="settings_activity_text_279">כדי לאפשר הפעלה אוטומטית בחוסר פעילות, יש לאפשר גישה לנתוני שימוש ותצוגה מעל אפליקציות אחרות.\n\nאפשר במסך הבא את הרשאת הגישה לנתוני שימוש</string>
+    <string name="settings_activity_text_280">חיפוש אפליקציה</string>
+    <string name="settings_activity_text_281">לא נמצאו אפליקציות מתאימות</string>
+    <string name="settings_activity_text_282">כדי לאפשר הפעלה אוטומטית כשהאפליקציה ברקע, יש לאפשר לשומר מסך הרשאת תצוגה מעל אפליקציות</string>
+    <string name="settings_activity_text_283">לא ניתן לפתוח את הגדרות ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_284">משך הצגה בתחילת שיר</string>
+    <string name="settings_activity_text_285">מגדיר את משך הזמן בהגדרות הבאות- הצגת הנגן בתחילת שיר, הצגת פקדי הנגן בתחילת שיר, והדלקת המסך במעבר שיר בזמן טעינה</string>
+    <string name="settings_activity_text_286">אפליקציות משתמש</string>
+    <string name="settings_activity_text_287">אפליקציות מערכת</string>
+    <string name="settings_activity_text_288">טוען את רשימת האפליקציות…</string>
+    <string name="settings_activity_text_289">הגדרת שעות מצב לילה</string>
+    <string name="settings_activity_text_290">איפוס ההגדרות</string>
+    <string name="settings_activity_text_291">איפוס</string>
+    <string name="settings_activity_text_292">האם אתה בטוח שברצונך לאפס את כל הגדרות האפליקציה לברירת המחדל?</string>
+    <string name="settings_activity_text_293">אישור</string>
+    <string name="settings_activity_text_294">כל ההגדרות אופסו לברירת המחדל</string>
+    <string name="settings_activity_text_295">איפוס ההגדרות נכשל. נסה שוב</string>
+    <string name="settings_activity_text_296">חצי דק\'</string>
+    <string name="settings_activity_text_297">1 דק\'</string>
+    <string name="settings_activity_text_298">2 דק\'</string>
+    <string name="settings_activity_text_299">5 דק\'</string>
+    <string name="settings_activity_text_300">10 דק\'</string>
+    <string name="settings_activity_text_301">3 שניות</string>
+    <string name="settings_activity_text_302">6 שניות</string>
+    <string name="settings_activity_text_303">10 שניות</string>
+    <string name="settings_activity_text_304">15 שניות</string>
+    <string name="settings_activity_text_305">10%</string>
+    <string name="settings_activity_text_306">15%</string>
+    <string name="settings_activity_text_307">20%</string>
+    <string name="settings_activity_text_308">25%</string>
+    <string name="settings_activity_text_309">30%</string>
+    <string name="settings_activity_text_310">25%</string>
+    <string name="settings_activity_text_311">50%</string>
+    <string name="settings_activity_text_312">75%</string>
+    <string name="settings_activity_text_313">100%</string>
+    <string name="settings_activity_text_314">מחזיר את הגדרות האפליקציה לברירת מחדל.\nהרשאות התלויות בהגדרות Android לא משתנות</string>
+    <string name="settings_activity_text_316">איפוס</string>
+    <string name="tile_service_text_001">שומר מסך</string>
+    <string name="tile_service_text_002">הפעלה או סיום של השומר מסך</string>
+    <string name="settings_back">חזרה</string>
 </resources>
