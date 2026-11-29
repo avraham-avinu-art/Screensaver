@@ -578,6 +578,7 @@ public class MainActivity extends Activity {
         stopTitleMarquee();
         stopArtistMarquee();
         detachMediaController();
+        handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
 
@@ -2370,6 +2371,10 @@ public class MainActivity extends Activity {
 
     
     private void updateAlbumArtwork(MediaMetadata metadata) {
+        if (!getBool("frameEnabled", false) || !getBool("frameUseAlbumArt", true)) {
+            currentAlbumArt = null;
+            return;
+        }
         Bitmap artwork = null;
         if (metadata != null) {
             try { artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART); }

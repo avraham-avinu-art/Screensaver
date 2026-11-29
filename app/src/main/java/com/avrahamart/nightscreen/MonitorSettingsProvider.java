@@ -113,20 +113,23 @@ public final class MonitorSettingsProvider extends ContentProvider {
 
         if (METHOD_SET_SCREEN_OFF_SUPPRESS.equals(method)) {
             boolean enabled = extras != null && extras.getBoolean("enabled", false);
-            boolean saved = prefs.edit()
-                    .putBoolean("suppressNextDeviceLockScreenOff", enabled)
-                    .commit();
-            return resultBoolean("saved", saved);
+            synchronized (LOCK_MUTEX) {
+                SharedPreferences.Editor editor = prefs.edit().putBoolean("suppressNextDeviceLockScreenOff", enabled);
+                if (enabled) editor.putLong("screenOffSuppressCreatedWall", System.currentTimeMillis());
+                else editor.remove("screenOffSuppressCreatedWall");
+                return resultBoolean("saved", editor.commit());
+            }
         }
 
         if (METHOD_CLAIM_SCREEN_OFF_SUPPRESS.equals(method)) {
             synchronized (LOCK_MUTEX) {
                 boolean pending = prefs.getBoolean("suppressNextDeviceLockScreenOff", false);
                 if (!pending) return resultBoolean("suppressed", false);
-                boolean saved = prefs.edit()
-                        .remove("suppressNextDeviceLockScreenOff")
-                        .commit();
-                return resultBoolean("suppressed", saved);
+                long age = System.currentTimeMillis() - prefs.getLong("screenOffSuppressCreatedWall", 0L);
+                boolean valid = ScreensaverSession.isVisible() || (age >= 0L && age <= 30_000L);
+                boolean saved = prefs.edit().remove("suppressNextDeviceLockScreenOff")
+                        .remove("screenOffSuppressCreatedWall").commit();
+                return resultBoolean("suppressed", valid && saved);
             }
         }
 

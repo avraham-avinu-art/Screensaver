@@ -12,6 +12,10 @@ final class DisplayProfiles {
         "playerSize","playerPosition","playerTextAlignment","playerHorizontalOffset","showDetails",
         "frameEnabled","frameUseAlbumArt","frameColor","frameWidth","frameRadius","chargingBatteryDisplayMode",
         "nightModeEnabled","nightModeStartHour","nightModeEndHour"};
+    static boolean includes(String candidate) {
+        for (String key : KEYS) if (key.equals(candidate)) return true;
+        return false;
+    }
     static boolean exists(SharedPreferences prefs, int slot) { return prefs.contains("displayProfile_" + slot); }
     static boolean save(SharedPreferences prefs, int slot) {
         try {

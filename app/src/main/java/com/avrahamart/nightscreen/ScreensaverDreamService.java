@@ -69,10 +69,10 @@ public final class ScreensaverDreamService extends DreamService {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!dreamActive || displayView == null) return;
-            if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
             long wall = System.currentTimeMillis();
             long minute = wall / 60_000L;
             if (minute != lastDisplayMinute) {
+                if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
                 lastDisplayMinute = minute;
                 displayView.updateClock();
                 displayView.applyScreenAppearance(getWindow());
@@ -520,7 +520,7 @@ public final class ScreensaverDreamService extends DreamService {
         boolean introOnly = getBool("showPlayerOnlyAtStart", false);
         boolean playerVisible = !introOnly || isPlayerIntroWindowOpen();
         displayView.setMediaText(title, artist, getBool("showDetails", true) && !artist.isEmpty());
-        displayView.setMediaArtwork(currentArtwork(), true);
+        displayView.setMediaArtwork(playerVisible ? currentArtwork() : null, playerVisible);
         displayView.setPlayerVisible(playerVisible);
 
         String controlsMode = getString("playerControlsDisplayMode", "on");

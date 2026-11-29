@@ -17,7 +17,13 @@ final class BatteryProtection {
         } catch (RuntimeException ignored) { return false; }
     }
     static boolean blocks(Context c, boolean enabled, String action, int threshold) {
+        return blocksForLevel(enabled, action, lowIfNeeded(c, enabled, action, threshold));
+    }
+    private static boolean lowIfNeeded(Context c, boolean enabled, String action, int threshold) {
         return enabled && ("block".equals(action) || "close".equals(action)) && low(c, threshold);
+    }
+    static boolean blocksForLevel(boolean enabled, String action, boolean low) {
+        return enabled && low && ("block".equals(action) || "close".equals(action));
     }
     static boolean shouldClose(Context c, SharedPreferences prefs) {
         return prefs != null && prefs.getBoolean("batteryProtectionEnabled", false)

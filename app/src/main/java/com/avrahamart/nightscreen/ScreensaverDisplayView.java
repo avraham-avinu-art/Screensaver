@@ -86,6 +86,8 @@ public final class ScreensaverDisplayView extends LinearLayout {
     private String lastFormattedHebrewDateFormat;
     private String cachedHebrewDateValue = "";
     private String backgroundKey;
+    private String mediaFrameKey;
+    private java.lang.ref.WeakReference<Bitmap> frameSource = new java.lang.ref.WeakReference<>(null);
     private final android.util.LruCache<String, Typeface> typefaces = new android.util.LruCache<>(4);
     private ObjectAnimator titleMarqueeAnimator;
     private ObjectAnimator artistMarqueeAnimator;
@@ -1637,6 +1639,9 @@ public final class ScreensaverDisplayView extends LinearLayout {
         if (mediaMirror == null) return;
         boolean enabled = getBool("frameEnabled", false) && hasActiveSong;
         if (!enabled) {
+            if ("off".equals(mediaFrameKey)) return;
+            mediaFrameKey = "off";
+            frameSource.clear();
             mediaMirror.setBackgroundColor(Color.TRANSPARENT);
             mediaMirror.setPadding(0, 0, 0, 0);
             if (Build.VERSION.SDK_INT >= 21) mediaMirror.setClipToOutline(false);
@@ -1646,6 +1651,13 @@ public final class ScreensaverDisplayView extends LinearLayout {
             int radius = Math.max(0, getInt("frameRadius", 10));
             int selectedWidth = Math.max(1, Math.min(3, getInt("frameWidth", 1)));
             int frameColor = getInt("frameColor", Color.WHITE);
+            boolean wantsArtwork = getBool("frameUseAlbumArt", true) && artwork != null && !artwork.isRecycled();
+            Bitmap source = wantsArtwork ? artwork : null;
+            String key = radius + ":" + selectedWidth + ":" + frameColor + ":" + wantsArtwork
+                    + ":" + mediaMirror.getWidth() + ":" + mediaMirror.getHeight();
+            if (key.equals(mediaFrameKey) && frameSource.get() == source) return;
+            mediaFrameKey = key;
+            frameSource = new java.lang.ref.WeakReference<>(source);
             float strokeWidthDp = selectedWidth == 1 ? 1.0f
                     : selectedWidth == 2 ? 1.25f : 1.5f;
             int strokeWidthPx = Math.max(1, Math.round(
@@ -1680,6 +1692,8 @@ public final class ScreensaverDisplayView extends LinearLayout {
             int inset = Math.max(dp(5), strokeWidthPx + dp(3));
             mediaMirror.setPadding(inset, inset, inset, inset);
         } catch (Throwable ignored) {
+            mediaFrameKey = null;
+            frameSource.clear();
             mediaMirror.setBackgroundColor(Color.TRANSPARENT);
             mediaMirror.setPadding(0, 0, 0, 0);
             if (Build.VERSION.SDK_INT >= 21) mediaMirror.setClipToOutline(false);
