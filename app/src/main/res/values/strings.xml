@@ -40,8 +40,7 @@
     <string name="main_activity_text_029">אמן לא ידוע</string>
     <string name="main_activity_text_030">לא ידוע</string>
     <string name="main_activity_text_031">השהה</string>
-    <string name="main_activity_text_032">שומר מסך
-</string>
+    <string name="main_activity_text_032">שומר מסך\n</string>
     <string name="notification_listener_service_label">Night Screen</string>
     <string name="permission_sync_text_001">ההגדרה הפעלה אוטומטית בנעילה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
     <string name="permission_sync_text_002">ההגדרה הפעלה האוטומטית בטעינה כובתה מפני שהרשאת תצוגה מעל אפליקציות אחרות בוטלה</string>
@@ -58,8 +57,7 @@
     <string name="permissions_activity_text_004">ההרשאה נדרשת כדי להציג את נגן המערכת, ולצורך כך יש לאפשר גישה להתראות</string>
     <string name="permissions_activity_text_005">הפעל הרשאת גישה להתראות</string>
     <string name="permissions_activity_text_006">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גישת להתראות של השומר מסך</string>
-    <string name="permissions_activity_text_007">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.
-במסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
+    <string name="permissions_activity_text_007">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
     <string name="permissions_activity_text_008">הרשאת גישה לנתוני שימוש</string>
     <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך ההפעלה האוטומטית של השומר מסך בחוסר פעילות, ולמניעת הפעלה אוטומטית בזמן שימוש</string>
     <string name="permissions_activity_text_010">הפעל הרשאת גישה לנתוני שימוש</string>
@@ -71,8 +69,7 @@
     <string name="permissions_activity_text_016">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הגדרת התצוגה מעל אפליקציות אחרות של השומר מסך</string>
     <string name="permissions_activity_text_017">כדי לאפשר הפעלה אוטומטית, בחר במסך הבא את שומר מסך ואפשר תצוגה מעל אפליקציות אחרות</string>
     <string name="permissions_activity_text_018">הרשאת מנהל מכשיר</string>
-    <string name="permissions_activity_text_019">ההרשאה מאפשרת לאפליקציה לכבות את המסך ולנעול את המכשיר בעצמה בתום זמן הפעילות שנבחר.
-ללא הרשאה זו, כיבוי המסך ונעילת המכשיר נשארים לפי הגדרות המכשיר</string>
+    <string name="permissions_activity_text_019">ההרשאה מאפשרת לאפליקציה לכבות את המסך ולנעול את המכשיר בעצמה בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך ונעילת המכשיר נשארים לפי הגדרות המכשיר</string>
     <string name="permissions_activity_text_020">הפעל הרשאת מנהל מכשיר</string>
     <string name="permissions_activity_text_021">כדי לאפשר את נעילת המכשיר בסיום זמן הפעילות, אשר במסך הבא את הרשאת מנהל המכשיר</string>
     <string name="permissions_activity_text_022">ההרשאה ניתנה - גישה להתראות פעילה</string>
@@ -87,8 +84,7 @@
     <string name="permissions_activity_text_031">בטל הרשאת מנהל מכשיר</string>
     <string name="permissions_activity_text_032">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
     <string name="permissions_activity_text_033">לא ניתן לפתוח את הגדרות הגישה לנתוני שימוש במכשיר</string>
-    <string name="permissions_activity_text_034">לא ניתן לפתוח את הגדרת ההרשאה.
-פתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="permissions_activity_text_034">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
     <string name="permissions_activity_text_035">לא ניתן לפתוח את בקשת הרשאת מנהל המכשיר</string>
     <string name="permissions_activity_text_036">ביטול הרשאת מנהל מכשיר</string>
     <string name="permissions_activity_text_037">האם לבטל את ההרשאת מנהל מכשיר של השומר מסך?</string>
@@ -96,16 +92,12 @@
     <string name="permissions_activity_text_039">בטל הרשאה</string>
     <string name="permissions_activity_text_040">מבטל הרשאה…</string>
     <string name="permissions_activity_text_041">בקשת ביטול ההרשאה נשלחה ל־Android</string>
-    <string name="permissions_activity_text_042">Android לא איפשר לבטל את ההרשאה מתוך האפליקציה.
-פתח את הגדרות האבטחה להמשך ידני</string>
-    <string name="permissions_activity_text_043">לא ניתן להשלים את ביטול ההרשאה כרגע.
-פתח את הגדרות האבטחה להמשך ידני</string>
+    <string name="permissions_activity_text_042">Android לא איפשר לבטל את ההרשאה מתוך האפליקציה.\nפתח את הגדרות האבטחה להמשך ידני</string>
+    <string name="permissions_activity_text_043">לא ניתן להשלים את ביטול ההרשאה כרגע.\nפתח את הגדרות האבטחה להמשך ידני</string>
     <string name="permissions_activity_text_044">הרשאת מנהל המכשיר בוטלה בהצלחה</string>
-    <string name="permissions_activity_text_045">Android עדיין מדווח שההרשאה פעילה.
-אפשר להשלים את הביטול דרך הגדרות האבטחה</string>
+    <string name="permissions_activity_text_045">Android עדיין מדווח שההרשאה פעילה.\nאפשר להשלים את הביטול דרך הגדרות האבטחה</string>
     <string name="permissions_activity_text_046">פתח הגדרות &gt; אבטחה &gt; אפליקציות מנהל מכשיר &gt; שומר מסך, כדי לבטל את ההרשאה</string>
-    <string name="screen_lock_admin_description">מאפשר לשומר מסך לכבות את המסך ולנעול את המכשיר בתום זמן הפעילות שנבחר.
-ללא הרשאה זו, כיבוי המסך והנעילה נשארים לפי הגדרות המכשיר</string>
+    <string name="screen_lock_admin_description">מאפשר לשומר מסך לכבות את המסך ולנעול את המכשיר בתום זמן הפעילות שנבחר.\nללא הרשאה זו, כיבוי המסך והנעילה נשארים לפי הגדרות המכשיר</string>
     <string name="settings_activity_label">הגדרות</string>
     <string name="settings_activity_text_001">הגדרות</string>
     <string name="settings_activity_text_002">התאמה אישית של שומר מסך</string>
@@ -273,8 +265,7 @@
     <string name="settings_activity_text_168">התאמת בהירות התצוגה של שומר המסך</string>
     <string name="settings_activity_text_169">בחירת סוג הגופן שיוצג במסך</string>
     <string name="settings_activity_text_170">בחירת צבע הגופנים והפריטים המופיעים במסך</string>
-    <string name="settings_activity_text_171">תצוגה קבועה של סמל ההגדרות.
-ללא הפעלת הגדרה זו הסמל מוסתר, ומוצג בכל פעם רק למשך מספר שניות לאחר נגיעה במסך</string>
+    <string name="settings_activity_text_171">תצוגה קבועה של סמל ההגדרות.\nללא הפעלת הגדרה זו הסמל מוסתר, ומוצג בכל פעם רק למשך מספר שניות לאחר נגיעה במסך</string>
     <string name="settings_activity_text_172">הצגת נגן המערכת בזמן שהוא פועל</string>
     <string name="settings_activity_text_173">הצגת הנגן רק בתחילת כל שיר</string>
     <string name="settings_activity_text_174">כשמופיע בפרטי השיר את שם האמן, הצגת שם האמן מעל שם השיר</string>
@@ -288,8 +279,7 @@
     <string name="settings_activity_text_182">השעה שבה מצב לילה אוטומטי מסתיים</string>
     <string name="settings_activity_text_183">בחירת תצוגת שעה של 12 או 24 שעות</string>
     <string name="settings_activity_text_184">הפחתת בהירות המסך באופן אוטומטי כשהסוללה יורדת מתחת לסף שנבחר</string>
-    <string name="settings_activity_text_185">קובע מה יפעיל את ההפעלה אוטומטית של השומר מסך בזמן טעינה.
-במסלול הרגיל מופעל ישירות על ידי האפליקציה, ובמסלול החלופי מופעל על ידי הגדרת שומר המסך של Android</string>
+    <string name="settings_activity_text_185">קובע מה יפעיל את ההפעלה אוטומטית של השומר מסך בזמן טעינה.\nבמסלול הרגיל מופעל ישירות על ידי האפליקציה, ובמסלול החלופי מופעל על ידי הגדרת שומר המסך של Android</string>
     <string name="settings_activity_text_186">מתחת לאחוז הסוללה שנבחר תופעל הפחתת בהירות, כל עוד המכשיר אינו בטעינה</string>
     <string name="settings_activity_text_187">בחירת גודל התצוגה של הנגן</string>
     <string name="settings_activity_text_188">בחירת מיקום הצגת הנגן במסך</string>
@@ -299,8 +289,7 @@
     <string name="settings_activity_text_192">בחירת עובי קו המסגרת</string>
     <string name="settings_activity_text_193">בחירת מידת עיגול פינות המסגרת</string>
     <string name="settings_activity_text_228">הגדרות שומר המסך של Android אינן זמינות במכשיר זה</string>
-    <string name="settings_activity_text_230">לא היה ניתן לפתוח את הגדרות שומר המסך של Android.
-פתח בעצמך בהגדרות, תבחר שם את שומר מסך והגדר הפעלה בזמן טעינה</string>
+    <string name="settings_activity_text_230">לא היה ניתן לפתוח את הגדרות שומר המסך של Android.\nפתח בעצמך בהגדרות, תבחר שם את שומר מסך והגדר הפעלה בזמן טעינה</string>
     <string name="settings_activity_text_231">כדי לאפשר הפעלה אוטומטית לאחר אתחול או התעוררות, יש לאפשר לשומר מסך הצגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_232">כדי לזהות איזה אפליקציה פעילה במסך, יש לאפשר לשומר מסך הרשאת גישה לנתוני שימוש</string>
     <string name="settings_activity_text_233">איפוס לברירת מחדל</string>
@@ -309,27 +298,22 @@
     <string name="settings_activity_text_236">שמאלה</string>
     <string name="settings_activity_text_237">ימינה</string>
     <string name="settings_activity_text_238">לא זוהה שקיים במכשיר מסך נעילה. ולכן ההגדרות שקשורות למסך הנעילה עשויות שלא להיות רלוונטיות למכשיר זה</string>
-    <string name="settings_activity_text_239">זוהתה במכשיר תמיכה ב־Android Automotive.
-בחלק ממערכות המולטימדיה אין מסך נעילה רגיל, ולכן הגדרות הקשורות לנעילה עשויות להיות לא רלוונטיות</string>
-    <string name="settings_activity_text_240">לא ניתן לזהות את הגדרת זמן כיבוי המסך שמוגדר במכשיר.
-בסיום זמן הפעילות השומר מסך ייסגר, אך כיבוי המסך נשאר תלוי בהגדרות המכשיר</string>
+    <string name="settings_activity_text_239">זוהתה במכשיר תמיכה ב־Android Automotive.\nבחלק ממערכות המולטימדיה אין מסך נעילה רגיל, ולכן הגדרות הקשורות לנעילה עשויות להיות לא רלוונטיות</string>
+    <string name="settings_activity_text_240">לא ניתן לזהות את הגדרת זמן כיבוי המסך שמוגדר במכשיר.\nבסיום זמן הפעילות השומר מסך ייסגר, אך כיבוי המסך נשאר תלוי בהגדרות המכשיר</string>
     <string name="settings_activity_text_241">לא זוהה במכשיר כיבוי מסך אוטומטי. ולכן בבחירת זמן מסך מוקצב, השומר מסך ייסגר בתום הזמן, אך המסך עצמו עשוי להישאר דולק</string>
-    <string name="settings_activity_text_242">זמן כיבוי המסך שמוגדר במכשיר ארוך מזמן הפעילות שבחרת.
-ולכן בסיום הפעילות השומר מסך ייסגר, אך המסך ישאר פועל לפי הגדרות המכשיר</string>
+    <string name="settings_activity_text_242">זמן כיבוי המסך שמוגדר במכשיר ארוך מזמן הפעילות שבחרת.\nולכן בסיום הפעילות השומר מסך ייסגר, אך המסך ישאר פועל לפי הגדרות המכשיר</string>
     <string name="settings_activity_text_243">בחירת צבע מותאם אישית</string>
     <string name="settings_activity_text_245">גוון</string>
     <string name="settings_activity_text_246">רוויה</string>
     <string name="settings_activity_text_247">בהירות</string>
     <string name="settings_activity_text_248">ההפעלה האוטומטית יכולה לפעול, אך ההתראה המתמשכת לא תופיע במגירת ההתראות ללא הרשאת התראות</string>
-    <string name="settings_activity_text_249">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.
-במסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
+    <string name="settings_activity_text_249">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
     <string name="settings_activity_text_250">ההגדרה הצגת הנגן נשארה כבויה מפני שלא ניתנה הרשאת גישה להתראות</string>
     <string name="settings_activity_text_251">כדי לאפשר הפעלה אוטומטית בטעינה, בחר במסך הבא את שומר מסך ואפשר תצוגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_252">ההגדרה הפעלה אוטומטית בטעינה נשארה כבויה מפני שלא ניתנה הרשאת תצוגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_253">כדי לאפשר הפעלה אוטומטית בנעילה, אפשר במסך הבא לשומר מסך את ההרשאה תצוגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_254">ההגדרה הפעלה האוטומטית בנעילת המכשיר נשארה כבויה מפני שלא ניתנה הרשאת תצוגה מעל אפליקציות אחרות</string>
-    <string name="settings_activity_text_264">לא ניתן לפתוח את הגדרת ההרשאה.
-פתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_264">לא ניתן לפתוח את הגדרת ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_265">לא ניתן לפתוח את הגדרות ההתראות במכשיר</string>
     <string name="settings_activity_text_266">הדלקה במעבר שיר</string>
     <string name="settings_activity_text_268">החל משעה:</string>
@@ -340,18 +324,14 @@
     <string name="settings_activity_text_273">הפעלת השומר מסך באופן אוטומטי לאחר שהאפליקציה לא זיהתה שימוש במכשיר במשך הזמן שנבחר</string>
     <string name="settings_activity_text_274">הפעלת ההגדרה מחייבת הצגת נגן מדיה פעיל והרשאת גישה להתראות</string>
     <string name="settings_activity_text_275">משך הזמן ללא אינטראקציה של המשתמש לפני הפעלת שומר המסך.</string>
-    <string name="settings_activity_text_276">ההפעלה דרך הגדרות Android עדיין אינה פעילה.
-פתח את הגדרות שומר המסך של Android, הפעל אותו, בחר בשומר המסך של האפליקציה והגדר הפעלה בזמן טעינה</string>
+    <string name="settings_activity_text_276">ההפעלה דרך הגדרות Android עדיין אינה פעילה.\nפתח את הגדרות שומר המסך של Android, הפעל אותו, בחר בשומר המסך של האפליקציה והגדר הפעלה בזמן טעינה</string>
     <string name="settings_activity_text_277">כדי להדליק את ההגדרה, יש להפעיל תחילה גם את ההגדרה הצגת נגן המדיה</string>
     <string name="settings_activity_text_278">כדי לאפשר זיהוי מעבר שיר, יש לאפשר תחילה את ההרשאת גישה להתראות</string>
-    <string name="settings_activity_text_279">כדי לאפשר הפעלה אוטומטית בחוסר פעילות, יש לאפשר גישה לנתוני שימוש ותצוגה מעל אפליקציות אחרות.
-
-אפשר במסך הבא את הרשאת הגישה לנתוני שימוש</string>
+    <string name="settings_activity_text_279">כדי לאפשר הפעלה אוטומטית בחוסר פעילות, יש לאפשר גישה לנתוני שימוש ותצוגה מעל אפליקציות אחרות.\n\nאפשר במסך הבא את הרשאת הגישה לנתוני שימוש</string>
     <string name="settings_activity_text_280">חיפוש אפליקציה</string>
     <string name="settings_activity_text_281">לא נמצאו אפליקציות מתאימות</string>
     <string name="settings_activity_text_282">כדי לאפשר הפעלה אוטומטית כשהאפליקציה ברקע, יש לאפשר לשומר מסך הרשאת תצוגה מעל אפליקציות</string>
-    <string name="settings_activity_text_283">לא ניתן לפתוח את הגדרות ההרשאה.
-פתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
+    <string name="settings_activity_text_283">לא ניתן לפתוח את הגדרות ההרשאה.\nפתח בהגדרות Android את תצוגה מעל אפליקציות אחרות</string>
     <string name="settings_activity_text_284">משך הצגה בתחילת שיר</string>
     <string name="settings_activity_text_285">מגדיר את משך הזמן בהגדרות הבאות- הצגת הנגן בתחילת שיר, הצגת פקדי הנגן בתחילת שיר, והדלקת המסך במעבר שיר בזמן טעינה</string>
     <string name="settings_activity_text_286">אפליקציות משתמש</string>
@@ -382,8 +362,7 @@
     <string name="settings_activity_text_311">50%</string>
     <string name="settings_activity_text_312">75%</string>
     <string name="settings_activity_text_313">100%</string>
-    <string name="settings_activity_text_314">מחזיר את הגדרות האפליקציה לברירת מחדל.
-הרשאות התלויות בהגדרות Android לא משתנות</string>
+    <string name="settings_activity_text_314">מחזיר את הגדרות האפליקציה לברירת מחדל.\nהרשאות התלויות בהגדרות Android לא משתנות</string>
     <string name="settings_activity_text_316">איפוס</string>
     <string name="tile_service_text_001">שומר מסך</string>
     <string name="tile_service_text_002">הפעלה או סיום של השומר מסך</string>
