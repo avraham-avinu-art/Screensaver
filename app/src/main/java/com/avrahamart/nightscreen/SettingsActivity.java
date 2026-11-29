@@ -2541,6 +2541,11 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         View colorPreview = new View(this);
         colorPreview.setBackground(makeCustomColorPreview(current));
 
+        final int dialogWidth = Math.min(dp(390),
+                getResources().getDisplayMetrics().widthPixels - dp(36));
+        final int sliderHeight = dp(32);
+        final int sampleGap = sliderHeight / 2;
+
         String[] captions = {getString(R.string.settings_activity_text_245), getString(R.string.settings_activity_text_246), getString(R.string.settings_activity_text_247)};
         int[] maxes = {359, 100, 100};
 
@@ -2561,20 +2566,21 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             captionRow.setOrientation(LinearLayout.HORIZONTAL);
             captionRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
             captionRow.setGravity(Gravity.CENTER);
-            // Align both the right-side label and left-side value with the SeekBar's
-            // usable track area, which is inset by 12dp on each side.
+            // Keep the caption and value together, close to the centered track.
             captionRow.setPadding(dp(12), 0, dp(12), 0);
             TextView caption = textView(captions[i], 17, ON_SURFACE);
             caption.setGravity(Gravity.CENTER);
             caption.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-            captionRow.addView(caption, new LinearLayout.LayoutParams(-2, dp(24)));
+            caption.setIncludeFontPadding(false);
+            captionRow.addView(caption, new LinearLayout.LayoutParams(-2, -2));
             TextView value = textView("", 15, ACCENT);
             value.setGravity(Gravity.CENTER);
             value.setTextDirection(View.TEXT_DIRECTION_LTR);
-            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(-2, dp(24));
+            value.setIncludeFontPadding(false);
+            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(-2, -2);
             valueParams.rightMargin = dp(8);
             captionRow.addView(value, valueParams);
-            control.addView(captionRow, new LinearLayout.LayoutParams(-1, dp(24)));
+            control.addView(captionRow, new LinearLayout.LayoutParams(-1, -2));
 
             SeekBar bar = new SeekBar(this);
             bar.setMax(maxes[i]);
@@ -2582,7 +2588,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                     Math.round(hsv[i] * (i == 0 ? 1f : 100f)))));
             bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
             // Reserve room for the circular thumb at both endpoints and vertically.
-            bar.setPadding(dp(12), dp(5), dp(12), dp(5));
+            bar.setPadding(dp(12), 0, dp(12), 0);
             if (Build.VERSION.SDK_INT >= 21) {
                 bar.setProgressTintList(ColorStateList.valueOf(ACCENT));
                 bar.setThumbTintList(ColorStateList.valueOf(ON_SURFACE));
@@ -2599,7 +2605,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 @Override public void onStartTrackingTouch(SeekBar seek) { }
                 @Override public void onStopTrackingTouch(SeekBar seek) { }
             });
-            control.addView(bar, new LinearLayout.LayoutParams(-1, dp(42)));
+            control.addView(bar, new LinearLayout.LayoutParams(-1, sliderHeight));
             LinearLayout.LayoutParams controlParams =
                     new LinearLayout.LayoutParams(-1, -2);
             if (i > 0) controlParams.topMargin = dp(1);
@@ -2612,11 +2618,20 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         sampleRow.setGravity(Gravity.CENTER);
         TextView sampleLabel = textView(getString(R.string.custom_color_sample), 17, ON_SURFACE);
         sampleRow.addView(sampleLabel, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(dp(76), dp(44));
+        // A 180% increase from 76dp is 212.8dp. Cap it to the space
+        // available on narrow screens, retaining the label and panel insets.
+        int available = Math.max(dp(1), dialogWidth - panel.getPaddingLeft()
+                - panel.getPaddingRight() - dp(10));
+        sampleLabel.setMaxWidth(Math.max(dp(1), available - dp(48)));
+        sampleLabel.measure(View.MeasureSpec.makeMeasureSpec(sampleLabel.getMaxWidth(),
+                View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int previewWidth = Math.min(dp(213), Math.max(dp(1),
+                available - sampleLabel.getMeasuredWidth()));
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(previewWidth, dp(44));
         previewParams.rightMargin = dp(10);
         sampleRow.addView(colorPreview, previewParams);
-        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, dp(60));
-        sampleParams.topMargin = dp(4);
+        LinearLayout.LayoutParams sampleParams = new LinearLayout.LayoutParams(-1, -2);
+        sampleParams.topMargin = 0;
         panel.addView(sampleRow, sampleParams);
 
         LinearLayout actions = new LinearLayout(this);
@@ -2645,7 +2660,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         actions.addView(cancel, cancelParams);
         LinearLayout.LayoutParams actionsParams =
                 new LinearLayout.LayoutParams(-1, dp(40));
-        actionsParams.topMargin = dp(6);
+        actionsParams.topMargin = sampleGap;
         panel.addView(actions, actionsParams);
 
         ScrollView dialogScroll = new ScrollView(this);
@@ -2669,8 +2684,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            window.setLayout(Math.min(dp(390),
-                    getResources().getDisplayMetrics().widthPixels - dp(36)),
+            window.setLayout(dialogWidth,
                     android.view.WindowManager.LayoutParams.WRAP_CONTENT);
         }
     }
