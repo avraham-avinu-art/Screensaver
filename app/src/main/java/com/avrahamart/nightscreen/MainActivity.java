@@ -573,7 +573,7 @@ public class MainActivity extends Activity {
     }
 
     private void buildUi() {
-        displayView = new ScreensaverDisplayView(this, prefs,
+        displayView = new ScreensaverDisplayView(SettingsUiScale.wrap(this), prefs,
                 new ScreensaverDisplayView.Actions() {
                     @Override public void onOpenSettings() { showSettings(); }
                     @Override public void onPlayPause() { sendPlayPause(); }
