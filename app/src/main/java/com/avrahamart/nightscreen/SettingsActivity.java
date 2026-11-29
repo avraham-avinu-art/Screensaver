@@ -235,14 +235,14 @@ public class SettingsActivity extends Activity {
         scrollContent.setOrientation(LinearLayout.VERTICAL);
         scrollContent.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         scrollContent.setTextDirection(View.TEXT_DIRECTION_RTL);
-        scrollContent.addView(screenHeader, new LinearLayout.LayoutParams(-1, -2));
+        root.addView(screenHeader, new LinearLayout.LayoutParams(-1, -2));
 
         dashboardHeaderDivider = new View(this);
         dashboardHeaderDivider.setBackgroundColor(CARD_OUTLINE);
         LinearLayout.LayoutParams headerDividerParams =
                 new LinearLayout.LayoutParams(-1, dp(1));
         headerDividerParams.bottomMargin = 0;
-        scrollContent.addView(dashboardHeaderDivider, headerDividerParams);
+        root.addView(dashboardHeaderDivider, headerDividerParams);
 
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
