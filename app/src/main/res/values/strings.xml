@@ -59,7 +59,7 @@
     <string name="permissions_activity_text_006">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גישת להתראות של השומר מסך</string>
     <string name="permissions_activity_text_007">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
     <string name="permissions_activity_text_008">הרשאת גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך ההפעלה האוטומטית של השומר מסך בחוסר פעילות, ולמניעת הפעלה אוטומטית בזמן שימוש</string>
+    <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש כאשר לא נבחר זיהוי באמצעות נגישות. ההרשאה נדרשת גם למניעת הפעלה באפליקציות שנבחרו</string>
     <string name="permissions_activity_text_010">הפעל הרשאת גישה לנתוני שימוש</string>
     <string name="permissions_activity_text_011">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גיש לנתוני שימוש של השומר מסך</string>
     <string name="permissions_activity_text_012">כדי לזהות איזה אפליקציה פעילה במסך, בחר במסך הבא את שומר מסך ואפשר גישה לנתוני שימוש</string>
@@ -367,4 +367,19 @@
     <string name="tile_service_text_001">שומר מסך</string>
     <string name="tile_service_text_002">הפעלה או סיום של השומר מסך</string>
     <string name="settings_back">חזרה</string>
+    <string name="custom_color_sample">דוגמית צבע</string>
+    <string name="accessibility_detection_title">זיהוי שימוש באמצעות נגישות</string>
+    <string name="accessibility_detection_description">זיהוי מורחב של פעילות המשתמש והאפליקציה הפעילה במסך באמצעות הרשאת נגישות, לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש, במקום הגישה לנתוני שימוש עבור הגדרות אלו</string>
+    <string name="accessibility_permission_title">הרשאת נגישות</string>
+    <string name="accessibility_permission_description">ההרשאה נדרשת רק אם נבחר בהגדרות זיהוי שימוש באמצעות נגישות. היא מאפשרת זיהוי אירועי שימוש והאפליקציה הפעילה במסך, ללא קריאה או שמירה של הטקסט המוצג במסך</string>
+    <string name="accessibility_permission_enable">הפעל הרשאת נגישות</string>
+    <string name="accessibility_permission_manage">ניהול הרשאת נגישות</string>
+    <string name="accessibility_permission_granted">ההרשאה ניתנה - זיהוי שימוש באמצעות נגישות זמין</string>
+    <string name="accessibility_permission_request">כדי לאפשר זיהוי שימוש באמצעות נגישות, בחר במסך הבא את שומר מסך ואפשר את הרשאת הנגישות</string>
+    <string name="accessibility_permission_manage_hint">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת הנגישות של השומר מסך</string>
+    <string name="accessibility_permission_unavailable">הגדרת הנגישות אינה זמינה במכשיר זה</string>
+    <string name="accessibility_permission_missing">ההגדרות הדורשות זיהוי שימוש באמצעות נגישות כובו מאחר שההרשאה אינה זמינה</string>
+    <string name="accessibility_service_label">שומר מסך - זיהוי שימוש</string>
+    <string name="accessibility_service_description">זיהוי פעילות המשתמש והאפליקציה הפעילה במסך לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש. השירות אינו קורא או שומר תוכן טקסט ואינו מבצע פעולות בשם המשתמש.</string>
+    <string name="accessibility_idle_overlay_missing">ההגדרה הפעלה בחוסר פעילות כובתה מפני שחסרה הרשאת תצוגה מעל אפליקציות אחרות</string>
 </resources>

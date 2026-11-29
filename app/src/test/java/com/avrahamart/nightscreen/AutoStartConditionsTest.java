@@ -107,6 +107,19 @@ public final class AutoStartConditionsTest {
                 false, true));
     }
 
+    @Test
+    public void accessibilityProtectionBlocksWhenServiceIsUnavailable() {
+        assertTrue(AutoStartConditions.shouldBlockForAccessibility(false, setOf(LAUNCHER), APP, LAUNCHER));
+        assertTrue(AutoStartConditions.shouldBlockForAccessibility(true, null, APP, LAUNCHER));
+        assertTrue(AutoStartConditions.shouldBlockForAccessibility(true, Collections.emptySet(), APP, LAUNCHER));
+    }
+
+    @Test
+    public void accessibilityProtectionUsesVisibleApplicationPackages() {
+        assertFalse(AutoStartConditions.shouldBlockForAccessibility(true, setOf(LAUNCHER, APP), APP, LAUNCHER));
+        assertTrue(AutoStartConditions.shouldBlockForAccessibility(true, setOf(LAUNCHER, "com.example.app"), APP, LAUNCHER));
+    }
+
     private static boolean blocks(Set<String> foreground,
                                   boolean global,
                                   boolean selected,

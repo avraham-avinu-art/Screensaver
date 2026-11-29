@@ -26,6 +26,8 @@ public final class PermissionDependencySync {
                 && !Settings.canDrawOverlays(context);
         boolean notificationAccess = hasNotificationAccess(context);
         boolean usageAccess = hasUsageAccess(context);
+        boolean accessibilityMode = prefs.getBoolean("accessibilityDetection", false);
+        boolean detectionAvailable = accessibilityMode ? ActivityAccessibilityService.isEnabled(context) : usageAccess;
 
         boolean disableLockStart =
                 prefs.getBoolean("autoStartOnDeviceLock", false) && overlayRequired;
@@ -41,7 +43,7 @@ public final class PermissionDependencySync {
         boolean disablePlayer =
                 prefs.getBoolean("showPlayer", false) && !notificationAccess;
         boolean disableUseProtection =
-                prefs.getBoolean("preventAutoStartDuringUse", false) && !usageAccess;
+                prefs.getBoolean("preventAutoStartDuringUse", false) && !detectionAvailable;
         boolean disableExcludedApps =
                 prefs.getBoolean("pauseWhenExcludedAppActive", false) && !usageAccess;
         boolean disableTrackWake =
@@ -50,7 +52,7 @@ public final class PermissionDependencySync {
                         || !prefs.getBoolean("showPlayer", false));
         boolean disableIdleStart =
                 prefs.getBoolean("autoStartOnIdle", false)
-                        && (overlayRequired || !usageAccess);
+                        && (overlayRequired || !detectionAvailable);
 
         if (!disableLockStart && !disableChargeStart && !disableBootStart
                 && !disableWakeStart && !disablePlayer
@@ -99,11 +101,15 @@ public final class PermissionDependencySync {
         if (disablePlayer) {
             messages.add(context.getString(R.string.permission_sync_text_005));
         }
-        if (disableUseProtection || disableExcludedApps) {
+        if (accessibilityMode && !detectionAvailable && (disableUseProtection || disableIdleStart)) {
+            messages.add(context.getString(R.string.accessibility_permission_missing));
+        }
+        if ((!accessibilityMode && disableUseProtection) || disableExcludedApps) {
             messages.add(context.getString(R.string.permission_sync_text_006));
         }
-        if (disableIdleStart) {
-            messages.add(context.getString(R.string.permission_sync_text_007));
+        if (disableIdleStart && (!accessibilityMode || detectionAvailable)) {
+            messages.add(context.getString(accessibilityMode
+                    ? R.string.accessibility_idle_overlay_missing : R.string.permission_sync_text_007));
         }
         if (disableTrackWake) {
             messages.add(context.getString(R.string.permission_sync_text_008));

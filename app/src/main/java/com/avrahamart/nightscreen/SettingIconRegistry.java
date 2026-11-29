@@ -27,6 +27,7 @@ final class SettingIconRegistry {
             "useAndroidDreamForCharging",
             "pauseWhenExcludedAppActive",
             "preventAutoStartDuringUse",
+            "accessibilityDetection",
             "settingsButtonAlwaysVisible",
             "hebrewDateFormat",
             "gregorianDateFormat",
@@ -91,6 +92,7 @@ final class SettingIconRegistry {
             case "useAndroidDreamForCharging": return "setting-use-android-dream-for-charging";
             case "pauseWhenExcludedAppActive": return "setting-pause-on-excluded-app";
             case "preventAutoStartDuringUse": return "setting-prevent-autostart-during-use";
+            case "accessibilityDetection": return "setting-accessibility-detection";
             case "settingsButtonAlwaysVisible": return "setting-settings-button-always-visible";
             case "hebrewDateFormat": return "setting-hebrew-date-format";
             case "gregorianDateFormat": return "setting-gregorian-date-format";

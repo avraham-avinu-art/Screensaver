@@ -37,18 +37,22 @@ final class SettingsUiScale {
 
     static View addBackButton(Context context, FrameLayout header, int color, Runnable onBack) {
         TextView back = new TextView(context);
-        back.setText("\u203A");
-        back.setTextSize(32);
-        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setText("\u2192");
+        back.setTextSize(23);
+        back.setTypeface(Typeface.DEFAULT);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(android.graphics.Color.rgb(31, 42, 59));
+        bg.setCornerRadius(dp(context, 12));
+        back.setBackground(bg);
         back.setTextColor(color);
         back.setGravity(Gravity.CENTER);
         back.setTextDirection(View.TEXT_DIRECTION_LTR);
         back.setContentDescription(context.getString(R.string.settings_back));
         back.setFocusable(true);
         back.setOnClickListener(v -> onBack.run());
-        header.addView(back, new FrameLayout.LayoutParams(dp(context, 48), dp(context, 48),
+        header.addView(back, new FrameLayout.LayoutParams(dp(context, 40), dp(context, 40),
                 Gravity.RIGHT | Gravity.CENTER_VERTICAL));
-        header.setMinimumHeight(dp(context, 48));
+        header.setMinimumHeight(dp(context, 64));
         return back;
     }
 
