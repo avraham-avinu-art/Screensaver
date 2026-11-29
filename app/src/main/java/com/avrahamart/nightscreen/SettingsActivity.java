@@ -165,15 +165,14 @@ public class SettingsActivity extends Activity {
         root.setBackgroundColor(SURFACE);
         root.setClipChildren(false);
         root.setClipToPadding(false);
-        root.setPadding(dp(10), dp(2) + initialTopInset,
-                dp(10), initialBottomInset);
+        root.setPadding(0, initialTopInset, 0, initialBottomInset);
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
                 android.graphics.Insets systemBars = insets.getInsetsIgnoringVisibility(
                         android.view.WindowInsets.Type.statusBars()
                                 | android.view.WindowInsets.Type.navigationBars());
-                view.setPadding(dp(10), dp(2) + Math.max(stableTopInset, systemBars.top),
-                        dp(10), Math.max(stableBottomInset, systemBars.bottom));
+                view.setPadding(0, Math.max(stableTopInset, systemBars.top),
+                        0, Math.max(stableBottomInset, systemBars.bottom));
                 // Prevent the ScrollView and its children from applying the
                 // same system-bar insets a second time.
                 android.view.WindowInsets.Builder builder =
@@ -189,7 +188,8 @@ public class SettingsActivity extends Activity {
         // FrameLayout keeps the heading independently positioned within the header.
         screenHeader = new FrameLayout(this);
         screenHeader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        screenHeader.setPadding(dp(2), dp(8), dp(2), dp(14));
+        screenHeader.setPadding(dp(12), dp(12), dp(12), dp(12));
+        screenHeader.setBackgroundColor(CARD_SURFACE);
 
         headerTitleBlock = new LinearLayout(this);
         headerTitleBlock.setOrientation(LinearLayout.VERTICAL);
@@ -229,7 +229,7 @@ public class SettingsActivity extends Activity {
         settingsScroll.setClipToPadding(false);
         settingsScroll.setClipChildren(false);
         settingsScroll.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        settingsScroll.setPadding(0, dp(1), 0, 0);
+        settingsScroll.setPadding(0, 0, 0, 0);
 
         LinearLayout scrollContent = new LinearLayout(this);
         scrollContent.setOrientation(LinearLayout.VERTICAL);
@@ -238,13 +238,10 @@ public class SettingsActivity extends Activity {
         scrollContent.addView(screenHeader, new LinearLayout.LayoutParams(-1, -2));
 
         dashboardHeaderDivider = new View(this);
-        GradientDrawable headerDividerGradient = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{SURFACE, CARD_OUTLINE, ACCENT, CARD_OUTLINE, SURFACE});
         dashboardHeaderDivider.setBackgroundColor(CARD_OUTLINE);
         LinearLayout.LayoutParams headerDividerParams =
                 new LinearLayout.LayoutParams(-1, dp(1));
-        headerDividerParams.bottomMargin = dp(8);
+        headerDividerParams.bottomMargin = 0;
         scrollContent.addView(dashboardHeaderDivider, headerDividerParams);
 
         content = new LinearLayout(this);
@@ -305,7 +302,7 @@ public class SettingsActivity extends Activity {
         activityCapabilityNotice = null;
 if (content == null) return;
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(0, 0, 0, 0);
+        content.setPadding(dp(10), 0, dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -317,7 +314,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         screenHeader.setVisibility(View.VISIBLE);
         // The dashboard uses only the right-aligned "הגדרות" title.
         screenHeader.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        screenHeader.setPadding(dp(2), dp(12), dp(2), dp(12));
+        screenHeader.setPadding(dp(12), dp(12), dp(12), dp(12));
         screenSubtitle.setVisibility(View.GONE);
         screenTitle.setTextSize(24);
         headerBack.setVisibility(View.VISIBLE);
@@ -461,7 +458,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         headerBack.setVisibility(View.VISIBLE);
         dashboardHeaderDivider.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(0, dp(10), 0, 0);
+        content.setPadding(dp(10), 0, dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -1138,8 +1135,6 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 "autoStartOnlyWhenLocked", false);
         addCheck(content, getString(R.string.settings_activity_text_129),
                 "preventAutoStartDuringUse", false);
-        addCheck(content, getString(R.string.accessibility_detection_title),
-                "accessibilityDetection", false);
         addCheck(content, getString(R.string.settings_activity_text_128),
                 "pauseWhenExcludedAppActive", false);
         if (currentSettingsGroup != null && currentSettingsGroup.getChildCount() > 1) {
@@ -1149,6 +1144,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 addExcludedAppsPicker((LinearLayout) exclusionCard);
             }
         }
+        addCheck(content, getString(R.string.accessibility_detection_title),
+                "accessibilityDetection", false);
         addCheck(content, getString(R.string.settings_activity_text_130),
                 "settingsButtonAlwaysVisible", false);
         addResetAllSettingsControl(content);
@@ -1335,9 +1332,11 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 }
                 if ("batteryProtectionEnabled".equals(key)
                         || "batteryProtectionThreshold".equals(key)) return getString(R.string.settings_activity_text_143);
+                if ("accessibilityDetection".equals(key)) {
+                    return getString(R.string.accessibility_detection_group);
+                }
                 if ("pauseWhenExcludedAppActive".equals(key)
                         || "preventAutoStartDuringUse".equals(key)
-                        || "accessibilityDetection".equals(key)
                         || "autoStartOnlyWhenLocked".equals(key)) {
                     return getString(R.string.settings_activity_text_144);
                 }

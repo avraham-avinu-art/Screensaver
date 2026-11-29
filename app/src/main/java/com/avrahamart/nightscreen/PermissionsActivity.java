@@ -67,19 +67,20 @@ public class PermissionsActivity extends Activity {
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setTextDirection(View.TEXT_DIRECTION_RTL);
         root.setBackgroundColor(SURFACE);
-        root.setPadding(dp(10), dp(2), dp(10), 0);
+        root.setPadding(0, 0, 0, 0);
         if (Build.VERSION.SDK_INT >= 21) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
                 int topInset = insets.getSystemWindowInsetTop();
                 int bottomInset = insets.getSystemWindowInsetBottom();
-                view.setPadding(dp(10), dp(2) + topInset, dp(10), bottomInset);
+                view.setPadding(0, topInset, 0, bottomInset);
                 return insets;
             });
         }
 
         FrameLayout header = new FrameLayout(this);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        header.setPadding(dp(2), dp(12), dp(2), dp(12));
+        header.setPadding(dp(12), dp(12), dp(12), dp(12));
+        header.setBackgroundColor(CARD_SURFACE);
 
         LinearLayout titleBlock = new LinearLayout(this);
         titleBlock.setOrientation(LinearLayout.VERTICAL);
@@ -102,7 +103,7 @@ public class PermissionsActivity extends Activity {
         View headerDivider = new View(this);
         headerDivider.setBackgroundColor(CARD_OUTLINE);
         LinearLayout.LayoutParams headerDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
-        headerDividerParams.bottomMargin = dp(8);
+        headerDividerParams.bottomMargin = 0;
         root.addView(headerDivider, headerDividerParams);
 
         ScrollView scroll = new ScrollView(this);
@@ -115,6 +116,7 @@ public class PermissionsActivity extends Activity {
         cards.setOrientation(LinearLayout.VERTICAL);
         cards.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         cards.setTextDirection(View.TEXT_DIRECTION_RTL);
+        cards.setPadding(dp(10), 0, dp(10), 0);
 
         addNotificationPermissionCard(cards);
         addUsageAccessPermissionCard(cards);
