@@ -50,6 +50,7 @@ public class SystemMediaNotificationListener extends NotificationListenerService
             observingSettings = true;
         }
         syncMediaMonitoring();
+        LockScreenMonitorService.sync(this);
     }
 
     @Override
@@ -57,6 +58,7 @@ public class SystemMediaNotificationListener extends NotificationListenerService
         stopSettingsObserver();
         unregisterMediaSessions();
         NightScreenApplication.syncChargerReceiver(this);
+        LockScreenMonitorService.sync(this);
         super.onListenerDisconnected();
     }
 

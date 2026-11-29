@@ -25,11 +25,12 @@ public final class LockScreenBootReceiver extends BroadcastReceiver {
         boolean autoStartOnBoot = prefs.getBoolean("autoStartOnBoot", false);
         boolean monitorNeeded = prefs.getBoolean("autoStartOnDeviceLock", false)
                 || prefs.getBoolean("autoStartOnWake", false)
-                || prefs.getBoolean("autoStartOnIdle", false);
+                || prefs.getBoolean("autoStartOnIdle", false)
+                || (prefs.getBoolean("autoStartOnCharge", false) && !prefs.getBoolean("useAndroidDreamForCharging", false));
         if (monitorNeeded) LockScreenMonitorService.sync(context);
 
         if (!Intent.ACTION_BOOT_COMPLETED.equals(action) || !autoStartOnBoot) return;
-        if (!AutoStartConditions.canActivate(context, prefs)) return;
+        if (ScreensaverSession.isVisible() || !AutoStartConditions.canActivate(context, prefs)) return;
         if (Build.VERSION.SDK_INT >= 29 && !Settings.canDrawOverlays(context)) return;
 
         Intent launch = new Intent(context, MainActivity.class);

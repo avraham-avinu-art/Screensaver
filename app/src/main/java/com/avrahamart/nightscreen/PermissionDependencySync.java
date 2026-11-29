@@ -77,7 +77,7 @@ public final class PermissionDependencySync {
             MonitorSettingsSnapshot.resetDeviceLockActivation(context);
         }
 
-        if (disableLockStart || disableWakeStart || disableIdleStart) {
+        if (disableLockStart || disableWakeStart || disableIdleStart || disableChargeStart || disablePlayer) {
             LockScreenMonitorService.sync(context);
         }
         if (disableLockStart || disableChargeStart || disableWakeStart) {

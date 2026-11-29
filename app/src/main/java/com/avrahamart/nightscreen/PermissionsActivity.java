@@ -149,6 +149,8 @@ public class PermissionsActivity extends Activity {
             AppToast.makeText(this, disabledFeatures, Toast.LENGTH_LONG).show();
         }
         updatePermissionStatuses();
+        LockScreenMonitorService.sync(this);
+        NightScreenApplication.syncChargerReceiver(this);
     }
 
     private void addNotificationPermissionCard(LinearLayout parent) {

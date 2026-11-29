@@ -1165,8 +1165,10 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
             Button save = makeActionButton(getString(R.string.settings_activity_text_079));
             Button load = makeActionButton(getString(R.string.display_profile_load));
-            row.addView(save, new LinearLayout.LayoutParams(-2, dp(42)));
-            row.addView(load, new LinearLayout.LayoutParams(-2, dp(42)));
+            row.addView(save, new LinearLayout.LayoutParams(0, dp(42), 1f));
+            LinearLayout.LayoutParams loadParams = new LinearLayout.LayoutParams(0, dp(42), 1f);
+            loadParams.rightMargin = dp(5);
+            row.addView(load, loadParams);
             load.setEnabled(DisplayProfiles.exists(prefs, slot));
             save.setOnClickListener(view -> {
                 if (DisplayProfiles.save(prefs, slot)) {

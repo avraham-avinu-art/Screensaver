@@ -59,6 +59,7 @@ public final class ScreensaverDreamService extends DreamService {
         @Override public void onReceive(android.content.Context context, Intent intent) {
             if (!dreamActive || displayView == null) return;
             if (BatteryProtection.shouldClose(ScreensaverDreamService.this, prefs)) { finish(); return; }
+            lastDisplayMinute = System.currentTimeMillis() / 60_000L;
             displayView.updateClock();
             displayView.applyScreenAppearance(getWindow());
             handler.removeCallbacks(tick);
@@ -77,7 +78,7 @@ public final class ScreensaverDreamService extends DreamService {
                 displayView.applyScreenAppearance(getWindow());
             }
             if (mediaController != null && hasExpiredIntroWindow()) renderMedia(mediaController);
-            boolean progress = mediaController != null && displayView.mediaProgressRow.getVisibility() == View.VISIBLE;
+            boolean progress = mediaProgressNeedsTick();
             if (progress) updateMediaProgress();
             long delay = Math.max(250L, 60_000L - wall % 60_000L + 40L);
             if (progress || playerIntroWindowVisible || controlsIntroWindowVisible && controlsIntroWindowDeadline > 0)
@@ -631,6 +632,15 @@ public final class ScreensaverDreamService extends DreamService {
     }
 
     private long lastTrackPositionMs = -1L;
+
+    private boolean mediaProgressNeedsTick() {
+        if (mediaController == null || displayView == null || displayView.mediaProgressRow.getVisibility() != View.VISIBLE
+                || currentMediaDurationMs <= 0L) return false;
+        try {
+            PlaybackState state = mediaController.getPlaybackState();
+            return state != null && state.getState() == PlaybackState.STATE_PLAYING;
+        } catch (RuntimeException ignored) { return false; }
+    }
 
     private void updateMediaProgress() {
         if (displayView == null || mediaController == null || currentMediaDurationMs <= 0L) return;

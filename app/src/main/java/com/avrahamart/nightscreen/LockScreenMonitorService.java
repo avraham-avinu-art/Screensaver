@@ -70,7 +70,7 @@ public final class LockScreenMonitorService extends Service {
         // failed temporarily. The started service will reconcile again itself.
         if (snapshot == null) return;
 
-        boolean enabled = isMonitoringRequested(snapshot);
+        boolean enabled = isMonitoringRequested(appContext, snapshot);
         boolean overlayGranted = Build.VERSION.SDK_INT < 29
                 || Settings.canDrawOverlays(appContext);
 
@@ -98,10 +98,11 @@ public final class LockScreenMonitorService extends Service {
         }
     }
 
-    private static boolean isMonitoringRequested(MonitorSettingsSnapshot snapshot) {
+    private static boolean isMonitoringRequested(Context context, MonitorSettingsSnapshot snapshot) {
         return snapshot != null
                 && (snapshot.autoStartOnDeviceLock || snapshot.autoStartOnWake
-                || snapshot.autoStartOnIdle);
+                || snapshot.autoStartOnIdle || (snapshot.autoStartOnCharge && !snapshot.useAndroidDreamForCharging
+                && !NightScreenApplication.hasNotificationAccess(context)));
     }
 
     @Override
@@ -162,7 +163,7 @@ public final class LockScreenMonitorService extends Service {
             return true;
         }
 
-        boolean requested = isMonitoringRequested(snapshot);
+        boolean requested = isMonitoringRequested(this, snapshot);
         lastKnownMonitoringRequested = requested;
         boolean overlayGranted = Build.VERSION.SDK_INT < 29
                 || Settings.canDrawOverlays(this);
@@ -338,7 +339,7 @@ public final class LockScreenMonitorService extends Service {
         MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(this);
         boolean requested = snapshot == null
                 ? lastKnownMonitoringRequested
-                : isMonitoringRequested(snapshot);
+                : isMonitoringRequested(this, snapshot);
 
         if (snapshot != null) {
             lastKnownMonitoringRequested = requested;
@@ -364,7 +365,7 @@ public final class LockScreenMonitorService extends Service {
         MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(this);
         boolean requested = snapshot == null
                 ? lastKnownMonitoringRequested
-                : isMonitoringRequested(snapshot);
+                : isMonitoringRequested(this, snapshot);
         if (snapshot != null) {
             lastKnownMonitoringRequested = requested;
         }
@@ -389,7 +390,7 @@ public final class LockScreenMonitorService extends Service {
         MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(this);
         boolean requested = snapshot == null
                 ? lastKnownMonitoringRequested
-                : isMonitoringRequested(snapshot);
+                : isMonitoringRequested(this, snapshot);
         if (snapshot != null) {
             lastKnownMonitoringRequested = requested;
         }
