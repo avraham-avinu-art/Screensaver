@@ -93,7 +93,7 @@ final class IdleScreensaverMonitor {
             PowerManager power = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
             boolean interactive = power != null && power.isInteractive();
             long now = SystemClock.elapsedRealtime();
-            if (!snapshot.accessibilityReady || !interactive) {
+            if (!canEvaluateAccessibilityIdle(snapshot.accessibilityReady, interactive)) {
                 idleSinceElapsed = now;
                 launchPending = false;
                 screenWasInteractive = false;
@@ -105,7 +105,7 @@ final class IdleScreensaverMonitor {
                 screenWasInteractive = true;
                 if (snapshot.accessibilityLastActivity > lastAccessibilitySignal) {
                     lastAccessibilitySignal = snapshot.accessibilityLastActivity;
-                    idleSinceElapsed = Math.max(idleSinceElapsed, Math.min(now, lastAccessibilitySignal));
+                    idleSinceElapsed = latestIdleStart(idleSinceElapsed, lastAccessibilitySignal, now);
                     launchPending = false;
                 }
                 maybeLaunchFromIdle(snapshot);
@@ -197,6 +197,14 @@ final class IdleScreensaverMonitor {
             android.util.Log.w("NightScreenIdle",
                     "Android blocked the user-idle screensaver launch.", error);
         }
+    }
+
+    static boolean canEvaluateAccessibilityIdle(boolean ready, boolean screenInteractive) {
+        return ready && screenInteractive;
+    }
+
+    static long latestIdleStart(long currentStart, long signal, long now) {
+        return Math.max(currentStart, Math.min(now, signal));
     }
 
     static boolean shouldLaunch(boolean enabled, boolean screenInteractive,

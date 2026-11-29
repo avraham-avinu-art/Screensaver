@@ -59,7 +59,7 @@
     <string name="permissions_activity_text_006">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גישת להתראות של השומר מסך</string>
     <string name="permissions_activity_text_007">כדי לאפשר את הצגת הנגן, צריך לאפשר לשומר מסך גישה להתראות.\nבמסך הבא בחר את שומר מסך והפעל את ההרשאה</string>
     <string name="permissions_activity_text_008">הרשאת גישה לנתוני שימוש</string>
-    <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך ההפעלה האוטומטית של השומר מסך בחוסר פעילות, ולמניעת הפעלה אוטומטית בזמן שימוש</string>
+    <string name="permissions_activity_text_009">ההרשאה נדרשת לזיהוי האפליקציה הפעילה במסך, לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש כאשר לא נבחר זיהוי באמצעות נגישות. ההרשאה נדרשת גם למניעת הפעלה באפליקציות שנבחרו</string>
     <string name="permissions_activity_text_010">הפעל הרשאת גישה לנתוני שימוש</string>
     <string name="permissions_activity_text_011">כדי לשנות או לבטל את ההרשאה, שנה במסך הבא את הרשאת גיש לנתוני שימוש של השומר מסך</string>
     <string name="permissions_activity_text_012">כדי לזהות איזה אפליקציה פעילה במסך, בחר במסך הבא את שומר מסך ואפשר גישה לנתוני שימוש</string>
@@ -381,4 +381,5 @@
     <string name="accessibility_permission_missing">ההגדרות הדורשות זיהוי שימוש באמצעות נגישות כובו מאחר שההרשאה אינה זמינה</string>
     <string name="accessibility_service_label">שומר מסך - זיהוי שימוש</string>
     <string name="accessibility_service_description">זיהוי פעילות המשתמש והאפליקציה הפעילה במסך לצורך הפעלה בחוסר פעילות ומניעת הפעלה בזמן שימוש. השירות אינו קורא או שומר תוכן טקסט ואינו מבצע פעולות בשם המשתמש.</string>
+    <string name="accessibility_idle_overlay_missing">ההגדרה הפעלה בחוסר פעילות כובתה מפני שחסרה הרשאת תצוגה מעל אפליקציות אחרות</string>
 </resources>

@@ -44,14 +44,15 @@ final class AutoStartConditions {
                 () -> {
                     Set<String> selectedApps = prefs.getStringSet(
                             "excludedForegroundPackages", Collections.emptySet());
-                    MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(context);
+                    boolean accessibilityMode = prefs.getBoolean("accessibilityDetection", false);
+                    MonitorSettingsSnapshot snapshot = accessibilityMode ? MonitorSettingsSnapshot.read(context) : null;
                     return canActivate(
                             context,
                             prefs.getBoolean("autoStartOnlyWhenLocked", false),
                             prefs.getBoolean("preventAutoStartDuringUse", false),
                             prefs.getBoolean("pauseWhenExcludedAppActive", false),
                             selectedApps == null ? Collections.emptySet() : selectedApps,
-                            prefs.getBoolean("accessibilityDetection", false),
+                            accessibilityMode,
                             snapshot != null && snapshot.accessibilityReady,
                             snapshot == null ? null : snapshot.accessibilityForegroundPackages);
                 });
@@ -93,9 +94,8 @@ final class AutoStartConditions {
         // any non-launcher app; the selected-apps option blocks only package names
         // explicitly chosen by the user. No Activity is closed after launch.
         if (accessibilityMode && blockDuringAnyAppUse) {
-            if (!accessibilityReady || shouldBlockForForegroundApps(accessibilityPackages,
-                    context.getPackageName(), getHomePackage(context), true, false,
-                    Collections.emptySet())) return false;
+            if (shouldBlockForAccessibility(accessibilityReady, accessibilityPackages,
+                    context.getPackageName(), getHomePackage(context))) return false;
             // The separately configured selected-apps filter retains its existing source.
             if (!selectedFilterActive) return true;
             blockDuringAnyAppUse = false;
@@ -119,6 +119,13 @@ final class AutoStartConditions {
      * Pure decision helper shared with regression tests. A true result means
      * that the pending automatic activation must be rejected.
      */
+    static boolean shouldBlockForAccessibility(boolean ready, Set<String> packages,
+            String appPackage, String launcherPackage) {
+        return !ready || packages == null || packages.isEmpty()
+                || shouldBlockForForegroundApps(packages, appPackage, launcherPackage,
+                true, false, Collections.emptySet());
+    }
+
     static boolean shouldBlockForForegroundApps(
             Set<String> foregroundPackages,
             String appPackage,

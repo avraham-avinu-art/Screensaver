@@ -109,6 +109,7 @@ public final class ActivityAccessibilityService extends AccessibilityService {
             case AccessibilityEvent.TYPE_TOUCH_INTERACTION_START:
             case AccessibilityEvent.TYPE_TOUCH_INTERACTION_END:
                 lastActivity = SystemClock.elapsedRealtime();
+                if (foreground == null) refreshWindows();
                 break;
             case AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED:
             case AccessibilityEvent.TYPE_WINDOWS_CHANGED:

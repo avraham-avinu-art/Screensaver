@@ -3,6 +3,7 @@ package com.avrahamart.nightscreen;
 import org.junit.Test;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public final class IdleScreensaverMonitorTest {
@@ -28,6 +29,20 @@ public final class IdleScreensaverMonitorTest {
     public void doesNotLaunchWhenScreenIsNotInteractive() {
         assertFalse(IdleScreensaverMonitor.shouldLaunch(
                 true, false, 90_000L, 60_000L));
+    }
+
+    @Test
+    public void accessibilityIdleRequiresConnectedServiceAndInteractiveScreen() {
+        assertFalse(IdleScreensaverMonitor.canEvaluateAccessibilityIdle(false, true));
+        assertFalse(IdleScreensaverMonitor.canEvaluateAccessibilityIdle(true, false));
+        assertTrue(IdleScreensaverMonitor.canEvaluateAccessibilityIdle(true, true));
+    }
+
+    @Test
+    public void accessibilitySignalsRestartTheIdleIntervalWithoutBackdatingIt() {
+        assertEquals(120L, IdleScreensaverMonitor.latestIdleStart(100L, 120L, 130L));
+        assertEquals(100L, IdleScreensaverMonitor.latestIdleStart(100L, 90L, 130L));
+        assertEquals(130L, IdleScreensaverMonitor.latestIdleStart(100L, 150L, 130L));
     }
 
     @Test

@@ -108,7 +108,8 @@ public final class PermissionDependencySync {
             messages.add(context.getString(R.string.permission_sync_text_006));
         }
         if (disableIdleStart && (!accessibilityMode || detectionAvailable)) {
-            messages.add(context.getString(R.string.permission_sync_text_007));
+            messages.add(context.getString(accessibilityMode
+                    ? R.string.accessibility_idle_overlay_missing : R.string.permission_sync_text_007));
         }
         if (disableTrackWake) {
             messages.add(context.getString(R.string.permission_sync_text_008));

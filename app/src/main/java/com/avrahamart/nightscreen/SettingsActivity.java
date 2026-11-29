@@ -2661,10 +2661,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            int screenHeight = getResources().getDisplayMetrics().heightPixels;
             window.setLayout(Math.min(dp(390),
                     getResources().getDisplayMetrics().widthPixels - dp(36)),
-                    Math.min(dp(470), Math.max(dp(250), screenHeight - dp(80))));
+                    android.view.WindowManager.LayoutParams.WRAP_CONTENT);
         }
     }
 
