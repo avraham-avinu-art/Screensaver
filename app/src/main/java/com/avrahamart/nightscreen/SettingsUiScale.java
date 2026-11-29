@@ -2,12 +2,12 @@ package com.avrahamart.nightscreen;
 
 import android.content.Context;
 import android.content.res.Configuration;
-import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 
 /** Consistent settings UI density for wide screens; retains the user's font scale. */
 final class SettingsUiScale {
@@ -36,17 +36,16 @@ final class SettingsUiScale {
     }
 
     static View addBackButton(Context context, FrameLayout header, int color, Runnable onBack) {
-        TextView back = new TextView(context);
-        back.setText("\u2192");
-        back.setTextSize(23);
-        back.setTypeface(Typeface.DEFAULT);
+        ImageButton back = new ImageButton(context);
+        back.setImageResource(R.drawable.ic_settings_back_arrow);
+        back.setColorFilter(color);
+        back.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        back.setPadding(dp(context, 9), dp(context, 9), dp(context, 9), dp(context, 9));
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(android.graphics.Color.rgb(31, 42, 59));
         bg.setCornerRadius(dp(context, 12));
         back.setBackground(bg);
-        back.setTextColor(color);
-        back.setGravity(Gravity.CENTER);
-        back.setTextDirection(View.TEXT_DIRECTION_LTR);
+        back.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         back.setContentDescription(context.getString(R.string.settings_back));
         back.setFocusable(true);
         back.setOnClickListener(v -> onBack.run());
