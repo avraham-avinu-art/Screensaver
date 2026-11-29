@@ -96,7 +96,7 @@ public class PermissionsActivity extends Activity {
         title.setTextDirection(View.TEXT_DIRECTION_RTL);
         titleBlock.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
-        titleBlock.setPadding(0, 0, dp(46), 0);
+        titleBlock.setPadding(0, 0, dp(50), 0);
         header.addView(titleBlock, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         SettingsUiScale.addBackButton(this, header, ON_SURFACE, this::finish);
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
@@ -105,6 +105,7 @@ public class PermissionsActivity extends Activity {
         LinearLayout.LayoutParams headerDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
         headerDividerParams.bottomMargin = 0;
         root.addView(headerDivider, headerDividerParams);
+        SettingsUiScale.addFixedHeaderGap(this, root);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(false);
@@ -119,7 +120,7 @@ public class PermissionsActivity extends Activity {
         cards.setOrientation(LinearLayout.VERTICAL);
         cards.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         cards.setTextDirection(View.TEXT_DIRECTION_RTL);
-        cards.setPadding(dp(10), dp(9), dp(10), 0);
+        cards.setPadding(dp(10), 0, dp(10), 0);
 
         addNotificationPermissionCard(cards);
         addUsageAccessPermissionCard(cards);
@@ -247,7 +248,7 @@ public class PermissionsActivity extends Activity {
         cardParams.bottomMargin = dp(9);
         parent.addView(card, cardParams);
 
-        TextView heading = textView(titleText, 18, ON_SURFACE);
+        TextView heading = textView(titleText, 18, Color.rgb(79, 195, 247));
         heading.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         heading.setGravity(Gravity.CENTER);
         heading.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -459,7 +460,7 @@ public class PermissionsActivity extends Activity {
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         title.setIncludeFontPadding(false);
         panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
-        SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
+        SettingsUiScale.addConfirmationDivider(this, panel, CARD_OUTLINE);
 
         TextView message = textView(
                 getString(R.string.permissions_activity_text_037),
@@ -467,9 +468,10 @@ public class PermissionsActivity extends Activity {
         message.setGravity(Gravity.CENTER);
         message.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         message.setLineSpacing(dp(2), 1f);
+        message.setIncludeFontPadding(false);
+        message.setPadding(0, 0, 0, 0);
         LinearLayout.LayoutParams messageParams =
                 new LinearLayout.LayoutParams(-1, -2);
-        messageParams.topMargin = dp(12);
         panel.addView(message, messageParams);
 
         LinearLayout actions = new LinearLayout(this);
@@ -478,7 +480,7 @@ public class PermissionsActivity extends Activity {
         actions.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams actionsParams =
                 new LinearLayout.LayoutParams(-1, dp(44));
-        actionsParams.topMargin = dp(18);
+        actionsParams.topMargin = dp(SettingsUiScale.CONFIRMATION_MESSAGE_GAP_DP);
 
         Button cancel = makeButton(getString(R.string.permissions_activity_text_038));
         cancel.setTextSize(17);
