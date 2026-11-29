@@ -85,6 +85,8 @@ public class SettingsActivity extends Activity {
     private Switch autoStartOnWakeToggle;
     private Switch wakeOnTrackChangeToggle;
     private Switch autoStartOnIdleToggle;
+    private Switch preventUseToggle;
+    private Switch excludedAppsToggle;
     private TextView activityCapabilityNotice;
 
 
@@ -94,6 +96,8 @@ public class SettingsActivity extends Activity {
     private FrameLayout screenHeader;
     private LinearLayout headerTitleBlock;
     private View dashboardHeaderDivider;
+    private View headerBack;
+    private boolean refreshingPermissionSwitches;
     private int currentCategory = 0;
     private static final int CATEGORY_DASHBOARD = 0;
     private static final int CATEGORY_CLOCK_DATE = 1;
@@ -101,6 +105,17 @@ public class SettingsActivity extends Activity {
     private static final int CATEGORY_APPEARANCE = 3;
     private static final int CATEGORY_PLAYER = 4;
     private static final int CATEGORY_ADVANCED = 5;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(SettingsUiScale.wrap(base));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt("settingsCategory", currentCategory);
+        super.onSaveInstanceState(outState);
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -181,7 +196,7 @@ public class SettingsActivity extends Activity {
         headerTitleBlock.setGravity(Gravity.CENTER);
         headerTitleBlock.setPadding(0, 0, 0, 0);
 
-        screenTitle = textView(getString(R.string.settings_activity_text_001), 27, ON_SURFACE);
+        screenTitle = textView(getString(R.string.settings_activity_text_001), 24, ON_SURFACE);
         screenTitle.setIncludeFontPadding(false);
         screenTitle.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         screenTitle.setLetterSpacing(-0.015f);
@@ -204,6 +219,7 @@ public class SettingsActivity extends Activity {
         FrameLayout.LayoutParams titleBlockParams =
                 new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER);
         screenHeader.addView(headerTitleBlock, titleBlockParams);
+        headerBack = SettingsUiScale.addBackButton(this, screenHeader, ON_SURFACE, this::onBackPressed);
 
         settingsScroll = new ScrollView(this);
         settingsScroll.setFillViewport(true);
@@ -241,6 +257,9 @@ public class SettingsActivity extends Activity {
         root.addView(settingsScroll, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         buildDashboard();
+        if (state != null && state.getInt("settingsCategory", CATEGORY_DASHBOARD) != CATEGORY_DASHBOARD) {
+            showCategory(state.getInt("settingsCategory"));
+        }
 
         setContentView(root);
     }
@@ -264,6 +283,7 @@ public class SettingsActivity extends Activity {
             handlePlayerPermissionResult();
             handleChargerPermissionResult();
             handleLockStartPermissionResult();
+            if (handlePendingFeaturePermission()) return;
             String disabledFeatures =
                     PermissionDependencySync.disableFeaturesWithoutPermissions(this);
             if (!disabledFeatures.isEmpty()) {
@@ -298,7 +318,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         screenHeader.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         screenHeader.setPadding(dp(2), dp(7), dp(2), dp(4));
         screenSubtitle.setVisibility(View.GONE);
-        screenTitle.setTextSize(27);
+        screenTitle.setTextSize(24);
+        headerBack.setVisibility(View.VISIBLE);
+        headerTitleBlock.setPadding(0, 0, dp(48), 0);
         dashboardHeaderDivider.setVisibility(View.GONE);
         headerTitleBlock.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
@@ -356,10 +378,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     }
 
     private void addDashboardNavigation() {
-        addDashboardNavigationButton(getString(R.string.settings_activity_text_013), "shield-alert",
+        addDashboardActionButton(getString(R.string.settings_activity_text_013),
+                getString(R.string.permissions_activity_text_002), "shield-alert",
                 () -> startActivity(new Intent(this, PermissionsActivity.class)));
-        addDashboardNavigationButton(getString(R.string.settings_activity_text_014), "book-open",
-                () -> startActivity(new Intent(this, GuideActivity.class)));
     }
 
     private void addDashboardNavigationButton(String title, String iconName,
@@ -398,7 +419,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         copy.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         copy.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView titleView = textView(title, 19, ON_SURFACE);
+        TextView titleView = textView(title, 20, ON_SURFACE);
         titleView.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         titleView.setIncludeFontPadding(false);
         titleView.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
@@ -413,8 +434,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
             descriptionView.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
             descriptionView.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
             descriptionView.setTextDirection(View.TEXT_DIRECTION_RTL);
-            descriptionView.setSingleLine(true);
-            descriptionView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            descriptionView.setMaxLines(2);
             LinearLayout.LayoutParams descriptionParams =
                     new LinearLayout.LayoutParams(-1, -2);
             descriptionParams.topMargin = dp(3);
@@ -429,8 +449,16 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
     private void showCategory(int category) {
         currentCategory = category;
-screenHeader.setVisibility(View.GONE);
+        screenHeader.setVisibility(View.VISIBLE);
         screenSubtitle.setVisibility(View.GONE);
+        screenTitle.setTextSize(24);
+        screenTitle.setText(getString(category == CATEGORY_CLOCK_DATE ? R.string.settings_activity_text_007
+                : category == CATEGORY_ACTIVITY ? R.string.settings_activity_text_003
+                : category == CATEGORY_APPEARANCE ? R.string.settings_activity_text_005
+                : category == CATEGORY_PLAYER ? R.string.settings_activity_text_009
+                : R.string.settings_activity_text_011));
+        headerBack.setVisibility(View.VISIBLE);
+        dashboardHeaderDivider.setVisibility(View.GONE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
         content.setPadding(0, dp(10), 0, 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
@@ -674,11 +702,12 @@ screenHeader.setVisibility(View.GONE);
         panel.setPadding(dp(16), dp(14), dp(16), dp(14));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.settings_activity_text_077), 19, ON_SURFACE);
+        TextView title = textView(getString(R.string.settings_activity_text_077), 18, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         panel.addView(title, new LinearLayout.LayoutParams(-1, dp(34)));
+        SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         EditText search = new EditText(this);
         search.setSingleLine(true);
@@ -708,7 +737,7 @@ screenHeader.setVisibility(View.GONE);
         final int[] activeFilter = {0};
         for (int i = 0; i < filterLabels.length; i++) {
             final int index = i;
-            TextView filter = textView(filterLabels[i], 13,
+            TextView filter = textView(filterLabels[i], 14,
                     index == activeFilter[0] ? Color.rgb(7, 31, 49) : ON_SURFACE);
             filter.setGravity(Gravity.CENTER);
             filter.setSingleLine(true);
@@ -909,13 +938,13 @@ screenHeader.setVisibility(View.GONE);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
-        TextView save = textView(getString(R.string.settings_activity_text_079), 15,
+        TextView save = textView(getString(R.string.settings_activity_text_079), 16,
                 Color.rgb(7, 31, 49));
         save.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         save.setGravity(Gravity.CENTER);
         save.setBackground(roundOutline(ACCENT, dp(10), ACCENT));
         save.setClickable(true);
-        TextView cancel = textView(getString(R.string.settings_activity_text_078), 15, ON_SURFACE);
+        TextView cancel = textView(getString(R.string.settings_activity_text_078), 16, ON_SURFACE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setBackground(roundOutline(CONTROL_SURFACE, dp(10), OUTLINE));
         cancel.setClickable(true);
@@ -1163,8 +1192,8 @@ screenHeader.setVisibility(View.GONE);
         titleBlock.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = textView(
-                getString(R.string.settings_activity_text_290), 20, ON_SURFACE);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                getString(R.string.settings_activity_text_290), 18, ON_SURFACE);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         title.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         title.setIncludeFontPadding(false);
@@ -1589,6 +1618,8 @@ screenHeader.setVisibility(View.GONE);
         if ("autoStartOnWake".equals(key)) autoStartOnWakeToggle = toggle;
         if ("wakeOnTrackChange".equals(key)) wakeOnTrackChangeToggle = toggle;
         if ("autoStartOnIdle".equals(key)) autoStartOnIdleToggle = toggle;
+        if ("preventAutoStartDuringUse".equals(key)) preventUseToggle = toggle;
+        if ("pauseWhenExcludedAppActive".equals(key)) excludedAppsToggle = toggle;
         toggle.setChecked(getBool(key, defaultValue));
         if (Build.VERSION.SDK_INT >= 21) {
             toggle.setThumbTintList(new ColorStateList(
@@ -1611,7 +1642,9 @@ screenHeader.setVisibility(View.GONE);
         row.addView(toggle, 0, switchParams);
 
         toggle.setOnCheckedChangeListener((button, checked) -> {
+            if (refreshingPermissionSwitches) return;
             boolean openingSystemSettingsForAutoStart = false;
+            if (checked && requestMissingFeaturePermission(key, toggle)) return;
             try {
                 prefs.edit().putBoolean(key, checked).apply();
 
@@ -1709,46 +1742,12 @@ screenHeader.setVisibility(View.GONE);
             } else if ("wakeOnTrackChange".equals(key)) {
                 if (checked && !getBool("showPlayer", false)) {
                     prefs.edit().putBoolean(key, false).apply();
-                    toggle.setChecked(false);
-                    AppToast.makeText(this,
-                            getString(R.string.settings_activity_text_277),
+                    setSwitchSilently(toggle, false);
+                    AppToast.makeText(this, getString(R.string.settings_activity_text_277),
                             Toast.LENGTH_LONG).show();
-                } else if (checked && !hasNotificationAccess()) {
-                    prefs.edit().putBoolean(key, false).apply();
-                    toggle.setChecked(false);
-                    AppToast.makeText(this,
-                            getString(R.string.settings_activity_text_278),
-                            Toast.LENGTH_LONG).show();
-                    openNotificationAccessSettings();
-                } else if (checked && !hasBackgroundActivityStartPermission()) {
-                    prefs.edit().putBoolean(key, false).apply();
-                    toggle.setChecked(false);
-                    AppToast.makeText(this,
-                            getString(R.string.settings_activity_text_282),
-                            Toast.LENGTH_LONG).show();
-                    openBackgroundActivityStartPermissionSettings();
                 }
             } else if ("autoStartOnIdle".equals(key)) {
-                if (checked && !hasUsageAccess()) {
-                    prefs.edit().putBoolean(key, false).apply();
-                    toggle.setChecked(false);
-                    openingSystemSettingsForAutoStart = true;
-                    AppToast.makeText(this,
-                            getString(R.string.settings_activity_text_279),
-                            Toast.LENGTH_LONG).show();
-                    try { startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)); }
-                    catch (Throwable ignored) { }
-                } else if (checked && !hasBackgroundActivityStartPermission()) {
-                    prefs.edit().putBoolean(key, false).apply();
-                    toggle.setChecked(false);
-                    openingSystemSettingsForAutoStart = true;
-                    AppToast.makeText(this,
-                            getString(R.string.settings_activity_text_282),
-                            Toast.LENGTH_LONG).show();
-                    openBackgroundActivityStartPermissionSettings();
-                } else {
-                    LockScreenMonitorService.sync(this);
-                }
+                LockScreenMonitorService.sync(this);
             } else if ("showPlayer".equals(key)) {
                 if (checked && !hasNotificationAccess()) {
                     prefs.edit().putBoolean("showPlayerPermissionPending", true).apply();
@@ -1762,18 +1761,7 @@ screenHeader.setVisibility(View.GONE);
                         wakeOnTrackChangeToggle.setChecked(false);
                     }
                 }
-            } else if (("pauseWhenExcludedAppActive".equals(key)
-                    || "preventAutoStartDuringUse".equals(key))
-                    && checked && !hasUsageAccess()) {
-                prefs.edit().putBoolean(key, false).apply();
-                toggle.setChecked(false);
-                AppToast.makeText(this,
-                        getString(R.string.settings_activity_text_232),
-                        Toast.LENGTH_LONG).show();
-                try {
-                    startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
-                } catch (Throwable ignored) {
-                }
+
             }
 
             
@@ -2547,11 +2535,12 @@ screenHeader.setVisibility(View.GONE);
         panel.setClipToPadding(false);
         panel.setBackground(roundOutline(CARD_SURFACE, dp(18), CARD_OUTLINE));
 
-        TextView heading = textView(getString(R.string.settings_activity_text_243), 20, ON_SURFACE);
+        TextView heading = textView(getString(R.string.settings_activity_text_243), 18, ON_SURFACE);
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         heading.setGravity(Gravity.CENTER);
         heading.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         panel.addView(heading, new LinearLayout.LayoutParams(-1, dp(30)));
+        SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         LinearLayout sampleRow = new LinearLayout(this);
         sampleRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -2684,27 +2673,115 @@ screenHeader.setVisibility(View.GONE);
         }
     }
 
+    private void setSwitchSilently(Switch toggle, boolean checked) {
+        if (toggle == null) return;
+        boolean previous = refreshingPermissionSwitches;
+        refreshingPermissionSwitches = true;
+        try { toggle.setChecked(checked); }
+        finally { refreshingPermissionSwitches = previous; }
+    }
+
+    private boolean requestMissingFeaturePermission(String key, Switch toggle) {
+        boolean idle = "autoStartOnIdle".equals(key);
+        boolean filter = "preventAutoStartDuringUse".equals(key)
+                || "pauseWhenExcludedAppActive".equals(key);
+        boolean track = "wakeOnTrackChange".equals(key) && getBool("showPlayer", false);
+        if (!idle && !filter && !track) return false;
+        String stage = (idle || filter) && !hasUsageAccess() ? "usage"
+                : track && !hasNotificationAccess() ? "notification"
+                : (idle || track) && !hasBackgroundActivityStartPermission() ? "overlay" : "";
+        if (stage.isEmpty()) return false;
+        prefs.edit().putBoolean(key, false).putString("pendingFeatureKey", key)
+                .putString("pendingFeatureStage", stage).apply();
+        setSwitchSilently(toggle, false);
+        if (!openFeaturePermissionStage(stage, key)) clearPendingFeaturePermission();
+        return true;
+    }
+
+    private boolean openFeaturePermissionStage(String stage, String key) {
+        if ("overlay".equals(stage)) {
+            AppToast.makeText(this, getString(R.string.settings_activity_text_282),
+                    Toast.LENGTH_LONG).show();
+            return openOverlayPermissionSettings();
+        }
+        if ("notification".equals(stage)) {
+            AppToast.makeText(this, getString(R.string.settings_activity_text_278),
+                    Toast.LENGTH_LONG).show();
+            return openNotificationAccessSettings();
+        }
+        AppToast.makeText(this, getString("autoStartOnIdle".equals(key)
+                ? R.string.settings_activity_text_279 : R.string.settings_activity_text_232),
+                Toast.LENGTH_LONG).show();
+        try {
+            startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
+            return true;
+        } catch (Throwable error) {
+            AppToast.makeText(this, getString(R.string.settings_activity_text_076),
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
+    }
+
+    private void clearPendingFeaturePermission() {
+        prefs.edit().remove("pendingFeatureKey").remove("pendingFeatureStage").apply();
+    }
+
+    // Returns true if a second Android settings screen was opened.
+    private boolean handlePendingFeaturePermission() {
+        String key = prefs.getString("pendingFeatureKey", "");
+        String stage = prefs.getString("pendingFeatureStage", "");
+        if (key.isEmpty()) return false;
+        boolean idle = "autoStartOnIdle".equals(key);
+        boolean track = "wakeOnTrackChange".equals(key);
+        boolean filter = "preventAutoStartDuringUse".equals(key)
+                || "pauseWhenExcludedAppActive".equals(key);
+        boolean granted = "usage".equals(stage) ? hasUsageAccess()
+                : "notification".equals(stage) ? hasNotificationAccess()
+                : "overlay".equals(stage) && hasBackgroundActivityStartPermission();
+        if (!granted || (!idle && !track && !filter)
+                || (track && !getBool("showPlayer", false))) {
+            clearPendingFeaturePermission();
+            return false;
+        }
+        if ((idle || track) && !hasBackgroundActivityStartPermission()) {
+            prefs.edit().putString("pendingFeatureStage", "overlay").apply();
+            if (openFeaturePermissionStage("overlay", key)) return true;
+            clearPendingFeaturePermission();
+            return false;
+        }
+        boolean ready = (!(idle || filter) || hasUsageAccess())
+                && (!track || hasNotificationAccess());
+        clearPendingFeaturePermission();
+        if (ready) {
+            prefs.edit().putBoolean(key, true).apply();
+            if (idle || track) AutoStartPauseReceiver.resumeIfPaused(this);
+        }
+        return false;
+    }
+
     private void refreshPermissionDependentToggles() {
+        setSwitchSilently(preventUseToggle, getBool("preventAutoStartDuringUse", false));
+        setSwitchSilently(excludedAppsToggle, getBool("pauseWhenExcludedAppActive", false));
         if (showPlayerToggle != null) {
-            showPlayerToggle.setChecked(getBool("showPlayer", false));
+            setSwitchSilently(showPlayerToggle, getBool("showPlayer", false));
         }
         if (autoStartOnChargeToggle != null) {
-            autoStartOnChargeToggle.setChecked(getBool("autoStartOnCharge", false));
+            setSwitchSilently(autoStartOnChargeToggle, getBool("autoStartOnCharge", false));
         }
         if (autoStartOnDeviceLockToggle != null) {
-            autoStartOnDeviceLockToggle.setChecked(getBool("autoStartOnDeviceLock", false));
+            setSwitchSilently(autoStartOnDeviceLockToggle, getBool("autoStartOnDeviceLock", false));
         }
         if (autoStartOnBootToggle != null) {
-            autoStartOnBootToggle.setChecked(getBool("autoStartOnBoot", false));
+            setSwitchSilently(autoStartOnBootToggle, getBool("autoStartOnBoot", false));
         }
         if (autoStartOnWakeToggle != null) {
-            autoStartOnWakeToggle.setChecked(getBool("autoStartOnWake", false));
+            setSwitchSilently(autoStartOnWakeToggle, getBool("autoStartOnWake", false));
         }
         if (wakeOnTrackChangeToggle != null) {
-            wakeOnTrackChangeToggle.setChecked(getBool("wakeOnTrackChange", false));
+            setSwitchSilently(wakeOnTrackChangeToggle, getBool("wakeOnTrackChange", false));
         }
         if (autoStartOnIdleToggle != null) {
-            autoStartOnIdleToggle.setChecked(getBool("autoStartOnIdle", false));
+            setSwitchSilently(autoStartOnIdleToggle, getBool("autoStartOnIdle", false));
         }
     }
 

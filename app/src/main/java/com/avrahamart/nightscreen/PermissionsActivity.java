@@ -47,6 +47,11 @@ public class PermissionsActivity extends Activity {
     private ComponentName adminComponent;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(SettingsUiScale.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -79,27 +84,18 @@ public class PermissionsActivity extends Activity {
         titleBlock.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         titleBlock.setGravity(Gravity.CENTER);
 
-        TextView title = textView(getString(R.string.permissions_activity_text_001), 23, ON_SURFACE);
+        TextView title = textView(getString(R.string.permissions_activity_text_001), 24, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         title.setIncludeFontPadding(false);
         title.setLetterSpacing(-0.015f);
-        title.setGravity(Gravity.CENTER);
-        title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         title.setTextDirection(View.TEXT_DIRECTION_RTL);
         titleBlock.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView subtitle = textView(getString(R.string.permissions_activity_text_002), 16, MUTED);
-        subtitle.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        subtitle.setIncludeFontPadding(false);
-        subtitle.setGravity(Gravity.CENTER);
-        subtitle.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        subtitle.setTextDirection(View.TEXT_DIRECTION_RTL);
-        LinearLayout.LayoutParams subtitleParams =
-                new LinearLayout.LayoutParams(-1, -2);
-        subtitleParams.topMargin = 0;
-        titleBlock.addView(subtitle, subtitleParams);
-
+        titleBlock.setPadding(0, 0, dp(48), 0);
         header.addView(titleBlock, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
+        SettingsUiScale.addBackButton(this, header, ON_SURFACE, this::finish);
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
         ScrollView scroll = new ScrollView(this);
@@ -422,12 +418,13 @@ public class PermissionsActivity extends Activity {
         panel.setPadding(dp(20), dp(18), dp(20), dp(16));
         panel.setBackground(roundOutline(CARD_SURFACE, dp(22), CARD_OUTLINE));
 
-        TextView title = textView(getString(R.string.permissions_activity_text_036), 19, ON_SURFACE);
+        TextView title = textView(getString(R.string.permissions_activity_text_036), 18, ON_SURFACE);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         title.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         title.setIncludeFontPadding(false);
         panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
+        SettingsUiScale.addDialogDivider(this, panel, CARD_OUTLINE);
 
         TextView message = textView(
                 getString(R.string.permissions_activity_text_037),
