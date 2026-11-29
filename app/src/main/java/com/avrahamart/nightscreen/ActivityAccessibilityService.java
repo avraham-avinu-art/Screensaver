@@ -24,10 +24,16 @@ public final class ActivityAccessibilityService extends AccessibilityService {
     private static volatile ActivityAccessibilityService connected;
     private volatile long lastActivity;
     private volatile Set<String> foreground;
+    private Set<String> previousWindows;
     private SharedPreferences prefs;
     private volatile boolean active;
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private boolean refreshPending;
+    private final Runnable refreshTask = () -> { refreshPending = false; refreshWindows(); };
+    private int configuredEventTypes;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (p, key) -> {
-        if (key == null || "accessibilityDetection".equals(key)) updateMode();
+        if (key == null || "accessibilityDetection".equals(key) || "autoStartOnIdle".equals(key)
+                || "preventAutoStartDuringUse".equals(key) || "autoStartPaused".equals(key)) updateMode();
     };
 
     public static boolean isEnabled(Context context) {
@@ -60,15 +66,31 @@ public final class ActivityAccessibilityService extends AccessibilityService {
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
         prefs.registerOnSharedPreferenceChangeListener(listener);
         connected = this;
+        AccessibilityServiceInfo info = getServiceInfo();
+        configuredEventTypes = info == null ? 0 : info.eventTypes;
         updateMode();
     }
 
     private void updateMode() {
-        boolean enabled = prefs != null && prefs.getBoolean("accessibilityDetection", false);
+        boolean enabled = prefs != null && prefs.getBoolean("accessibilityDetection", false)
+                && !prefs.getBoolean("autoStartPaused", false)
+                && (prefs.getBoolean("autoStartOnIdle", false)
+                || prefs.getBoolean("preventAutoStartDuringUse", false));
+        AccessibilityServiceInfo info = getServiceInfo();
+        if (info != null) {
+            int target = enabled ? configuredEventTypes : 0;
+            if (info.eventTypes != target) {
+                info.eventTypes = target;
+                setServiceInfo(info);
+            }
+        }
         if (enabled == active) return;
+        handler.removeCallbacks(refreshTask);
+        refreshPending = false;
         active = enabled;
         lastActivity = enabled ? SystemClock.elapsedRealtime() : 0;
         foreground = null;
+        previousWindows = null;
         if (enabled) refreshWindows();
     }
 
@@ -91,9 +113,9 @@ public final class ActivityAccessibilityService extends AccessibilityService {
             return;
         }
         // An unknown foreground must never be interpreted as the home screen.
-        Set<String> previous = foreground;
         foreground = packages.isEmpty() ? null : packages;
-        if (foreground != null && !foreground.equals(previous)) lastActivity = SystemClock.elapsedRealtime();
+        if (foreground != null && !foreground.equals(previousWindows)) lastActivity = SystemClock.elapsedRealtime();
+        previousWindows = foreground;
     }
 
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
@@ -113,7 +135,9 @@ public final class ActivityAccessibilityService extends AccessibilityService {
                 break;
             case AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED:
             case AccessibilityEvent.TYPE_WINDOWS_CHANGED:
-                refreshWindows();
+                // Coalesce bursts, but invalidate stale foreground until refreshed.
+                foreground = null;
+                if (!refreshPending) { refreshPending = true; handler.postDelayed(refreshTask, 100L); }
                 break;
             default: break;
         }
@@ -143,6 +167,8 @@ public final class ActivityAccessibilityService extends AccessibilityService {
     }
 
     private void clearState() {
+        handler.removeCallbacks(refreshTask);
+        refreshPending = false;
         if (connected == this) connected = null;
         if (prefs != null) prefs.unregisterOnSharedPreferenceChangeListener(listener);
         active = false;

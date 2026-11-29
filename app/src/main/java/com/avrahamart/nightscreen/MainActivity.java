@@ -541,10 +541,13 @@ public class MainActivity extends Activity {
         mainActivityResumed = false;
         ScreensaverSession.setActivityVisible(false);
         stopClockUpdates();
+        if (displayView != null) displayView.suspendAnimations();
         handler.removeCallbacks(mediaSessionRefreshRunnable);
         stopMediaProgressTicker();
         unregisterActiveSessionsListener();
         detachMediaController();
+        currentAlbumArt = null;
+        if (displayView != null) displayView.applyMediaFrame(false, null);
         super.onPause();
     }
 
@@ -2377,7 +2380,9 @@ public class MainActivity extends Activity {
                 catch (Throwable ignored) {}
             }
         }
-        currentAlbumArt = artwork != null && !artwork.isRecycled() ? artwork : null;
+        currentAlbumArt = getBool("frameEnabled", false) && getBool("frameUseAlbumArt", true)
+                ? ArtworkMemory.fit(artwork, mediaMirror == null ? 0 : mediaMirror.getWidth(),
+                mediaMirror == null ? 0 : mediaMirror.getHeight()) : null;
         if (mediaMirror != null) {
             boolean active = mediaController != null && hasUsableMediaSession(mediaController);
             applyMediaFrame(active);
@@ -2396,6 +2401,7 @@ public class MainActivity extends Activity {
         lastObservedTrackPositionMs = -1L;
         lastPlaybackWasActive = false;
         currentAlbumArt = null;
+        if (displayView != null) displayView.applyMediaFrame(false, null);
         if (mediaMirror != null) mediaMirror.setVisibility(View.GONE);
         stopTitleMarquee();
         stopArtistMarquee();

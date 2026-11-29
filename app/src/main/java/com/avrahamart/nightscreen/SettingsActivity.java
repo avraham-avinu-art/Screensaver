@@ -774,8 +774,8 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
 
         ArrayList<PickerEntry> allEntries = new ArrayList<>();
         ArrayList<PickerEntry> visibleEntries = new ArrayList<>();
-        java.util.concurrent.ConcurrentHashMap<String,
-                android.graphics.drawable.Drawable> iconCache = new java.util.concurrent.ConcurrentHashMap<>();
+        android.util.LruCache<String, android.graphics.drawable.Drawable> iconCache =
+                new android.util.LruCache<>(48);
         Set<String> iconsLoading = java.util.concurrent.ConcurrentHashMap.newKeySet();
         java.util.concurrent.ExecutorService loader =
                 java.util.concurrent.Executors.newFixedThreadPool(2);
@@ -960,6 +960,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         dialog.setOnDismissListener(ignored -> {
             dismissed.set(true);
             loader.shutdownNow();
+            iconCache.evictAll();
         });
         dialog.show();
         Window window = dialog.getWindow();

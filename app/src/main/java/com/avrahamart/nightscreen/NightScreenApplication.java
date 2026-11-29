@@ -66,7 +66,7 @@ public final class NightScreenApplication extends Application {
         // The system-bound notification-listener process remains alive while
         // notification access is granted, without pinning the screensaver UI.
         if ((packageName + ":notifications").equals(processName)) {
-            return notificationAccess;
+            return notificationAccess && chargingEnabled && !autoStartPaused && !snapshot.useAndroidDreamForCharging;
         }
 
         // LockScreenMonitorService registers the same receiver alongside its

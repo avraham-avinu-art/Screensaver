@@ -25,9 +25,21 @@ public final class MonitorSettingsProvider extends ContentProvider {
     static final String METHOD_CLAIM_SCREEN_OFF_SUPPRESS = "claimScreenOffAutoStartSuppress";
     private static final Object LOCK_MUTEX = new Object();
 
+    private SharedPreferences.OnSharedPreferenceChangeListener settingsListener;
     @Override
     public boolean onCreate() {
-        return getContext() != null;
+        Context context = getContext();
+        if (context == null) return false;
+        settingsListener = (prefs, key) -> {
+            if (key == null || "wakeOnTrackChange".equals(key) || "showPlayer".equals(key)
+                    || "autoStartPaused".equals(key) || "autoStartOnCharge".equals(key)
+                    || "useAndroidDreamForCharging".equals(key)) {
+                context.getContentResolver().notifyChange(android.net.Uri.parse("content://" + AUTHORITY), null);
+            }
+        };
+        context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                .registerOnSharedPreferenceChangeListener(settingsListener);
+        return true;
     }
 
     @Override

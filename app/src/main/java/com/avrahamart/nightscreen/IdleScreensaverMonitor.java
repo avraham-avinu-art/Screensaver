@@ -39,6 +39,7 @@ final class IdleScreensaverMonitor {
     private long lastAccessibilitySignal;
     private boolean screenReceiverRegistered;
     private long lastPollElapsed;
+    private long lastPollWall;
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             handler.removeCallbacks(pollRunnable);
@@ -74,6 +75,7 @@ final class IdleScreensaverMonitor {
         idleSinceElapsed = nowElapsed;
 
         lastPollElapsed = nowElapsed;
+        lastPollWall = nowWall;
         IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         try {
@@ -93,6 +95,7 @@ final class IdleScreensaverMonitor {
         idleSinceElapsed = SystemClock.elapsedRealtime();
         lastPollElapsed = idleSinceElapsed;
         lastUsageQueryWallTime = System.currentTimeMillis();
+        lastPollWall = lastUsageQueryWallTime;
         lastUserActivityWallTime = lastUsageQueryWallTime;
         launchPending = false;
         screenWasInteractive = false;
@@ -119,8 +122,9 @@ final class IdleScreensaverMonitor {
         }
         long elapsedNow = SystemClock.elapsedRealtime();
         long wallNow = System.currentTimeMillis();
-        if (Math.abs((wallNow - lastUsageQueryWallTime) - (elapsedNow - lastPollElapsed)) > 5_000L) resetIdleClock();
+        if (Math.abs((wallNow - lastPollWall) - (elapsedNow - lastPollElapsed)) > 5_000L) resetIdleClock();
         lastPollElapsed = elapsedNow;
+        lastPollWall = wallNow;
         MonitorSettingsSnapshot snapshot = MonitorSettingsSnapshot.read(context);
         if (snapshot == null) {
             handler.postDelayed(pollRunnable, POLL_INTERVAL_MS);

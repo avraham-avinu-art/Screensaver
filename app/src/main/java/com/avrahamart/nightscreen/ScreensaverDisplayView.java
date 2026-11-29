@@ -85,6 +85,8 @@ public final class ScreensaverDisplayView extends LinearLayout {
     private String lastFormattedHebrewDateKey;
     private String lastFormattedHebrewDateFormat;
     private String cachedHebrewDateValue = "";
+    private String backgroundKey;
+    private final android.util.LruCache<String, Typeface> typefaces = new android.util.LruCache<>(4);
     private ObjectAnimator titleMarqueeAnimator;
     private ObjectAnimator artistMarqueeAnimator;
     private final android.os.Handler handler =
@@ -312,6 +314,26 @@ public final class ScreensaverDisplayView extends LinearLayout {
 
     private void openSettings() {
         if (actions != null) actions.onOpenSettings();
+    }
+
+    public void suspendAnimations() {
+        stopTitleMarquee();
+        stopArtistMarquee();
+        if (handler != null) handler.removeCallbacksAndMessages(null);
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        suspendAnimations();
+        super.onDetachedFromWindow();
+    }
+
+    @Override protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility != VISIBLE) suspendAnimations();
+        else if (mediaMirror != null && mediaMirror.getVisibility() == VISIBLE) {
+            post(this::updateTitleMarqueeIfNeeded);
+            post(this::updateArtistMarqueeIfNeeded);
+        }
     }
 
     public void setPlayerVisible(boolean visible) {
@@ -1118,15 +1140,20 @@ public final class ScreensaverDisplayView extends LinearLayout {
     }
 
     public void applyScreenAppearance(Window window) {
-        int backgroundColor = getScreenBackgroundColor();
-        Drawable screenBackground = createScreenBackgroundDrawable();
-        if (stageView != null) {
-            stageView.setBackground(screenBackground);
-            if (stageView.getParent() instanceof View) {
-                ((View) stageView.getParent()).setBackground(createScreenBackgroundDrawable());
+        if (window == null) return;
+        android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+        String key = getScreenBackgroundColor() + ":" + getString("backgroundStyle", "solid")
+                + ":" + metrics.widthPixels + ":" + metrics.heightPixels;
+        if (!key.equals(backgroundKey)) {
+            backgroundKey = key;
+            if (stageView != null) {
+                stageView.setBackground(createScreenBackgroundDrawable());
+                if (stageView.getParent() instanceof View) {
+                    ((View) stageView.getParent()).setBackground(createScreenBackgroundDrawable());
+                }
             }
+            window.getDecorView().setBackground(createScreenBackgroundDrawable());
         }
-        window.getDecorView().setBackground(createScreenBackgroundDrawable());
 
         // -1 means follow the device's brightness setting. A percentage applies
         // only to this Activity and does not modify the user's system setting.
@@ -1146,10 +1173,12 @@ public final class ScreensaverDisplayView extends LinearLayout {
                     ? brightnessCap : Math.min(requestedBrightness, brightnessCap);
         }
         android.view.WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.screenBrightness = requestedBrightness < 0f
-                ? android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-                : requestedBrightness;
-        window.setAttributes(attributes);
+        float desired = requestedBrightness < 0f
+                ? android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : requestedBrightness;
+        if (Float.compare(attributes.screenBrightness, desired) != 0) {
+            attributes.screenBrightness = desired;
+            window.setAttributes(attributes);
+        }
     }
 
     public void updateClockBlockHeightForChargingIndicator() {
@@ -1448,7 +1477,12 @@ public final class ScreensaverDisplayView extends LinearLayout {
         }
 
         try {
-            return Typeface.createFromAsset(getContext().getAssets(), "fonts/" + fileName);
+            Typeface cached = typefaces.get(fileName);
+            if (cached == null) {
+                cached = Typeface.createFromAsset(getContext().getAssets(), "fonts/" + fileName);
+                typefaces.put(fileName, cached);
+            }
+            return cached;
         } catch (Exception ignored) {
             // Keep the screensaver readable if an asset is unexpectedly missing.
             return fallback;
@@ -1488,6 +1522,7 @@ public final class ScreensaverDisplayView extends LinearLayout {
 
     public void updateTitleMarqueeIfNeeded() {
         if (mediaTitle == null) return;
+        if (!isShown() || getWindowVisibility() != VISIBLE || mediaMirror.getVisibility() != VISIBLE) { stopTitleMarquee(); return; }
         try {
             String value = mediaTitle.getText() == null ? "" : mediaTitle.getText().toString();
             float textWidth = mediaTitle.getPaint().measureText(value);
@@ -1531,6 +1566,7 @@ public final class ScreensaverDisplayView extends LinearLayout {
 
     public void updateArtistMarqueeIfNeeded() {
         if (mediaDetails == null) return;
+        if (!isShown() || getWindowVisibility() != VISIBLE || mediaMirror.getVisibility() != VISIBLE) { stopArtistMarquee(); return; }
         try {
             String value = mediaDetails.getText() == null ? "" : mediaDetails.getText().toString();
             if (value.isEmpty() || mediaDetails.getVisibility() != View.VISIBLE) {
@@ -1626,7 +1662,7 @@ public final class ScreensaverDisplayView extends LinearLayout {
                 // Draw album art as a center-cropped shader inside the already measured
                 // frame bounds. The source bitmap never affects the frame dimensions.
                 CenterCropBitmapDrawable artworkLayer =
-                        new CenterCropBitmapDrawable(artwork);
+                        new CenterCropBitmapDrawable(ArtworkMemory.fit(artwork, mediaMirror.getWidth(), mediaMirror.getHeight()));
                 artworkLayer.setAlpha(185);
                 GradientDrawable textScrim = new GradientDrawable();
                 textScrim.setColor(Color.argb(126, 9, 19, 33));
