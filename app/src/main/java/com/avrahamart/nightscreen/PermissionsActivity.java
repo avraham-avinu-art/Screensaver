@@ -80,7 +80,7 @@ public class PermissionsActivity extends Activity {
         FrameLayout header = new FrameLayout(this);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         header.setPadding(dp(12), dp(12), dp(12), dp(12));
-        header.setBackgroundColor(CARD_SURFACE);
+        SettingsUiScale.applyRoundedHeader(this, header, CARD_SURFACE, CARD_OUTLINE);
 
         LinearLayout titleBlock = new LinearLayout(this);
         titleBlock.setOrientation(LinearLayout.VERTICAL);
@@ -100,11 +100,6 @@ public class PermissionsActivity extends Activity {
         header.addView(titleBlock, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         SettingsUiScale.addBackButton(this, header, ON_SURFACE, this::finish);
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
-        View headerDivider = new View(this);
-        headerDivider.setBackgroundColor(CARD_OUTLINE);
-        LinearLayout.LayoutParams headerDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
-        headerDividerParams.bottomMargin = 0;
-        root.addView(headerDivider, headerDividerParams);
         SettingsUiScale.addFixedHeaderGap(this, root);
 
         ScrollView scroll = new ScrollView(this);
