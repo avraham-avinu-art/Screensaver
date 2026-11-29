@@ -127,7 +127,7 @@ public class SettingsActivity extends Activity {
         Window window = getWindow();
         window.setWindowAnimations(0);
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        window.setStatusBarColor(SURFACE);
+        window.setStatusBarColor(CARD_SURFACE);
         window.setNavigationBarColor(SURFACE);
         if (Build.VERSION.SDK_INT >= 29) {
             window.setStatusBarContrastEnforced(false);
@@ -161,7 +161,7 @@ public class SettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setTextDirection(View.TEXT_DIRECTION_RTL);
-        root.setBackgroundColor(SURFACE);
+        SettingsUiScale.applySystemBarBackground(root, SURFACE, CARD_SURFACE);
         // Clip scrolling content to its own viewport, below the fixed header.
         root.setClipChildren(true);
         root.setClipToPadding(true);
@@ -297,7 +297,7 @@ public class SettingsActivity extends Activity {
         activityCapabilityNotice = null;
 if (content == null) return;
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), SettingsUiScale.scrollingHeaderGapPx(this), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         content.removeAllViews();
         currentSettingsGroup = null;
@@ -451,7 +451,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 : R.string.settings_activity_text_011));
         headerBack.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
-        content.setPadding(dp(10), 0, dp(10), 0);
+        content.setPadding(dp(10), SettingsUiScale.scrollingHeaderGapPx(this), dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         content.removeAllViews();
         currentSettingsGroup = null;
