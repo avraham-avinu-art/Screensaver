@@ -96,7 +96,6 @@ public class SettingsActivity extends Activity {
     private ScrollView settingsScroll;
     private FrameLayout screenHeader;
     private LinearLayout headerTitleBlock;
-    private View dashboardHeaderDivider;
     private View headerBack;
     private boolean refreshingPermissionSwitches;
     private int currentCategory = 0;
@@ -190,7 +189,7 @@ public class SettingsActivity extends Activity {
         screenHeader = new FrameLayout(this);
         screenHeader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         screenHeader.setPadding(dp(12), dp(12), dp(12), dp(12));
-        screenHeader.setBackgroundColor(CARD_SURFACE);
+        SettingsUiScale.applyRoundedHeader(this, screenHeader, CARD_SURFACE, CARD_OUTLINE);
 
         headerTitleBlock = new LinearLayout(this);
         headerTitleBlock.setOrientation(LinearLayout.VERTICAL);
@@ -238,12 +237,6 @@ public class SettingsActivity extends Activity {
         scrollContent.setTextDirection(View.TEXT_DIRECTION_RTL);
         root.addView(screenHeader, new LinearLayout.LayoutParams(-1, -2));
 
-        dashboardHeaderDivider = new View(this);
-        dashboardHeaderDivider.setBackgroundColor(CARD_OUTLINE);
-        LinearLayout.LayoutParams headerDividerParams =
-                new LinearLayout.LayoutParams(-1, dp(1));
-        headerDividerParams.bottomMargin = 0;
-        root.addView(dashboardHeaderDivider, headerDividerParams);
         SettingsUiScale.addFixedHeaderGap(this, root);
 
         content = new LinearLayout(this);
@@ -321,7 +314,6 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         screenTitle.setTextSize(24);
         headerBack.setVisibility(View.VISIBLE);
         headerTitleBlock.setPadding(0, 0, dp(50), 0);
-        dashboardHeaderDivider.setVisibility(View.VISIBLE);
         headerTitleBlock.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         screenTitle.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
@@ -458,7 +450,6 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 : category == CATEGORY_PLAYER ? R.string.settings_activity_text_009
                 : R.string.settings_activity_text_011));
         headerBack.setVisibility(View.VISIBLE);
-        dashboardHeaderDivider.setVisibility(View.VISIBLE);
         if (settingsScroll != null) settingsScroll.setFillViewport(true);
         content.setPadding(dp(10), 0, dp(10), 0);
         content.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
@@ -2616,12 +2607,15 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         sampleRow.setOrientation(LinearLayout.HORIZONTAL);
         sampleRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         sampleRow.setGravity(Gravity.CENTER);
+        // Match the horizontal insets of the slider tracks and action buttons.
+        sampleRow.setPadding(dp(12), 0, dp(12), 0);
         TextView sampleLabel = textView(getString(R.string.custom_color_sample), 17, ON_SURFACE);
         sampleRow.addView(sampleLabel, new LinearLayout.LayoutParams(-2, -2));
         // A 180% increase from 76dp is 212.8dp. Cap it to the space
         // available on narrow screens, retaining the label and panel insets.
         int available = Math.max(dp(1), dialogWidth - panel.getPaddingLeft()
-                - panel.getPaddingRight() - dp(10));
+                - panel.getPaddingRight() - sampleRow.getPaddingLeft()
+                - sampleRow.getPaddingRight() - dp(10));
         sampleLabel.setMaxWidth(Math.max(dp(1), available - dp(48)));
         sampleLabel.measure(View.MeasureSpec.makeMeasureSpec(sampleLabel.getMaxWidth(),
                 View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
