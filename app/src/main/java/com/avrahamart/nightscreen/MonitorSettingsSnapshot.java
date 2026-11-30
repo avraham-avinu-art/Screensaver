@@ -26,7 +26,7 @@ final class MonitorSettingsSnapshot {
     final boolean autoStartOnIdle;
     final boolean screensaverVisible;
     final boolean batteryProtectionEnabled;
-    final String batteryProtectionAction;
+    final int batteryProtectionActions;
     final int batteryProtectionThreshold;
     final boolean accessibilityDetection;
     final boolean accessibilityReady;
@@ -51,7 +51,7 @@ final class MonitorSettingsSnapshot {
         autoStartOnIdle = data.getBoolean("autoStartOnIdle", false);
         screensaverVisible = data.getBoolean("screensaverVisible", false);
         batteryProtectionEnabled = data.getBoolean("batteryProtectionEnabled", false);
-        batteryProtectionAction = data.getString("batteryProtectionAction", "dim");
+        batteryProtectionActions = data.getInt(BatteryProtection.ACTIONS_KEY, BatteryProtection.DIM);
         batteryProtectionThreshold = data.getInt("batteryProtectionThreshold", 20);
         accessibilityDetection = data.getBoolean("accessibilityDetection", false);
         accessibilityReady = data.getBoolean("accessibilityReady", false);
@@ -88,7 +88,7 @@ final class MonitorSettingsSnapshot {
                 data = new Bundle();
                 data.putBoolean("screensaverVisible", ScreensaverSession.isVisible());
                 data.putBoolean("batteryProtectionEnabled", prefs.getBoolean("batteryProtectionEnabled", false));
-                data.putString("batteryProtectionAction", prefs.getString("batteryProtectionAction", "dim"));
+                data.putInt(BatteryProtection.ACTIONS_KEY, BatteryProtection.actions(prefs));
                 data.putInt("batteryProtectionThreshold", prefs.getInt("batteryProtectionThreshold", 20));
                 data.putBoolean("autoStartOnDeviceLock",
                         prefs.getBoolean("autoStartOnDeviceLock", false));

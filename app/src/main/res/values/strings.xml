@@ -384,8 +384,8 @@
     <string name="accessibility_idle_overlay_missing">ההגדרה הפעלה בחוסר פעילות כובתה מפני שחסרה הרשאת תצוגה מעל אפליקציות אחרות</string>
     <string name="accessibility_detection_group">שיטת זיהוי שימוש</string>
     <string name="protection_permission_required">מניעת הפעלה אוטומטית נשארה פעילה. ההפעלה האוטומטית תיחסם עד למתן ההרשאה הנדרשת לזיהוי שימוש</string>
-    <string name="battery_action_title">פעולה בעת סוללה חלשה</string>
-    <string name="battery_action_description">בחר את הפעולה שתתבצע כאשר הגנת הסוללה מופעלת, והסוללה יורדת לאחוז שנבחר כשהמכשיר אינו מחובר למטען. סגירת השומר מסך תמנע גם הפעלה אוטומטית במצב זה</string>
+    <string name="battery_action_title">פעולות בעת סוללה חלשה</string>
+    <string name="battery_action_description">בחר את הפעולות שיתבצעו כאשר הגנת הסוללה מופעלת והסוללה יורדת לאחוז שנבחר כשהמכשיר אינו מחובר למטען. ניתן לבחור מספר פעולות. סגירת השומר מסך תמנע גם הפעלה אוטומטית במצב זה</string>
     <string name="battery_action_dim">הנמכת בהירות</string>
     <string name="battery_action_block">מניעת הפעלה</string>
     <string name="battery_action_close">סגירה</string>

@@ -93,7 +93,7 @@ public final class ScreensaverDreamService extends DreamService {
         super.onAttachedToWindow();
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
         if (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
-                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getBoolean("batteryProtectionEnabled", false), BatteryProtection.actions(prefs),
                 prefs.getInt("batteryProtectionThreshold", 20))) {
             finish();
             return;
@@ -159,7 +159,7 @@ public final class ScreensaverDreamService extends DreamService {
     public void onDreamingStarted() {
         super.onDreamingStarted();
         if (prefs != null && (prefs.getBoolean("autoStartPaused", false) || BatteryProtection.blocks(this,
-                prefs.getBoolean("batteryProtectionEnabled", false), prefs.getString("batteryProtectionAction", "dim"),
+                prefs.getBoolean("batteryProtectionEnabled", false), BatteryProtection.actions(prefs),
                 prefs.getInt("batteryProtectionThreshold", 20)))) {
             // Android Dream activation is also automatic; end it while paused.
             finish();
