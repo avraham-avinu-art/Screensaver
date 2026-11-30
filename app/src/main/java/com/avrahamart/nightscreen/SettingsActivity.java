@@ -1188,29 +1188,39 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     private void addDisplayProfiles(LinearLayout parent) {
         LinearLayout card = addSettingCard(parent, getString(R.string.display_profiles_title), "displayProfiles");
         int[] titles = {R.string.display_profile_day, R.string.display_profile_night, R.string.display_profile_charge};
+        // Use the same label typography and physical alignment as the night-mode hour rows.
+        Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        labelPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        labelPaint.setTextSize(15f * getResources().getDisplayMetrics().scaledDensity);
+        float widestLabel = 0f;
+        for (int title : titles) {
+            widestLabel = Math.max(widestLabel, labelPaint.measureText(getString(title)));
+        }
+        int labelWidth = (int) Math.ceil(widestLabel) + dp(2);
         for (int index = 0; index < titles.length; index++) {
             final int slot = index;
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-            row.setPadding(dp(9), dp(6), dp(9), dp(6));
-            row.setBackground(roundOutline(CONTROL_SURFACE, dp(10), CARD_OUTLINE));
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            row.setTextDirection(View.TEXT_DIRECTION_RTL);
+            row.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
 
-            TextView label = textView(getString(titles[index]), 16, ON_SURFACE);
+            Button load = makeProfileButton(getString(R.string.display_profile_load), false);
+            Button save = makeProfileButton(getString(R.string.settings_activity_text_079), true);
+            LinearLayout.LayoutParams loadParams = new LinearLayout.LayoutParams(0, dp(40), 1f);
+            loadParams.rightMargin = dp(8);
+            row.addView(load, loadParams);
+            row.addView(save, new LinearLayout.LayoutParams(0, dp(40), 1f));
+
+            TextView label = textView(getString(titles[index]), 15, ON_SURFACE);
             label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setIncludeFontPadding(false);
             label.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
             label.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
-            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1f);
-            labelParams.setMarginEnd(dp(8));
+            label.setTextDirection(View.TEXT_DIRECTION_RTL);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(labelWidth, -2);
+            labelParams.leftMargin = dp(9);
             row.addView(label, labelParams);
-
-            Button save = makeProfileButton(getString(R.string.settings_activity_text_079), true);
-            Button load = makeProfileButton(getString(R.string.display_profile_load), false);
-            row.addView(save, new LinearLayout.LayoutParams(0, dp(42), 1f));
-            LinearLayout.LayoutParams loadParams = new LinearLayout.LayoutParams(0, dp(42), 1f);
-            loadParams.setMarginStart(dp(6));
-            row.addView(load, loadParams);
 
             load.setEnabled(DisplayProfiles.exists(prefs, slot));
             save.setOnClickListener(view -> {
@@ -1226,7 +1236,9 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 } else AppToast.makeText(this, getString(R.string.display_profile_error), Toast.LENGTH_LONG).show();
             });
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-            params.topMargin = dp(index == 0 ? 10 : 6);
+            params.leftMargin = dp(5);
+            params.rightMargin = dp(42);
+            params.topMargin = dp(index == 0 ? 8 : 2);
             card.addView(row, params);
         }
     }
@@ -1234,18 +1246,18 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
     private Button makeProfileButton(String text, boolean primary) {
         Button button = makeActionButton(text);
         button.setTextSize(15);
-        button.setPadding(dp(4), 0, dp(4), 0);
+        button.setPadding(dp(8), 0, dp(8), 0);
         button.setGravity(Gravity.CENTER);
         button.setElevation(0);
         button.setStateListAnimator(null);
         android.graphics.drawable.StateListDrawable background =
                 new android.graphics.drawable.StateListDrawable();
         background.addState(new int[]{-android.R.attr.state_enabled},
-                roundOutline(CARD_SURFACE, dp(10), CARD_OUTLINE));
+                roundOutline(CONTROL_SURFACE, dp(12), CARD_OUTLINE));
         background.addState(new int[]{android.R.attr.state_pressed},
-                roundOutline(primary ? ON_SURFACE : ICON_SURFACE, dp(10), ACCENT));
+                roundOutline(primary ? ON_SURFACE : ICON_SURFACE, dp(12), ACCENT));
         background.addState(new int[]{},
-                roundOutline(primary ? ACCENT : CARD_SURFACE, dp(10),
+                roundOutline(primary ? ACCENT : CONTROL_SURFACE, dp(12),
                         primary ? ACCENT : OUTLINE));
         button.setBackground(background);
         button.setTextColor(new ColorStateList(

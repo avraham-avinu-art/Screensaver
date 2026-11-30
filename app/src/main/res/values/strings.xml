@@ -278,9 +278,9 @@
     <string name="settings_activity_text_181">השעה שבה מצב לילה אוטומטי מתחיל</string>
     <string name="settings_activity_text_182">השעה שבה מצב לילה אוטומטי מסתיים</string>
     <string name="settings_activity_text_183">בחירת תצוגת שעה של 12 או 24 שעות</string>
-    <string name="settings_activity_text_184">הפחתת בהירות המסך באופן אוטומטי כשהסוללה יורדת מתחת לסף שנבחר</string>
+    <string name="settings_activity_text_184">הפעלת הפעולות שנבחרו בהמשך כאשר הסוללה מגיעה לסף שנקבע או יורדת מתחתיו, כל עוד המכשיר אינו מחובר לטעינה</string>
     <string name="settings_activity_text_185">קובע מה יפעיל את ההפעלה אוטומטית של השומר מסך בזמן טעינה.\nבמסלול הרגיל מופעל ישירות על ידי האפליקציה, ובמסלול החלופי מופעל על ידי הגדרת שומר המסך של Android</string>
-    <string name="settings_activity_text_186">מתחת לאחוז הסוללה שנבחר תופעל הפחתת בהירות, כל עוד המכשיר אינו בטעינה</string>
+    <string name="settings_activity_text_186">קביעת אחוז הסוללה שממנו יופעלו פעולות ההגנה שנבחרו, כאשר המכשיר אינו מחובר לטעינה</string>
     <string name="settings_activity_text_187">בחירת גודל התצוגה של הנגן</string>
     <string name="settings_activity_text_188">בחירת מיקום הצגת הנגן במסך</string>
     <string name="settings_activity_text_189">הצגת הנגן בתוך חלונית עם מסגרת</string>
@@ -385,7 +385,7 @@
     <string name="accessibility_detection_group">שיטת זיהוי שימוש</string>
     <string name="protection_permission_required">מניעת הפעלה אוטומטית נשארה פעילה. ההפעלה האוטומטית תיחסם עד למתן ההרשאה הנדרשת לזיהוי שימוש</string>
     <string name="battery_action_title">פעולות בעת סוללה חלשה</string>
-    <string name="battery_action_description">בחר את הפעולות שיתבצעו כאשר הגנת הסוללה מופעלת והסוללה יורדת לאחוז שנבחר כשהמכשיר אינו מחובר למטען. ניתן לבחור מספר פעולות. סגירת השומר מסך תמנע גם הפעלה אוטומטית במצב זה</string>
+    <string name="battery_action_description">ניתן לבחור פעולה אחת או יותר: הנמכת בהירות המסך, מניעת הפעלה של שומר המסך או סגירת שומר המסך הפעיל. סגירה מונעת גם הפעלה אוטומטית מחדש כל עוד הסוללה חלשה. הפעולות אינן מופעלות בזמן טעינה</string>
     <string name="battery_action_dim">הנמכת בהירות</string>
     <string name="battery_action_block">מניעת הפעלה</string>
     <string name="battery_action_close">סגירה</string>
