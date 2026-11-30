@@ -29,7 +29,7 @@ final class AutoStartConditions {
 
     static boolean canActivate(Context context, MonitorSettingsSnapshot settings) {
         if (settings == null || settings.screensaverVisible || BatteryProtection.blocks(context, settings.batteryProtectionEnabled,
-                settings.batteryProtectionAction, settings.batteryProtectionThreshold)) return false;
+                settings.batteryProtectionActions, settings.batteryProtectionThreshold)) return false;
         return shouldAllowAutomaticActivation(settings.autoStartPaused,
                 () -> canActivate(
                         context,
@@ -45,7 +45,7 @@ final class AutoStartConditions {
         if (ScreensaverSession.isVisible()) return false;
         if (prefs == null) return true;
         if (BatteryProtection.blocks(context, prefs.getBoolean("batteryProtectionEnabled", false),
-                prefs.getString("batteryProtectionAction", "dim"), prefs.getInt("batteryProtectionThreshold", 20))) return false;
+                BatteryProtection.actions(prefs), prefs.getInt("batteryProtectionThreshold", 20))) return false;
         return shouldAllowAutomaticActivation(
                 prefs.getBoolean("autoStartPaused", false),
                 () -> {

@@ -1164,7 +1164,8 @@ public final class ScreensaverDisplayView extends LinearLayout {
                 : Math.max(0.01f, Math.min(1.0f, brightnessPercent / 100.0f));
         float brightnessCap = 1f;
         if (getBool("batteryProtectionEnabled", false)
-                && "dim".equals(getString("batteryProtectionAction", "dim")) && isBatteryProtectionNeeded()) {
+                && BatteryProtection.includes(BatteryProtection.actions(prefs), BatteryProtection.DIM)
+                && isBatteryProtectionNeeded()) {
             brightnessCap = Math.min(brightnessCap, 0.25f);
         }
         if (isAutomaticNightModeActive()) {

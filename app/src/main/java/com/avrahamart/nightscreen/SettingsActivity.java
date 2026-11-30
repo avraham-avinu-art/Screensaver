@@ -1125,9 +1125,7 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                         getString(R.string.settings_activity_text_309)},
                 new String[]{"10", "15", "20", "25", "30"},
                 "batteryProtectionThreshold");
-        addSegmentedChoices(content, getString(R.string.battery_action_title),
-                new String[]{getString(R.string.battery_action_dim), getString(R.string.battery_action_block), getString(R.string.battery_action_close)},
-                new String[]{"dim", "block", "close"}, "batteryProtectionAction");
+        addBatteryProtectionActions(content);
 
         addCheck(content, getString(R.string.settings_activity_text_127),
                 "useAndroidDreamForCharging", getBool("useAndroidDreamForCharging", false));
@@ -1151,6 +1149,40 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 "settingsButtonAlwaysVisible", false);
         addDisplayProfiles(content);
         addResetAllSettingsControl(content);
+    }
+
+    private void addBatteryProtectionActions(LinearLayout parent) {
+        LinearLayout card = addSettingCard(parent, getString(R.string.battery_action_title),
+                "batteryProtectionAction");
+        int[] labels = {R.string.battery_action_dim, R.string.battery_action_block,
+                R.string.battery_action_close};
+        int[] actions = {BatteryProtection.DIM, BatteryProtection.BLOCK, BatteryProtection.CLOSE};
+        for (int index = 0; index < labels.length; index++) {
+            final int action = actions[index];
+            CheckBox check = new CheckBox(this);
+            check.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            check.setTextDirection(View.TEXT_DIRECTION_RTL);
+            check.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            check.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+            check.setText(getString(labels[index]));
+            check.setTextSize(16);
+            check.setTextColor(ON_SURFACE);
+            check.setButtonTintList(new ColorStateList(
+                    new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
+                    new int[]{ACCENT, MUTED}));
+            check.setMinimumHeight(dp(44));
+            check.setPadding(dp(4), 0, dp(4), 0);
+            check.setChecked(BatteryProtection.includes(BatteryProtection.actions(prefs), action));
+            check.setOnCheckedChangeListener((button, checked) -> {
+                int next = BatteryProtection.withAction(BatteryProtection.actions(prefs), action, checked);
+                prefs.edit().putInt(BatteryProtection.ACTIONS_KEY, next).apply();
+            });
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+            params.leftMargin = dp(11);
+            params.rightMargin = dp(11);
+            if (index == 0) params.topMargin = dp(7);
+            card.addView(check, params);
+        }
     }
 
     private void addDisplayProfiles(LinearLayout parent) {
