@@ -1191,16 +1191,27 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
         for (int index = 0; index < titles.length; index++) {
             final int slot = index;
             LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-            TextView label = textView(getString(titles[index]), 15, ON_SURFACE);
-            row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
-            Button save = makeActionButton(getString(R.string.settings_activity_text_079));
-            Button load = makeActionButton(getString(R.string.display_profile_load));
+            row.setPadding(dp(9), dp(6), dp(9), dp(6));
+            row.setBackground(roundOutline(CONTROL_SURFACE, dp(10), CARD_OUTLINE));
+
+            TextView label = textView(getString(titles[index]), 16, ON_SURFACE);
+            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            label.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1f);
+            labelParams.setMarginEnd(dp(8));
+            row.addView(label, labelParams);
+
+            Button save = makeProfileButton(getString(R.string.settings_activity_text_079), true);
+            Button load = makeProfileButton(getString(R.string.display_profile_load), false);
             row.addView(save, new LinearLayout.LayoutParams(0, dp(42), 1f));
             LinearLayout.LayoutParams loadParams = new LinearLayout.LayoutParams(0, dp(42), 1f);
-            loadParams.rightMargin = dp(5);
+            loadParams.setMarginStart(dp(6));
             row.addView(load, loadParams);
+
             load.setEnabled(DisplayProfiles.exists(prefs, slot));
             save.setOnClickListener(view -> {
                 if (DisplayProfiles.save(prefs, slot)) {
@@ -1215,9 +1226,32 @@ screenTitle.setText(getString(R.string.settings_activity_text_001));
                 } else AppToast.makeText(this, getString(R.string.display_profile_error), Toast.LENGTH_LONG).show();
             });
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-            params.topMargin = dp(8);
+            params.topMargin = dp(index == 0 ? 10 : 6);
             card.addView(row, params);
         }
+    }
+
+    private Button makeProfileButton(String text, boolean primary) {
+        Button button = makeActionButton(text);
+        button.setTextSize(15);
+        button.setPadding(dp(4), 0, dp(4), 0);
+        button.setGravity(Gravity.CENTER);
+        button.setElevation(0);
+        button.setStateListAnimator(null);
+        android.graphics.drawable.StateListDrawable background =
+                new android.graphics.drawable.StateListDrawable();
+        background.addState(new int[]{-android.R.attr.state_enabled},
+                roundOutline(CARD_SURFACE, dp(10), CARD_OUTLINE));
+        background.addState(new int[]{android.R.attr.state_pressed},
+                roundOutline(primary ? ON_SURFACE : ICON_SURFACE, dp(10), ACCENT));
+        background.addState(new int[]{},
+                roundOutline(primary ? ACCENT : CARD_SURFACE, dp(10),
+                        primary ? ACCENT : OUTLINE));
+        button.setBackground(background);
+        button.setTextColor(new ColorStateList(
+                new int[][]{new int[]{-android.R.attr.state_enabled}, new int[]{}},
+                new int[]{MUTED, primary ? Color.rgb(7, 31, 49) : ON_SURFACE}));
+        return button;
     }
 
     private void addResetAllSettingsControl(LinearLayout parent) {
